@@ -47,6 +47,24 @@
     } catch (e) { return (cur || 'directo').slice(0, 200); }
   })();
   function ev(name) { try { if (typeof window.clarity === 'function') window.clarity('event', name); } catch (e) {} }
+  // Página de UN hotel (tours-from-X / excursiones-desde-X / saona-island-from-X): el visitante de ChatGPT ya dijo su hotel.
+  // Lo guardamos para que el formulario del tour y el WhatsApp lo traigan escrito (29-nov: había que escribirlo otra vez).
+  var HOTEL_PG = (function () {
+    try {
+      var c = document.querySelector('.art-crumb > span:last-child'), i = document.querySelector('.art .intro b, .intro.big b');
+      var n = c ? c.textContent.trim() : '';
+      if (!n || !i || i.textContent.trim() !== n || n.length > 60) return '';
+      if (/hotels?|hoteles|hôtels|hotéis|Hotels|hotelach/i.test(n) && !/^(Hotel|Hôtel)\b/.test(n)) return '';
+      try { sessionStorage.setItem('epc_hotel', n); } catch (e) {}
+      return n;
+    } catch (e) { return ''; }
+  })();
+  function savedHotel() {
+    var h = '';
+    try { h = new URLSearchParams(window.location.search).get('hotel') || sessionStorage.getItem('epc_hotel') || ''; } catch (e) {}
+    h = String(h).replace(/[<>"]/g, '').trim();
+    return h.length >= 3 && h.length <= 60 ? h : '';
+  }
   function fbev(name) { try { if (typeof window.fbq === 'function') window.fbq('track', name); } catch (e) {} }
   function conv(label) { try { if (typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: 'AW-18525941849/' + label }); } catch (e) {} }
   var CV_BOOK = 'JUcZCPfonaUdENng7YFF', CV_WA = 'Qk6_CPronaUdENng7YFF';
@@ -62,6 +80,7 @@
     try {
       if (a.hasAttribute('data-wa-raw')) return; // texto prellenado a propósito (landing "mañana": "Mi hotel es "), no se reescribe
       var u = new URL(a.href), txt = (u.searchParams.get('text') || '').trim(), L = lg(document.documentElement.lang), T = S[L] || S.en;
+      if (HOTEL_PG && /(hotel is|hotel es|meu hotel é|mon hôtel est|mein hotel ist|il mio hotel è|mój hotel to)\s*:?$/i.test(txt)) txt = txt + ' ' + HOTEL_PG + '.';
       var bad = /(_{2,}|(hotel is|hotel es|hotel:|my date:|mi fecha:|meu hotel é|mon hôtel est|mein hotel ist|il mio hotel è|mój hotel to)\s*:?\s*\.?$)/i;
       if (txt && !bad.test(txt) && (/\?\s*$|\d/.test(txt) || /pregunta|question|dúvida|pergunta|Frage|domanda|pytanie/i.test(txt))) return;
       var f = (a.closest && a.closest('form.bk, .qk')) || document.querySelector('form.bk[data-tour-l], .qk[data-tour-l]');
@@ -136,7 +155,7 @@
       ['dreams onyx','6:35'],['now onyx','6:35'],['nickelodeon','6:45'],['el faro','6:45'],
       ['live aqua','6:40'],['dreams punta cana','6:45'],['royalton chic','6:45'],['chic punta cana','6:45'],['hard rock','6:45'],['dreams macao','6:50'],
       // Bávaro (new provider)
-      ['punta cana princess','7:10','L'],['princess punta cana','7:10','L'],['occidental caribe','7:15','L'],['royalton splash','7:15','B'],['splash punta cana','7:15','B'],
+      ['punta cana princess','7:10','L'],['princess punta cana','7:10','L'],['occidental caribe','7:15','B'],['royalton splash','7:15','B'],['splash punta cana','7:15','B'],
       ['riu republica','7:20','L'],['ocean blue','7:20','L'],['bahia principe','7:20','B'],['riu','7:25','L'],['bavaro princess','7:30','L'],['vista sol','7:30','B'],
       ['iberostar','7:35','L'],['palladium','7:40','L'],['occidental punta cana','7:40','L'],['impressive','7:30','B'],['melia','7:55','B'],['lopesan','7:55','M'],['barcelo','8:00','L'],
       // Bávaro (previous provider)
@@ -464,6 +483,7 @@
       else if (v.length >= 3 || sunset()) { pkTime.textContent = sunset() ? (X(L, 'Paseo al atardecer de 4:00 a 6:00 PM. Te confirmamos la hora de recogida en tu hotel por WhatsApp.', 'Sunset ride from 4:00 to 6:00 PM. We confirm your hotel pickup time on WhatsApp.')) : (X(L, 'Te confirmamos la hora de recogida por WhatsApp.', 'We confirm your pickup time on WhatsApp.')); pkTime.hidden = false; }
       else pkTime.hidden = true;
     }
+    if (hotelIn && !hotelIn.value && mode === 'pay') { var shp = savedHotel(); if (shp) { hotelIn.value = shp; ev('hotel_prefill'); setTimeout(function () { try { hotelIn.dispatchEvent(new Event('change')); } catch (e) {} }, 0); } }
     if (hotelIn) ['input', 'change'].forEach(function (k) { hotelIn.addEventListener(k, refresh); });
     if (pkTime) { ['input', 'change'].forEach(function (k) { hotelIn.addEventListener(k, showTime); }); $$('input[type=radio]', form).forEach(function (r) { r.addEventListener('change', showTime); }); showTime(); }
     syncSun();
