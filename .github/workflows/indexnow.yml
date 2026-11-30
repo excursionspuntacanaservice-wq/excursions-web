@@ -28,7 +28,7 @@ jobs:
             BEFORE=$(git rev-parse HEAD~1)
           fi
           git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" -- '*.html' \
-            | grep -v -E '^(404\.html|google[0-9a-f]+\.html)$' \
+            | { grep -v -E '^(404\.html|google[0-9a-f]+\.html)$' || true; } \
             | while read -r f; do
                 # solo páginas indexables (sin noindex)
                 grep -qi 'name="robots"[^>]*noindex' "$f" && continue
