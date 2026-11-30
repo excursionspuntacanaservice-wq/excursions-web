@@ -1081,5 +1081,38 @@
     window.addEventListener('pagehide', function () { send('cerro'); });
   });
 
+  // Reseñas reales junto al botón de pagar (Carlos 30-nov): 2 frases cortas de las reseñas que ya están en la página,
+  // con el nombre. Sin enlace a Google y sin decir cuántas hay. Solo en el paso de pagar.
+  (function () {
+    var rs = document.querySelectorAll('#reviews .rv'); if (!rs.length) return;
+    var items = [];
+    for (var i = 0; i < rs.length && items.length < 2; i++) {
+      var q = rs[i].querySelector('q'), b = rs[i].querySelector('.rv-by b');
+      if (!q || !b) continue;
+      var full = (q.textContent || '').replace(/\s+/g, ' ').trim(), ss = full.match(/[^.!?]+[.!?]+/g) || [full], t = '';
+      for (var k = 0; k < ss.length; k++) { var nx = (t + ' ' + ss[k].trim()).trim(); if (t && nx.length > 110) break; t = nx; }
+      if (t.length > 120) t = t.slice(0, 117).replace(/\s+\S*$/, '') + '…';
+      var n = (b.textContent || '').trim(); if (t && n) items.push([t, n]);
+    }
+    if (!items.length) return;
+    var st = document.createElement('style');
+    st.textContent = '.bk-revs{margin:0 0 10px;padding:0;list-style:none;display:grid;gap:6px}' +
+      '.bk-revs li{font-size:.84rem;line-height:1.35;color:var(--ink-2,#33505c);padding:8px 10px;border-radius:10px;background:#F6F9FA;border:1px solid #E3ECEF}' +
+      '.bk-revs .s{color:#F5A623;letter-spacing:1px;margin-right:4px}.bk-revs b{color:var(--ink,#0C2836);font-weight:600}' +
+      'form.bk:has(.bk-next:not([hidden])) .bk-revs{display:none}';
+    document.head.appendChild(st);
+    Array.prototype.forEach.call(document.querySelectorAll('form.bk[data-mode="pay"]'), function (f) {
+      var btn = f.querySelector('button.pay'); if (!btn || f.querySelector('.bk-revs')) return;
+      var ul = document.createElement('ul'); ul.className = 'bk-revs';
+      items.forEach(function (it) {
+        var li = document.createElement('li'), s = document.createElement('span'), q = document.createElement('span'), b = document.createElement('b');
+        s.className = 's'; s.setAttribute('aria-hidden', 'true'); s.textContent = '★★★★★';
+        q.textContent = '“' + it[0] + '” — '; b.textContent = it[1];
+        li.appendChild(s); li.appendChild(q); li.appendChild(b); ul.appendChild(li);
+      });
+      btn.parentNode.insertBefore(ul, btn);
+    });
+  })();
+
   // Reseñas: se leen en la página; ya no abren Google (Carlos 24-nov: sacaba al visitante del flujo de reserva).
 })();
