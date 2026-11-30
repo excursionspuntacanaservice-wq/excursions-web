@@ -867,7 +867,7 @@
       });
       var old = btn.textContent; btn.disabled = true; btn.textContent = '…';
       var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
-      fetch(LEAD_HOOK, { method: 'POST', body: body, signal: ctl ? ctl.signal : undefined, credentials: 'omit', referrerPolicy: 'strict-origin' })
+      fetch(f.dataset.hook || LEAD_HOOK, { method: 'POST', body: body, signal: ctl ? ctl.signal : undefined, credentials: 'omit', referrerPolicy: 'strict-origin' })
         .then(function (r) { if (!r.ok) throw new Error('bad'); return r.text(); })
         .then(function () {
           clearTimeout(timer); ev('lead_submit'); leadDone = true;
