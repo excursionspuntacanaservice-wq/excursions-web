@@ -1,0 +1,52 @@
+# Avisa a Bing (y a los buscadores de IndexNow) de cada página que cambia al publicar en main.
+# ChatGPT lee el índice de Bing: cuanto antes indexa Bing una página, antes puede citarla.
+# Clave IndexNow: c4702fbdb25c48a68939764c91913175.txt (raíz del sitio). Solo lectura del repo; no toca la web.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Páginas cambiadas → IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          HOST=excursionspuntacana.net
+          KEY=c4702fbdb25c48a68939764c91913175
+          if [ -z "${BEFORE:-}" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            BEFORE=$(git rev-parse HEAD~1)
+          fi
+          git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" -- '*.html' \
+            | grep -v -E '^(404\.html|google[0-9a-f]+\.html)$' \
+            | while read -r f; do
+                # solo páginas indexables (sin noindex)
+                grep -qi 'name="robots"[^>]*noindex' "$f" && continue
+                p="${f%index.html}"; echo "https://$HOST/$p"
+              done | head -n 10000 > urls.txt
+          n=$(wc -l < urls.txt)
+          echo "Páginas a avisar: $n"
+          [ "$n" -eq 0 ] && exit 0
+          python3 - <<'PY'
+          import json, urllib.request
+          urls=[u.strip() for u in open('urls.txt') if u.strip()]
+          body=json.dumps({"host":"excursionspuntacana.net","key":"c4702fbdb25c48a68939764c91913175",
+                           "keyLocation":"https://excursionspuntacana.net/c4702fbdb25c48a68939764c91913175.txt","urlList":urls}).encode()
+          for ep in ("https://api.indexnow.org/indexnow","https://www.bing.com/indexnow"):
+              req=urllib.request.Request(ep,data=body,headers={"Content-Type":"application/json; charset=utf-8"})
+              try:
+                  r=urllib.request.urlopen(req,timeout=30); print(ep, r.status)
+              except urllib.error.HTTPError as e:
+                  print(ep, e.code, e.read()[:200]); 
+                  if e.code not in (200,202): raise SystemExit(1)
+          PY
