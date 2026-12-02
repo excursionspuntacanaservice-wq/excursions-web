@@ -1060,3 +1060,9 @@ body:has(.wa-back) .wa-fab{display:none}
 .vip-cmp thead th{font-size:.72rem}
 .vip-cmp tbody th{width:30%}
 @media (min-width:760px){.vip-cmp table{font-size:.95rem}.vip-cmp th,.vip-cmp td{padding:12px 14px}}
+
+.vip-4{gap:var(--s4) 14px}
+@media (min-width:760px){.vip-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:519px){.vip-4{grid-template-columns:1fr}}
+.vip-b h3{margin:10px 0 4px;font-size:1.05rem}
+.vip-b p{margin:0;font-size:.95rem;color:var(--muted,#4a5a66)}
