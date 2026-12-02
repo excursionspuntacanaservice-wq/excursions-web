@@ -995,6 +995,23 @@
   var revT = document.getElementById('reviews');
   $$('.bk-rate').forEach(function (el) { if (!revT || el.closest('a,button')) return; el.style.cursor = 'pointer';
     el.addEventListener('click', function () { try { revT.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { revT.scrollIntoView(); } ev('deadtap_stars'); }); });
+  // Clarity 2-dic (horseback-riding desde ChatGPT: clics muertos en 2 de 7 sesiones): las tarjetas de opción con precio
+  // (.opt-card: Atardecer/Macao, Funtastic/Excellence) parecen botones y no hacían nada. Ahora abren la hoja de reserva
+  // (celular) o bajan al formulario (PC) y marcan esa misma opción si el formulario la tiene (mismo nombre).
+  var optCards = $$('.opt-cards .opt-card');
+  var mob = function () { return !!(modal && $('form.bk', modal) && window.matchMedia('(max-width:979px)').matches); };
+  optCards.forEach(function (card) { if (card.closest('a,button') || card.querySelector('a,button') || !bkT) return;
+    // solo si el formulario tiene esa misma opción (si no, el precio del formulario no coincidiría con la tarjeta)
+    var cn = ((card.querySelector('h3') || card).textContent || '').trim();
+    if (!$$('.bk-opts .opt-n', bkT).some(function (n) { return n.textContent.trim() === cn; })) return;
+    var go = function () { var m = mob(), f = m ? $('form.bk', modal) : bkT; if (!f) return;
+      var nm = ((card.querySelector('h3') || card).textContent || '').trim();
+      $$('.bk-opts label', f).forEach(function (lb) { var n = $('.opt-n', lb), r = $('input', lb);
+        if (n && r && n.textContent.trim() === nm && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } });
+      if (m) openM(); else { try { f.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { f.scrollIntoView(); } }
+      ev('deadtap_optcard'); };
+    card.style.cursor = 'pointer'; card.setAttribute('role', 'link'); card.setAttribute('tabindex', '0');
+    card.addEventListener('click', go); card.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); }); });
 
   // pagó: Sofia deja de recordarle la reserva a medias
   if (/thanks\.html$/.test(location.pathname)) { try { localStorage.setItem('sf_paid', String(Date.now())); } catch (err) {} }
