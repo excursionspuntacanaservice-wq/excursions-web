@@ -1093,6 +1093,35 @@
     em.addEventListener('change', function () { clearTimeout(tmr); if (ok()) tmr = setTimeout(function () { send('3min'); }, 180000); });
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') send('salio'); });
     window.addEventListener('pagehide', function () { send('cerro'); });
+    // 2-dic (Clarity 26-nov→2-dic): 26 llegaron al paso 2 y ~3 enviaron; muchos planean el viaje en PC (EE. UU., 11–37 min).
+    // Opción visible para quien aún no paga: guardar la reserva y recibir por correo el link para pagar luego
+    // (misma ruta "reserva a medias": Make 7124173 guarda, 7124207 manda UN correo 8 AM–9 PM RD). Sin descuentos ni plazos.
+    if (fm.hasAttribute('data-one')) return;
+    var payB = $('button.pay', fm); if (!payB) return;
+    var LT = { en: ['Not ready to pay? Email me this booking', 'We email you your date, total and the link to pay when you’re ready. No payment now.', 'Saved! We’ll email you this booking with the link to pay (check spam just in case).', 'Write your email above first.'],
+      es: ['¿Aún no pagas? Envíame esta reserva por correo', 'Te mandamos por correo tu fecha, el total y el link para pagar cuando quieras. Sin pagar ahora.', '¡Guardada! Te enviamos esta reserva por correo con el link para pagar (revisa spam por si acaso).', 'Primero escribe tu correo arriba.'],
+      fr: ['Pas prêt à payer ? Envoyez-moi cette réservation', 'Nous vous envoyons par e-mail la date, le total et le lien pour payer quand vous voulez. Rien à payer maintenant.', 'Enregistrée ! Nous vous envoyons cette réservation par e-mail avec le lien pour payer (vérifiez les spams).', 'Saisissez d’abord votre e-mail ci-dessus.'],
+      pt: ['Ainda não vai pagar? Envie esta reserva por e-mail', 'Enviamos por e-mail a data, o total e o link para pagar quando quiser. Nada a pagar agora.', 'Salva! Enviamos esta reserva por e-mail com o link para pagar (confira o spam).', 'Primeiro escreva seu e-mail acima.'],
+      de: ['Noch nicht bezahlen? Buchung per E-Mail senden', 'Wir senden Ihnen Datum, Gesamtpreis und den Zahlungslink per E-Mail. Jetzt keine Zahlung.', 'Gespeichert! Wir senden Ihnen diese Buchung mit dem Zahlungslink per E-Mail (bitte auch Spam prüfen).', 'Bitte zuerst oben Ihre E-Mail eingeben.'],
+      it: ['Non paghi ora? Inviami questa prenotazione', 'Ti inviamo via email data, totale e il link per pagare quando vuoi. Nessun pagamento ora.', 'Salvata! Ti inviamo questa prenotazione via email con il link per pagare (controlla lo spam).', 'Prima scrivi la tua email qui sopra.'],
+      pl: ['Nie płacisz teraz? Wyślij mi tę rezerwację', 'Wyślemy e-mailem datę, kwotę i link do płatności, kiedy zechcesz. Teraz bez płatności.', 'Zapisane! Wyślemy tę rezerwację e-mailem z linkiem do płatności (sprawdź też spam).', 'Najpierw wpisz swój e-mail powyżej.'] }[lg(fm.dataset.lang || document.documentElement.lang)] || null;
+    if (!LT) return;
+    var box = document.createElement('div'); box.className = 'bk-later'; box.style.cssText = 'margin:10px 0 2px;text-align:center';
+    var lb = document.createElement('button'); lb.type = 'button'; lb.className = 'later-btn'; lb.textContent = LT[0];
+    lb.style.cssText = 'background:none;border:0;padding:6px 4px;color:inherit;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer';
+    var lp = document.createElement('p'); lp.style.cssText = 'margin:2px 0 0;font-size:.85em;opacity:.8'; lp.textContent = LT[1];
+    var lo = document.createElement('p'); lo.setAttribute('role', 'status'); lo.style.cssText = 'margin:6px 0 0;font-size:.9em;font-weight:600'; lo.hidden = true;
+    box.appendChild(lb); box.appendChild(lp); box.appendChild(lo);
+    payB.insertAdjacentElement('afterend', box);
+    var vis = function () { box.hidden = !fm.classList.contains('st2'); };
+    vis(); if (window.MutationObserver) new MutationObserver(vis).observe(fm, { attributes: true, attributeFilter: ['class'] });
+    lb.addEventListener('click', function () {
+      ev('later_click');
+      if (!ok()) { em.setAttribute('aria-invalid', 'true'); lo.textContent = LT[3]; lo.hidden = false; try { em.focus(); } catch (e) {} return; }
+      em.setAttribute('aria-invalid', 'false');
+      send('boton'); ev('later_saved');
+      lb.hidden = true; lp.hidden = true; lo.textContent = LT[2]; lo.hidden = false;
+    });
   });
 
   // Reseñas reales junto al botón de pagar (Carlos 30-nov): 2 frases cortas de las reseñas que ya están en la página,
