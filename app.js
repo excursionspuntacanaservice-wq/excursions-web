@@ -1012,6 +1012,13 @@
       ev('deadtap_optcard'); };
     card.style.cursor = 'pointer'; card.setAttribute('role', 'link'); card.setAttribute('tabindex', '0');
     card.addEventListener('click', go); card.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); }); });
+  // Clarity 2-dic: los chips del heroe ("Sunset 4-6 PM", "Free cancellation up to 24 h"...) parecen botones.
+  // Los que no son de recogida (esos ya van a #pickup) abren ahora la reserva: hoja en celular, formulario en PC.
+  $$('section.th ul.chips li').forEach(function (el) {
+    if (el.hasAttribute('role') || el.closest('a,button') || el.querySelector('a,button') || !bkT) return;
+    var go = function () { if (mob()) openM(); else { try { bkT.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { bkT.scrollIntoView(); } } ev('deadtap_chip'); };
+    el.style.cursor = 'pointer'; el.setAttribute('role', 'link'); el.setAttribute('tabindex', '0');
+    el.addEventListener('click', go); el.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); }); });
 
   // pagó: Sofia deja de recordarle la reserva a medias
   if (/thanks\.html$/.test(location.pathname)) { try { localStorage.setItem('sf_paid', String(Date.now())); } catch (err) {} }
