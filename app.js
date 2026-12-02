@@ -286,7 +286,7 @@
       var lateQ = lateCut(), qn = [X(L, 'Mañana', 'Tomorrow'), X(L, 'Pasado mañana', 'Day after')];
       qd = document.createElement('div'); qd.className = 'dp-q';
       [0, 1].forEach(function (k) {
-        var d = new Date(min.getFullYear(), min.getMonth(), min.getDate() + k), b = document.createElement('button'), w = lateQ ? (k ? '' : qn[1]) : qn[k];
+        var d = new Date(min.getFullYear(), min.getMonth(), min.getDate() + k), b = document.createElement('button'), w = mdays > 0 ? '' : (lateQ ? (k ? '' : qn[1]) : qn[k]);
         b.type = 'button'; b.className = 'dp-qb'; b.dataset.d = iso(d); b.setAttribute('aria-pressed', 'false');
         b.textContent = w ? w + ' · ' : ''; var sp = document.createElement('span'); sp.className = 'dp-qd'; sp.textContent = qLabel(d); b.appendChild(sp);
         b.addEventListener('click', function () { pick(b.dataset.d); ev('date_quick'); });
