@@ -1106,7 +1106,7 @@
       it: ['Non paghi ora? Inviami questa prenotazione', 'Ti inviamo via email data, totale e il link per pagare quando vuoi. Nessun pagamento ora.', 'Salvata! Ti inviamo questa prenotazione via email con il link per pagare (controlla lo spam).', 'Prima scrivi la tua email qui sopra.'],
       pl: ['Nie płacisz teraz? Wyślij mi tę rezerwację', 'Wyślemy e-mailem datę, kwotę i link do płatności, kiedy zechcesz. Teraz bez płatności.', 'Zapisane! Wyślemy tę rezerwację e-mailem z linkiem do płatności (sprawdź też spam).', 'Najpierw wpisz swój e-mail powyżej.'] }[lg(fm.dataset.lang || document.documentElement.lang)] || null;
     if (!LT) return;
-    var box = document.createElement('div'); box.className = 'bk-later'; box.style.cssText = 'margin:10px 0 2px;text-align:center';
+    var box = document.createElement('div'); box.className = 'bk-paylater'; box.style.cssText = 'margin:10px 0 2px;text-align:center';
     var lb = document.createElement('button'); lb.type = 'button'; lb.className = 'later-btn'; lb.textContent = LT[0];
     lb.style.cssText = 'background:none;border:0;padding:6px 4px;color:inherit;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer';
     var lp = document.createElement('p'); lp.style.cssText = 'margin:2px 0 0;font-size:.85em;opacity:.8'; lp.textContent = LT[1];
