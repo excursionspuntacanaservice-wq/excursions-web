@@ -1,0 +1,14 @@
+# Anti-regreso SEO: las páginas de hotel que traen tráfico de Google no pueden volver a noindex.
+name: Check indexables
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check_indexables.py
