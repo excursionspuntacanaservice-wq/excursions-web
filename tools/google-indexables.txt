@@ -82,3 +82,13 @@ tours-from-vik-arena-blanca.html
 tours-from-vista-sol-punta-cana.html
 tours-from-whala-bavaro.html
 tours-from-wyndham-alltra-punta-cana.html
+tours-from-club-med-punta-cana.html
+es/excursiones-desde-club-med-punta-cana.html
+tours-from-hyatt-zilara-cap-cana.html
+es/excursiones-desde-hyatt-zilara-cap-cana.html
+tours-from-excellence-el-carmen.html
+es/excursiones-desde-excellence-el-carmen.html
+tours-from-catalonia-bavaro.html
+es/excursiones-desde-catalonia-bavaro.html
+tours-from-zoetry-agua.html
+es/excursiones-desde-zoetry-agua.html
