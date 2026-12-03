@@ -12,3 +12,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/check_indexables.py
+      - run: python3 tools/check_optcards.py
