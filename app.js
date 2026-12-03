@@ -1003,7 +1003,23 @@
   optCards.forEach(function (card) { if (card.closest('a,button') || card.querySelector('a,button') || !bkT) return;
     // solo si el formulario tiene esa misma opción (si no, el precio del formulario no coincidiría con la tarjeta)
     var cn = ((card.querySelector('h3') || card).textContent || '').trim();
-    if (!$$('.bk-opts .opt-n', bkT).some(function (n) { return n.textContent.trim() === cn; })) return;
+    if (!$$('.bk-opts .opt-n', bkT).some(function (n) { return n.textContent.trim() === cn; })) {
+      // Clarity 3-dic (dolphin-explorer EN desde ChatGPT: 5 clics muertos en 1 sesion): el formulario de delfines no tiene
+      // opciones. Tarjeta con el mismo precio del formulario ($120) -> abre la reserva; otra (Excellence $199, por WhatsApp) -> WhatsApp.
+      var pm = ((card.querySelector('.opt-pr') || card).textContent || '').match(/\$\s?(\d+)/), alt = null;
+      if (!$('.bk-opts', bkT) && pm && pm[1] === String(bkT.getAttribute('data-adult') || '')) {
+        alt = function () { if (mob()) openM(); else { try { bkT.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { bkT.scrollIntoView(); } } ev('deadtap_optcard'); };
+      } else {
+        var wa = $$('a[href*="wa.me/"]').filter(function (a) { return /[?&]text=/.test(a.href); })[0] || $('a[href*="wa.me/"]');
+        if (!wa) return;
+        alt = function () { var h = wa.href.split('?')[0], q = '';
+          try { q = new URL(wa.href).searchParams.get('text') || ''; } catch (err) {}
+          window.open(h + '?text=' + encodeURIComponent((q ? q + ' · ' : '') + cn), '_blank', 'noopener'); ev('deadtap_optcard_wa'); };
+      }
+      card.style.cursor = 'pointer'; card.setAttribute('role', 'link'); card.setAttribute('tabindex', '0');
+      card.addEventListener('click', alt); card.addEventListener('keydown', function (e) { if (e.key === 'Enter') alt(); });
+      return;
+    }
     var go = function () { var m = mob(), f = m ? $('form.bk', modal) : bkT; if (!f) return;
       var nm = ((card.querySelector('h3') || card).textContent || '').trim();
       $$('.bk-opts label', f).forEach(function (lb) { var n = $('.opt-n', lb), r = $('input', lb);
