@@ -100,3 +100,13 @@ tours-from-occidental-punta-cana.html
 es/excursiones-desde-occidental-punta-cana.html
 tours-from-royalton-splash-punta-cana.html
 es/excursiones-desde-royalton-splash-punta-cana.html
+tours-from-bavaro-princess.html
+es/excursiones-desde-bavaro-princess.html
+tours-from-excellence-punta-cana.html
+es/excursiones-desde-excellence-punta-cana.html
+tours-from-serenade-punta-cana.html
+es/excursiones-desde-serenade-punta-cana.html
+tours-from-tortuga-bay.html
+es/excursiones-desde-tortuga-bay.html
+tours-from-majestic-elegance.html
+es/excursiones-desde-majestic-elegance.html
