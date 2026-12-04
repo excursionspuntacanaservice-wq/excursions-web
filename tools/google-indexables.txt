@@ -92,3 +92,11 @@ tours-from-catalonia-bavaro.html
 es/excursiones-desde-catalonia-bavaro.html
 tours-from-zoetry-agua.html
 es/excursiones-desde-zoetry-agua.html
+tours-from-lopesan-caoba-lagoon.html
+es/excursiones-desde-lopesan-caoba-lagoon.html
+tours-from-dreams-macao.html
+es/excursiones-desde-dreams-macao.html
+tours-from-occidental-punta-cana.html
+es/excursiones-desde-occidental-punta-cana.html
+tours-from-royalton-splash-punta-cana.html
+es/excursiones-desde-royalton-splash-punta-cana.html
