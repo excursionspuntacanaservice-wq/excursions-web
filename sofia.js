@@ -172,7 +172,7 @@
     var tries = 0;
     function sendOnce() {
       return api('/chat/send', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sid: sid, text: text.slice(0, 1000), page: location.pathname, lang: locale, after: lastId, retry: tries ? 1 : 0 }) })
+        body: JSON.stringify({ sid: sid, text: text.slice(0, 1000), page: location.pathname + (window.EPC_SOCIO ? "?r=" + window.EPC_SOCIO : ""), lang: locale, after: lastId, retry: tries ? 1 : 0 }) })
         .then(function (j) { if (j.__s >= 500) throw new Error('http ' + j.__s); return j; })
         .catch(function (e) { if (++tries > 12) throw e; return new Promise(function (r) { setTimeout(r, 10000); }).then(sendOnce); });
     }

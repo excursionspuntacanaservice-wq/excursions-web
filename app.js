@@ -58,6 +58,7 @@
     } catch (e) { return ''; }
   })();
   if (SOCIO) SRC = ('socio:' + SOCIO + ' | ' + SRC).slice(0, 240);
+  window.EPC_SOCIO = SOCIO; // sofia.js (chat de la web) lo manda a Sofía
   function ev(name) { try { if (typeof window.clarity === 'function') window.clarity('event', name); } catch (e) {} }
   // Página de UN hotel (tours-from-X / excursiones-desde-X / saona-island-from-X): el visitante de ChatGPT ya dijo su hotel.
   // Lo guardamos para que el formulario del tour y el WhatsApp lo traigan escrito (29-nov: había que escribirlo otra vez).
@@ -82,7 +83,7 @@
   var CV_BOOK = 'JUcZCPfonaUdENng7YFF', CV_WA = 'Qk6_CPronaUdENng7YFF';
   document.addEventListener('click', function (e) {
     var l = e.target && e.target.closest ? e.target.closest('a[href*="wa.me/"]') : null;
-    if (l) { waFix(l); conv(CV_WA); ev('whatsapp_click'); waLog(l); waBack.t = Date.now(); waBack.href = l.href; }
+    if (l) { waFix(l); waSocio(l); conv(CV_WA); ev('whatsapp_click'); waLog(l); waBack.t = Date.now(); waBack.href = l.href; }
   }, true);
   // Mensaje de WhatsApp siempre completo y listo para enviar: sin chat vacío ni frases a medio llenar
   // ("Mi hotel es ", "___"). Agrega tour, fecha y personas si el visitante ya los eligió en la página.
@@ -91,7 +92,7 @@
   function waFix(a) {
     try {
       if (a.hasAttribute('data-wa-raw')) return; // texto prellenado a propósito (landing "mañana": "Mi hotel es "), no se reescribe
-      var u = new URL(a.href), txt = (u.searchParams.get('text') || '').trim(), L = lg(document.documentElement.lang), T = S[L] || S.en;
+      var u = new URL(a.href), txt = (u.searchParams.get('text') || '').replace(/[\u200B\u200C\u200D\u2060\u2064]/g, '').trim(), L = lg(document.documentElement.lang), T = S[L] || S.en; // sin el código invisible del socio (waSocio lo vuelve a poner)
       if (HOTEL_PG && /(hotel is|hotel es|meu hotel é|mon hôtel est|mein hotel ist|il mio hotel è|mój hotel to)\s*:?$/i.test(txt)) txt = txt + ' ' + HOTEL_PG + '.';
       var bad = /(_{2,}|(hotel is|hotel es|hotel:|my date:|mi fecha:|meu hotel é|mon hôtel est|mein hotel ist|il mio hotel è|mój hotel to)\s*:?\s*\.?$)/i;
       if (txt && !bad.test(txt) && (/\?\s*$|\d/.test(txt) || /pregunta|question|dúvida|pergunta|Frage|domanda|pytanie/i.test(txt))) return;
@@ -105,6 +106,19 @@
       if (d && ad && !/\d+\s*(adult|adulto|adulte|Erwachsen|dorosł)/i.test(out)) out += T.wa_for.replace('{a}', ad) + (ch ? T.wa_kids.replace('{c}', ch) : '');
       out = out.replace(/[.!]?$/, '. ') + WA_END[L];
       u.searchParams.set('text', out); a.href = u.toString();
+    } catch (e) {}
+  }
+  // Cliente que llegó con el link de un socio y escribe por WhatsApp: el código viaja INVISIBLE (caracteres de ancho cero, Carlos 4-dic
+  // 10:31: "no hay necesidad de que se vea un código"). Sofía lo lee con zwDecode. Si WhatsApp lo quitara, el clic queda registrado
+  // en Sofía (/socios/clic) y el primer mensaje de un contacto nuevo en 20 min se atribuye a ese socio.
+  var ZW = ['\u200B', '\u200C', '\u200D', '\u2060'], ZA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  function zw(c) { var o = '\u2064'; for (var k = 0; k < c.length; k++) { var n = ZA.indexOf(c[k]); if (n < 0) continue; o += ZW[(n >> 4) & 3] + ZW[(n >> 2) & 3] + ZW[n & 3]; } return o + '\u2064'; }
+  function waSocio(a) {
+    try {
+      if (!SOCIO || a.href.indexOf('18299621705') < 0) return;
+      try { fetch('https://sofia-bot-0s0d.onrender.com/socios/clic', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ s: SOCIO }), keepalive: true, credentials: 'omit' }); } catch (e) {}
+      var u = new URL(a.href), txt = (u.searchParams.get('text') || '').replace(/[\u200B\u200C\u200D\u2060\u2064]/g, '').trim();
+      u.searchParams.set('text', txt + zw(SOCIO)); a.href = u.toString();
     } catch (e) {}
   }
   // Si vuelve a la página después de tocar WhatsApp, le ofrecemos reservar aquí mismo (como Brandi: pagó sola en 75 s).
