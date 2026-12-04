@@ -58,6 +58,7 @@
     } catch (e) { return ''; }
   })();
   if (SOCIO) SRC = ('socio:' + SOCIO + ' | ' + SRC).slice(0, 240);
+  window.EPC_SOCIO = SOCIO; // sofia.js (chat de la web) lo manda a Sofía
   function ev(name) { try { if (typeof window.clarity === 'function') window.clarity('event', name); } catch (e) {} }
   // Página de UN hotel (tours-from-X / excursiones-desde-X / saona-island-from-X): el visitante de ChatGPT ya dijo su hotel.
   // Lo guardamos para que el formulario del tour y el WhatsApp lo traigan escrito (29-nov: había que escribirlo otra vez).
@@ -82,7 +83,7 @@
   var CV_BOOK = 'JUcZCPfonaUdENng7YFF', CV_WA = 'Qk6_CPronaUdENng7YFF';
   document.addEventListener('click', function (e) {
     var l = e.target && e.target.closest ? e.target.closest('a[href*="wa.me/"]') : null;
-    if (l) { waFix(l); conv(CV_WA); ev('whatsapp_click'); waLog(l); waBack.t = Date.now(); waBack.href = l.href; }
+    if (l) { waFix(l); waSocio(l); conv(CV_WA); ev('whatsapp_click'); waLog(l); waBack.t = Date.now(); waBack.href = l.href; }
   }, true);
   // Mensaje de WhatsApp siempre completo y listo para enviar: sin chat vacío ni frases a medio llenar
   // ("Mi hotel es ", "___"). Agrega tour, fecha y personas si el visitante ya los eligió en la página.
@@ -105,6 +106,16 @@
       if (d && ad && !/\d+\s*(adult|adulto|adulte|Erwachsen|dorosł)/i.test(out)) out += T.wa_for.replace('{a}', ad) + (ch ? T.wa_kids.replace('{c}', ch) : '');
       out = out.replace(/[.!]?$/, '. ') + WA_END[L];
       u.searchParams.set('text', out); a.href = u.toString();
+    } catch (e) {}
+  }
+  // Cliente que llegó con el link de un socio y escribe por WhatsApp: el código va al final del mensaje para que Sofía lo guarde.
+  var SOCIO_W = { es: 'código', en: 'code', fr: 'code', pt: 'código', de: 'Code', it: 'codice', pl: 'kod' };
+  function waSocio(a) {
+    try {
+      if (!SOCIO || a.href.indexOf('18299621705') < 0) return;
+      var u = new URL(a.href), txt = (u.searchParams.get('text') || '').trim();
+      if (txt.indexOf(SOCIO) >= 0) return;
+      u.searchParams.set('text', (txt ? txt + ' ' : '') + '(' + (SOCIO_W[lg(document.documentElement.lang)] || 'code') + ' ' + SOCIO + ')'); a.href = u.toString();
     } catch (e) {}
   }
   // Si vuelve a la página después de tocar WhatsApp, le ofrecemos reservar aquí mismo (como Brandi: pagó sola en 75 s).
