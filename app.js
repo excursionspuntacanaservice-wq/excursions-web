@@ -92,7 +92,7 @@
   function waFix(a) {
     try {
       if (a.hasAttribute('data-wa-raw')) return; // texto prellenado a propósito (landing "mañana": "Mi hotel es "), no se reescribe
-      var u = new URL(a.href), txt = (u.searchParams.get('text') || '').trim(), L = lg(document.documentElement.lang), T = S[L] || S.en;
+      var u = new URL(a.href), txt = (u.searchParams.get('text') || '').replace(/[\u200B\u200C\u200D\u2060\u2064]/g, '').trim(), L = lg(document.documentElement.lang), T = S[L] || S.en; // sin el código invisible del socio (waSocio lo vuelve a poner)
       if (HOTEL_PG && /(hotel is|hotel es|meu hotel é|mon hôtel est|mein hotel ist|il mio hotel è|mój hotel to)\s*:?$/i.test(txt)) txt = txt + ' ' + HOTEL_PG + '.';
       var bad = /(_{2,}|(hotel is|hotel es|hotel:|my date:|mi fecha:|meu hotel é|mon hôtel est|mein hotel ist|il mio hotel è|mój hotel to)\s*:?\s*\.?$)/i;
       if (txt && !bad.test(txt) && (/\?\s*$|\d/.test(txt) || /pregunta|question|dúvida|pergunta|Frage|domanda|pytanie/i.test(txt))) return;
@@ -108,14 +108,17 @@
       u.searchParams.set('text', out); a.href = u.toString();
     } catch (e) {}
   }
-  // Cliente que llegó con el link de un socio y escribe por WhatsApp: el código va al final del mensaje para que Sofía lo guarde.
-  var SOCIO_W = { es: 'código', en: 'code', fr: 'code', pt: 'código', de: 'Code', it: 'codice', pl: 'kod' };
+  // Cliente que llegó con el link de un socio y escribe por WhatsApp: el código viaja INVISIBLE (caracteres de ancho cero, Carlos 4-dic
+  // 10:31: "no hay necesidad de que se vea un código"). Sofía lo lee con zwDecode. Si WhatsApp lo quitara, el clic queda registrado
+  // en Sofía (/socios/clic) y el primer mensaje de un contacto nuevo en 20 min se atribuye a ese socio.
+  var ZW = ['\u200B', '\u200C', '\u200D', '\u2060'], ZA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  function zw(c) { var o = '\u2064'; for (var k = 0; k < c.length; k++) { var n = ZA.indexOf(c[k]); if (n < 0) continue; o += ZW[(n >> 4) & 3] + ZW[(n >> 2) & 3] + ZW[n & 3]; } return o + '\u2064'; }
   function waSocio(a) {
     try {
       if (!SOCIO || a.href.indexOf('18299621705') < 0) return;
-      var u = new URL(a.href), txt = (u.searchParams.get('text') || '').trim();
-      if (txt.indexOf(SOCIO) >= 0) return;
-      u.searchParams.set('text', (txt ? txt + ' ' : '') + '(' + (SOCIO_W[lg(document.documentElement.lang)] || 'code') + ' ' + SOCIO + ')'); a.href = u.toString();
+      try { fetch('https://sofia-bot-0s0d.onrender.com/socios/clic', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ s: SOCIO }), keepalive: true, credentials: 'omit' }); } catch (e) {}
+      var u = new URL(a.href), txt = (u.searchParams.get('text') || '').replace(/[\u200B\u200C\u200D\u2060\u2064]/g, '').trim();
+      u.searchParams.set('text', txt + zw(SOCIO)); a.href = u.toString();
     } catch (e) {}
   }
   // Si vuelve a la página después de tocar WhatsApp, le ofrecemos reservar aquí mismo (como Brandi: pagó sola en 75 s).
