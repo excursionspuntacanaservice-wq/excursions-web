@@ -1,4 +1,4 @@
-# Anti-regreso SEO: las páginas de hotel que traen tráfico de Google no pueden volver a noindex.
+# Anti-regreso SEO (regla de Carlos 4-dic): ninguna página abierta puede ocultarse, borrarse, redirigirse ni salir del sitemap. Solo se añade.
 name: Check indexables
 on:
   pull_request:
