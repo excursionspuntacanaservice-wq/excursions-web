@@ -1225,4 +1225,26 @@
   })();
 
   // Reseñas: se leen en la página; ya no abren Google (Carlos 24-nov: sacaba al visitante del flujo de reserva).
+  // 4-dic: la pagina de hotel lleva el hotel hasta el formulario de reserva. ChatGPT manda a la gente a /tours-from-<hotel>;
+  // asi no tienen que volver a escribir el hotel y ven su hora de recogida al llegar al paso 2.
+  (function () {
+    var KEY = 'epc_hotel', p = location.pathname, h = '';
+    try {
+      if (/(tours-from-|excursiones-desde-|-from-|-desde-)/.test(p) && !/(hotel|airbnb|cruise|crucero)/i.test(p)) {
+        var cr = document.querySelectorAll('.art-crumb span:not([aria-hidden])');
+        h = cr.length ? cr[cr.length - 1].textContent.trim().replace(/^(From|Desde)\s+/i, '') : '';
+        if (h) sessionStorage.setItem(KEY, h);
+      }
+      var q = new URLSearchParams(location.search).get('hotel');
+      if (q) { h = q.slice(0, 80); sessionStorage.setItem(KEY, h); }
+      if (!h) h = sessionStorage.getItem(KEY) || '';
+    } catch (e) { }
+    if (!h) return;
+    document.querySelectorAll('form [name=hotel]').forEach(function (inp) {
+      if (inp.value.trim()) return;
+      var r = inp.form ? inp.form.querySelector('input[value=hotel]') : null;
+      if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+      inp.value = h; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  })();
 })();
