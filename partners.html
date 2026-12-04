@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.clarity.ms https://c.bing.com; connect-src https://sofia-bot-0s0d.onrender.com https://*.clarity.ms https://c.bing.com; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://sofia-bot-0s0d.onrender.com https://*.clarity.ms https://c.bing.com; connect-src https://sofia-bot-0s0d.onrender.com https://*.clarity.ms https://c.bing.com; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <title>Punta Cana Partners: gana US$10 por cada adulto · Excursions Punta Cana</title><meta name="description" content="Para trabajadores de hotel, taxistas y choferes de Punta Cana: comparte tu link y gana US$10 por cada adulto que pague y haga su excursión.">
 <meta property="og:title" content="Punta Cana Partners: US$10 por cada adulto que nos recomiendes"><meta property="og:description" content="Comparte tu link. El turista reserva y paga solo, con tarjeta. Te pagamos cada lunes."><meta property="og:image" content="https://excursionspuntacana.net/img/og.jpg"><meta property="og:url" content="https://excursionspuntacana.net/partners.html">
@@ -28,6 +28,7 @@
 .sc-code{font-size:1.8rem;font-weight:800;letter-spacing:.06em;color:var(--accent-d)}
 .sc-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem}
 .sc-link{word-break:break-all;font-weight:600}
+.sc-inv{background:var(--accent-soft);border-radius:12px;padding:.8rem 1rem;font-weight:600}
 .sc-act{background:var(--sand);border-radius:12px;padding:1rem;margin:.6rem 0 1.2rem}
 [hidden]{display:none!important}
 </style>
@@ -134,6 +135,7 @@
 <p>We don't promise a fixed income: you earn only when someone you sent pays and takes their tour.</p>
 </section>
 
+<p class="sc-inv" id="sc-inv" hidden></p>
 <div class="sc-box" id="alta">
 <h2 style="margin-top:0" data-t="Regístrate y recibe tu link|Sign up and get your link">Regístrate y recibe tu link</h2>
 <form class="sc-form" id="sc-form" novalidate>
@@ -141,15 +143,43 @@
 <label><span data-t="WhatsApp (con código de país)|WhatsApp (with country code)">WhatsApp (con código de país)</span><input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+1 809 000 0000" maxlength="20"></label>
 <label><span data-t="Correo (opcional, te mandamos tu link)|Email (optional, we send you your link)">Correo (opcional, te mandamos tu link)</span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
 <label><span data-t="Hotel o empresa donde trabajas|Hotel or company you work for">Hotel o empresa donde trabajas</span><input name="hotel" required maxlength="120"></label>
-<label><span data-t="Puesto|Role">Puesto</span><select name="puesto" required>
+<label><span data-t="¿A qué te dedicas?|What do you do?">¿A qué te dedicas?</span><select name="puesto" required>
 <option value="" data-t="Elige uno|Choose one">Elige uno</option>
-<option value="Recepcion" data-t="Recepción|Front desk">Recepción</option>
-<option value="Conserjeria" data-t="Conserjería / mayordomo|Concierge / butler">Conserjería / mayordomo</option>
-<option value="Botones" data-t="Botones / maletero|Bellboy">Botones / maletero</option>
-<option value="Bar y restaurante" data-t="Bar y restaurante|Bar and restaurant">Bar y restaurante</option>
-<option value="Animacion" data-t="Animación|Entertainment">Animación</option>
-<option value="Chofer" data-t="Chofer / transfer / taxi|Driver / transfer / taxi">Chofer / transfer / taxi</option>
-<option value="Airbnb" data-t="Anfitrión de Airbnb o villa|Airbnb or villa host">Anfitrión de Airbnb o villa</option>
+<optgroup label="Hotel" data-tl="Hotel|Hotel">
+<option value="Recepción" data-t="Recepción|Front desk">Recepción</option>
+<option value="Conserjería / concierge" data-t="Conserjería / concierge|Concierge">Conserjería / concierge</option>
+<option value="Mayordomo / butler" data-t="Mayordomo / butler|Butler">Mayordomo / butler</option>
+<option value="Guest relations" data-t="Guest relations|Guest relations">Guest relations</option>
+<option value="Botones / maletero" data-t="Botones / maletero|Bellboy">Botones / maletero</option>
+<option value="Lobby bar / bartender" data-t="Lobby bar / bartender|Lobby bar / bartender">Lobby bar / bartender</option>
+<option value="Bar de playa o piscina" data-t="Bar de playa o piscina|Beach or pool bar">Bar de playa o piscina</option>
+<option value="Restaurante / mesero" data-t="Restaurante / mesero|Restaurant / waiter">Restaurante / mesero</option>
+<option value="Animación" data-t="Animación|Entertainment">Animación</option>
+<option value="Spa" data-t="Spa|Spa">Spa</option>
+<option value="Ama de llaves" data-t="Ama de llaves|Housekeeping">Ama de llaves</option>
+<option value="Seguridad" data-t="Seguridad|Security">Seguridad</option>
+<option value="Gerencia / supervisión" data-t="Gerencia / supervisión|Management / supervisor">Gerencia / supervisión</option>
+</optgroup>
+<optgroup label="Alojamiento" data-tl="Alojamiento|Lodging">
+<option value="Anfitrión de Airbnb" data-t="Anfitrión de Airbnb|Airbnb host">Anfitrión de Airbnb</option>
+<option value="Administrador de Airbnb o villas" data-t="Administrador de Airbnb o villas|Airbnb or villa manager">Administrador de Airbnb o villas</option>
+<option value="Administrador de condominio o apartamentos" data-t="Administrador de condominio o apartamentos|Condo or apartment manager">Administrador de condominio o apartamentos</option>
+</optgroup>
+<optgroup label="Transporte" data-tl="Transporte|Transport">
+<option value="Taxista" data-t="Taxista|Taxi driver">Taxista</option>
+<option value="Chofer de transfer" data-t="Chofer de transfer|Transfer driver">Chofer de transfer</option>
+<option value="Guía turístico" data-t="Guía turístico|Tour guide">Guía turístico</option>
+</optgroup>
+<optgroup label="Otro" data-tl="Otro|Other">
+<option value="Otro" data-t="Otro|Other">Otro</option>
+</optgroup>
+</select></label>
+<label><span data-t="¿Cómo nos conociste?|How did you hear about us?">¿Cómo nos conociste?</span><select name="fuente">
+<option value="" data-t="Elige uno|Choose one">Elige uno</option>
+<option value="Instagram" data-t="Instagram|Instagram">Instagram</option>
+<option value="Video" data-t="Un video|A video">Un video</option>
+<option value="Carlos en persona" data-t="Carlos en persona|Carlos in person">Carlos en persona</option>
+<option value="Un compañero" data-t="Un compañero de trabajo|A coworker">Un compañero de trabajo</option>
 <option value="Otro" data-t="Otro|Other">Otro</option>
 </select></label>
 <div class="sc-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -165,6 +195,9 @@
 <p><b data-t="Último paso: activa tu código por WhatsApp|Last step: activate your code on WhatsApp">Último paso: activa tu código por WhatsApp</b><br><span data-t="Toca el botón y envía el mensaje que ya está escrito. Así te avisamos cada venta con tu link.|Tap the button and send the message that's already written. That's how we tell you about every sale with your link.">Toca el botón y envía el mensaje que ya está escrito. Así te avisamos cada venta con tu link.</span></p>
 <a class="btn btn-wa btn-lg" id="sc-activar" target="_blank" rel="noopener" data-t="Activar por WhatsApp|Activate on WhatsApp">Activar por WhatsApp</a>
 </div>
+<p data-t="Tu tarjeta con QR (enséñala o imprímela):|Your QR card (show it or print it):">Tu tarjeta con QR (enséñala o imprímela):</p>
+<img id="sc-card" alt="Tarjeta QR" width="1080" height="1440" style="width:100%;max-width:420px;height:auto;border-radius:14px;border:1px solid var(--line);display:block">
+<div class="sc-row"><a class="btn btn-ghost btn-sm" id="sc-card-dl" download target="_blank" rel="noopener" data-t="Descargar tarjeta|Download card">Descargar tarjeta</a></div>
 <p data-t="Tu link personal (guárdalo):|Your personal link (save it):">Tu link personal (guárdalo):</p>
 <p class="sc-link" id="sc-link"></p>
 <div class="sc-row"><button type="button" class="btn btn-ghost btn-sm" data-copy="sc-link" data-t="Copiar link|Copy link">Copiar link</button></div>
@@ -179,5 +212,5 @@
 
 <p style="font-size:.9rem;color:var(--ink-2)" data-t="¿Dudas sobre el programa? Escríbenos a info@excursionspuntacana.net. Excursions Punta Cana es el nombre comercial de CASTILLO GLOBAL LLC.|Questions about the program? Write to info@excursionspuntacana.net. Excursions Punta Cana is the trade name of CASTILLO GLOBAL LLC.">¿Dudas sobre el programa? Escríbenos a info@excursionspuntacana.net. Excursions Punta Cana es el nombre comercial de CASTILLO GLOBAL LLC.</p>
 </div></main>
-<script src="partners.js?v=pp1204b" defer></script>
+<script src="partners.js?v=pp1204c" defer></script>
 </body></html>
