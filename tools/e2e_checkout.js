@@ -6,7 +6,7 @@
 const { chromium, devices } = require('playwright');
 const ALERT_HOOK = process.env.ALERT_HOOK || ''; // secreto de GitHub (Settings → Secrets → Actions)
 const SITES = [
-  { name: 'Punta Cana', url: 'https://excursionspuntacana.net/en/saona-island.html?interno=1&e2e=1' },
+  { name: 'Punta Cana', url: 'https://excursionspuntacana.net/saona-island.html?interno=1&e2e=1' },
   { name: 'Cancún', url: 'https://excursionscancun.net/?interno=1&e2e=1' },
 ];
 
@@ -14,7 +14,8 @@ async function one(browser, site, mobile) {
   const ctx = await browser.newContext(mobile ? { ...devices['iPhone 13'], locale: 'en-US' } : { viewport: { width: 1400, height: 900 }, locale: 'en-US' });
   const p = await ctx.newPage();
   try {
-    await p.goto(site.url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    const resp = await p.goto(site.url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    if (!resp || resp.status() !== 200) return 'la página respondió ' + (resp ? resp.status() : 'nada');
     await p.waitForTimeout(1500);
     const fid = mobile ? '#bk-m' : '#bk-side';
     const ok = await p.evaluate(async (fid) => {
