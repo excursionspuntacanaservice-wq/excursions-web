@@ -29,8 +29,8 @@
   var ZW = ['​', '‌', '‍', '⁠'], ZA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   function zw(c) { var o = '⁤'; for (var k = 0; k < c.length; k++) { var n = ZA.indexOf(c[k]); if (n < 0) continue; o += ZW[(n >> 4) & 3] + ZW[(n >> 2) & 3] + ZW[n & 3]; } return o + '⁤'; }
   // Nada de códigos a la vista (Carlos 4-dic 10:31): el link y el QR rastrean solos; en WhatsApp el código va invisible.
-  function show(code) {
-    var link = SITE + '?r=' + code;
+  function show(code, lk) {
+    var link = /^https:\/\/excursionspuntacana\.net\/[a-z0-9-]*(\.html)?\?r=[A-Z0-9]+$/.test(lk || '') ? lk : SITE + '?r=' + code;
     var waEn = 'https://wa.me/' + WA + '?text=' + encodeURIComponent("Hi! I'd like info about tours in Punta Cana" + zw(code));
     var waEs = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('¡Hola! Quiero información de excursiones en Punta Cana' + zw(code));
     var en = 'Hi! 🌴 For your excursions in Punta Cana, this is the tour provider I recommend: Excursions Punta Cana.\n\n' +
@@ -46,7 +46,7 @@
     $('#sc-wa-en').href = 'https://wa.me/?text=' + encodeURIComponent(en);
     $('#sc-wa-es').href = 'https://wa.me/?text=' + encodeURIComponent(es);
     $('#sc-form').hidden = true; $('#sc-out').hidden = false; try { $('#alta').scrollIntoView({ behavior: 'smooth' }); } catch (e) {}
-    try { localStorage.setItem('sc_code', code); } catch (e) {}
+    try { localStorage.setItem('sc_code', code); localStorage.setItem('sc_link', link); } catch (e) {}
   }
 
   $$('[data-copy]').forEach(function (b) {
@@ -73,10 +73,10 @@
     var fail = function () { btn.disabled = false; msg.textContent = L === 'en' ? 'It did not go through. Try again in a minute or write to us on WhatsApp +1 (829) 962-1705.' : 'No se pudo registrar. Inténtalo en un minuto o escríbenos por WhatsApp al +1 (829) 962-1705.'; msg.hidden = false; };
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), credentials: 'omit' })
       .then(function (r) { return r.json(); })
-      .then(function (j) { if (j && j.ok && j.code) show(j.code); else fail(); }, fail);
+      .then(function (j) { if (j && j.ok && j.code) show(j.code, j.link); else fail(); }, fail);
   });
 
-  try { var saved = localStorage.getItem('sc_code'); if (saved && /^[A-Z]{3,12}[0-9]{0,2}$/.test(saved)) show(saved); } catch (e) {}
+  try { var saved = localStorage.getItem('sc_code'); if (saved && /^[A-Z]{3,12}[0-9]{0,2}$/.test(saved)) show(saved, localStorage.getItem('sc_link')); } catch (e) {}
   // Si cambia de idioma con la tarjeta abierta, el texto de activación sigue su idioma.
-  $$('.sc-lang button').forEach(function (b) { b.addEventListener('click', function () { try { var c = localStorage.getItem('sc_code'); if (c && !$('#sc-out').hidden) show(c); } catch (e) {} }); });
+  $$('.sc-lang button').forEach(function (b) { b.addEventListener('click', function () { try { var c = localStorage.getItem('sc_code'); if (c && !$('#sc-out').hidden) show(c, localStorage.getItem('sc_link')); } catch (e) {} }); });
 })();
