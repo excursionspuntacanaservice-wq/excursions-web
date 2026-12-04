@@ -1048,6 +1048,18 @@
     var go = function () { if (mob()) openM(); else { try { bkT.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { bkT.scrollIntoView(); } } ev('deadtap_chip'); };
     el.style.cursor = 'pointer'; el.setAttribute('role', 'link'); el.setAttribute('tabindex', '0');
     el.addEventListener('click', go); el.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); }); });
+  // Clarity 4-dic (paginas de hotel desde ChatGPT, p. ej. tours-from-excellence-el-carmen: clics muertos): en la tabla
+  // "Tour · Recogida · Precio" solo el nombre del tour era enlace; tocar la hora o el precio no hacia nada.
+  // Ahora toda la fila es tocable: si el enlace es un tour con formulario, va directo a la reserva (#bk-side); si no, al mismo enlace.
+  var TBK = /(^|\/)(saona-island|catalina-island|santo-domingo|snorkeling-punta-cana|party-boat|horseback-riding|buggy|atv|dolphin-explorer)\.html$/;
+  $$('.art-tbl tbody tr').forEach(function (tr) {
+    var c0 = tr.cells && tr.cells[0], links = $$('a[href]', tr);
+    if (!c0 || links.length !== 1 || !c0.contains(links[0]) || $('button,input,select', tr)) return;
+    var a = links[0], h = a.getAttribute('href') || '';
+    if (!/^[a-z0-9\/._-]+\.html(#[a-z0-9_-]+)?$/i.test(h)) return;
+    var dest = (h.indexOf('#') < 0 && TBK.test(h)) ? h + '#bk-side' : h;
+    tr.style.cursor = 'pointer';
+    tr.addEventListener('click', function (e) { if (e.target.closest('a,button,summary')) return; ev('deadtap_tblrow'); window.location.href = dest; }); });
 
   // pagó: Sofia deja de recordarle la reserva a medias
   if (/thanks\.html$/.test(location.pathname)) { try { localStorage.setItem('sf_paid', String(Date.now())); } catch (err) {} }
