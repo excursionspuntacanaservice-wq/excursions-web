@@ -46,6 +46,18 @@
       return (old.s + (cur && cur !== old.s ? ' | ultimo: ' + cur : '')).slice(0, 200) + gs;
     } catch (e) { return (cur || 'directo').slice(0, 200); }
   })();
+  // Referidor (4-dic, Michael de Airbnb): link excursionspuntacana.net/?r=MICHAEL. El código se guarda 30 días en el navegador
+  // (gana el primero) y viaja en "fuente" → Stripe metadata y Sheet col W como "socio:MICHAEL". Adultos y niños ya van en columnas aparte.
+  var SOCIO = (function () {
+    try {
+      var q = (new URLSearchParams(window.location.search).get('r') || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), o = null;
+      try { o = JSON.parse(localStorage.getItem('epc_socio') || 'null'); } catch (e) {}
+      if (o && (!o.c || (Date.now() - o.t) > 30 * 864e5)) o = null;
+      if (!o && /^[A-Z]{3,12}[0-9]{0,2}$/.test(q)) { o = { c: q, t: Date.now() }; localStorage.setItem('epc_socio', JSON.stringify(o)); }
+      return o ? o.c : '';
+    } catch (e) { return ''; }
+  })();
+  if (SOCIO) SRC = ('socio:' + SOCIO + ' | ' + SRC).slice(0, 240);
   function ev(name) { try { if (typeof window.clarity === 'function') window.clarity('event', name); } catch (e) {} }
   // Página de UN hotel (tours-from-X / excursiones-desde-X / saona-island-from-X): el visitante de ChatGPT ya dijo su hotel.
   // Lo guardamos para que el formulario del tour y el WhatsApp lo traigan escrito (29-nov: había que escribirlo otra vez).
