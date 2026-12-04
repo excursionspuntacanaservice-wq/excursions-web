@@ -1,0 +1,23 @@
+# Vigía cada 15 min (4-dic): escenarios de pago de Make activos; si no, los reactiva y avisa por WhatsApp. $0 (API de Make no gasta operaciones).
+name: Vigía de pagos en Make (cada 15 min)
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Escenarios de pago activos
+        env:
+          MAKE_TOKEN: ${{ secrets.MAKE_TOKEN }}
+          ALERT_HOOK: ${{ secrets.ALERT_HOOK }}
+          ALERT_KEY: ${{ secrets.ALERT_KEY }}
+        run: node tools/vigia_make.js
