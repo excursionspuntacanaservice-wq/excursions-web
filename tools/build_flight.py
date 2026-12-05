@@ -180,6 +180,6 @@ out.append('<div class="lsw" role="group" aria-label="Language">' + ''.join(f'<b
 out += ['</header>', '<main class="wrapx">']
 out += [body(lg) for lg in ORDER]
 out += ['<p class="foot"><b>CARLOS CASTILLO</b> · EXCURSIONS PUNTA CANA<br>CASTILLO GLOBAL LLC · <a href="mailto:info@excursionspuntacana.net">INFO@EXCURSIONSPUNTACANA.NET</a></p>',
-        '</main>', '<script src="flight.js?v=1" defer></script>', '<script src="app.js?v=fl1206" defer></script></body></html>\n']
+        '</main>', '<script src="flight.js?v=1" defer></script>', '<script src="app.js?v=fl1206b" defer></script></body></html>\n']
 (ROOT / 'flight.html').write_text('\n'.join(out))
 print('flight.html OK')
