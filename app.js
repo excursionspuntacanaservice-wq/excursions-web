@@ -59,6 +59,60 @@
   })();
   if (SOCIO) SRC = ('socio:' + SOCIO + ' | ' + SRC).slice(0, 240);
   window.EPC_SOCIO = SOCIO; // sofia.js (chat de la web) lo manda a Sofía
+  // Oferta del vuelo Zúrich–Punta Cana (Carlos 6-dic): QR → flight.html?r=ZURICH. Con ese código guardado (30 días en este navegador)
+  // la web muestra los precios con 10 % menos (no Delfines) y cobra por un webhook APARTE (Make 7322513, copia de 6697046 que aplica
+  // el 10 % en el servidor y exige socio:ZURICH). El checkout normal 6697046 no se toca. Sofía aplica el mismo 10 % (sofia-bot).
+  var OFERTAS = { ZURICH: 10 }, OFERTA = OFERTAS[SOCIO] || 0, OF = OFERTA ? (100 - OFERTA) / 100 : 1;
+  if (OFERTA) HOOK = 'https://hook.us2.make.com/holm875lmc5gaulylkm54u7cgm82hl64';
+  window.EPC_OFERTA = OFERTA;
+  function ofSlug(sl) { return OFERTA && sl !== 'dolphin-explorer' && sl !== 'private-boat' && sl !== 'barco-privado'; }
+  var ofR2 = function (x) { return Math.round(x * 100) / 100; };
+  if (OFERTA) (function () {
+    try {
+      Array.prototype.forEach.call(document.querySelectorAll('form.bk[data-slug], .qk'), function (f) {
+        var tg = f.dataset.target && document.getElementById(f.dataset.target), sl0 = f.dataset.slug || (tg && tg.dataset.slug) || '';
+        if (!sl0 || !ofSlug(sl0)) return;
+        if (f.dataset.opts) { try { var op = JSON.parse(f.dataset.opts); op.forEach(function (o) { if (o.p) o.p = ofR2(o.p * OF); }); f.dataset.opts = JSON.stringify(op); } catch (e) {} }
+        if (f.dataset.adult) f.dataset.adult = String(ofR2(parseFloat(f.dataset.adult) * OF));
+        if (f.dataset.child) f.dataset.child = String(ofR2(parseFloat(f.dataset.child) * OF));
+        if (f.dataset.veh) { try { var v = JSON.parse(f.dataset.veh); v.forEach(function (t) { (t.v || []).forEach(function (o) { o.p = ofR2(o.p * OF); }); }); f.dataset.veh = JSON.stringify(v); } catch (e) {} }
+      });
+      var lgp = (document.documentElement.lang || 'en').slice(0, 2), sl = (document.querySelector('form.bk[data-slug]') || {}).dataset;
+      var dl = sl && sl.slug === 'dolphin-explorer';
+      var TX = {
+        en: dl ? '✈️ Flight offer active · not valid for the dolphin tour (fixed price)' : '✈️ Your flight offer is active: 10% off your total when you book here (Saona $67.50 instead of $75)',
+        de: dl ? '✈️ Flugangebot aktiv · gilt nicht für die Delfin-Tour (Festpreis)' : '✈️ Ihr Flugangebot ist aktiv: 10 % Rabatt auf Ihren Gesamtpreis bei Buchung hier (Saona $67.50 statt $75)',
+        es: dl ? '✈️ Oferta del vuelo activa · no aplica a delfines (precio fijo)' : '✈️ Tu oferta del vuelo está activa: 10 % menos en tu total al reservar aquí (Saona $67.50 en vez de $75)',
+        fr: dl ? '✈️ Offre du vol active · non valable pour les dauphins (prix fixe)' : '✈️ Votre offre du vol est active : −10 % sur votre total en réservant ici (Saona $67.50 au lieu de $75)',
+        it: dl ? '✈️ Offerta del volo attiva · non valida per i delfini (prezzo fisso)' : '✈️ La tua offerta del volo è attiva: −10% sul totale prenotando qui (Saona $67.50 invece di $75)'
+      };
+      var b = document.createElement('div'); b.className = 'of-bar'; b.setAttribute('role', 'status');
+      b.style.cssText = 'background:#0e7c86;color:#fff;font:600 14px/1.35 system-ui,sans-serif;text-align:center;padding:9px 14px;position:relative;z-index:50';
+      b.textContent = TX[lgp] || TX.en;
+      if (sl && sl.slug && sl.slug !== 'saona-island' && !dl) b.textContent = b.textContent.replace(/\s*\((Saona|Saona Island)[^)]*\)$/, '');
+      var go = function () {
+        var of = document.querySelector('.offer'), hdr = document.querySelector('.hdr');
+        if (of) { b.style.borderRadius = '12px'; b.style.margin = '0 0 12px'; of.insertBefore(b, of.firstChild); }
+        else {
+          document.body.insertBefore(b, document.body.firstChild);
+          if (hdr && getComputedStyle(hdr).position === 'absolute') hdr.style.top = b.offsetHeight + 'px';
+        }
+        // precio grande, barra fija y botón: $75 → $67.50 con el original tachado (solo en la página del tour con su precio)
+        var f0 = document.querySelector('form.bk[data-slug]');
+        if (f0 && ofSlug(f0.dataset.slug)) {
+          var bp = parseFloat(f0.dataset.adult);
+          try { if (f0.dataset.opts) bp = Math.min.apply(null, JSON.parse(f0.dataset.opts).map(function (o) { return o.p; })); else if (f0.dataset.veh) bp = Math.min.apply(null, [].concat.apply([], JSON.parse(f0.dataset.veh).map(function (t) { return (t.v || []).map(function (o) { return o.p; }); }))); } catch (e) {}
+          var was = money(Math.round(bp / OF)), now = money(bp);
+          Array.prototype.forEach.call(document.querySelectorAll('.offer-p b, .mbar-p b'), function (el) {
+            if (el.textContent.trim() !== was) return;
+            el.textContent = now; var st = document.createElement('s'); st.textContent = was; st.style.cssText = 'font-size:.5em;opacity:.6;margin-left:.3em;font-weight:600'; el.appendChild(st);
+          });
+          Array.prototype.forEach.call(document.querySelectorAll('.qk-desk, .v2-save'), function (el) { if (el.textContent.indexOf(was) > -1 && el.children.length === 0) el.textContent = el.textContent.replace(was, now); });
+        }
+      };
+      if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+    } catch (e) {}
+  })();
   function ev(name) { try { if (typeof window.clarity === 'function') window.clarity('event', name); } catch (e) {} }
   // Página de UN hotel (tours-from-X / excursiones-desde-X / saona-island-from-X): el visitante de ChatGPT ya dijo su hotel.
   // Lo guardamos para que el formulario del tour y el WhatsApp lo traigan escrito (29-nov: había que escribirlo otra vez).
@@ -118,6 +172,8 @@
       if (!SOCIO || a.href.indexOf('18299621705') < 0) return;
       try { fetch('https://sofia-bot-0s0d.onrender.com/socios/clic', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ s: SOCIO }), keepalive: true, credentials: 'omit' }); } catch (e) {}
       var u = new URL(a.href), txt = (u.searchParams.get('text') || '').replace(/[\u200B\u200C\u200D\u2060\u2064]/g, '').trim();
+      // Oferta del vuelo: además del código invisible, una frase corta y natural que Sofía reconoce aunque WhatsApp quite los invisibles.
+      if (OFERTA && !/z[uü]ri(ch|go)/i.test(txt)) { var lo = (document.documentElement.lang || 'en').slice(0, 2); txt += ' ' + ({ de: '(Angebot Flug aus Zürich)', fr: '(offre vol depuis Zurich)', it: '(offerta volo da Zurigo)', es: '(oferta vuelo desde Zúrich)' }[lo] || '(flight from Zurich offer)'); }
       u.searchParams.set('text', txt + zw(SOCIO)); a.href = u.toString();
     } catch (e) {}
   }
@@ -377,7 +433,7 @@
     function zone85() { return !vip && zoneHot(); }
     function vipZone() { return vip && zoneHot(); }
     function pax() { return (a ? +a.value : 0) + (c ? +c.value : 0); }
-    function total() { if (veh && veh.length) return vTotal(); var z = zone85(); return (a ? +a.value : 0) * (z ? 85 : adult) + (c ? +c.value : 0) * (z ? 42.5 : child); }
+    function total() { if (veh && veh.length) return vTotal(); var z = zone85(), zf = ofSlug(form.dataset.slug) ? OF : 1; return ofR2((a ? +a.value : 0) * (z ? 85 * zf : adult) + (c ? +c.value : 0) * (z ? 42.5 * zf : child)); }
     // product options (dolphin programs, buggy vehicles, private boat sizes): pick one, price and WhatsApp text follow it
     var opts = null, optI = 0;
     try { opts = form.dataset.opts ? JSON.parse(form.dataset.opts) : null; } catch (e) { opts = null; }
@@ -676,7 +732,7 @@
     var qh = $('[name=hotel]', q), qwa = $('.qk-wa', q), TQ = S[L] || S.en, qtl = q.dataset.tourL || '', qsl = q.dataset.slug || '';
     function qz() { return !!qh && PK_GROUP[qsl] === 'isl' && ZONE85.test(normH(qh.value)); }
     function upd() {
-      var z = qz(); qt.textContent = money((+qa.value || 0) * (z ? 85 : ad) + (+qc.value || 0) * (z ? 42.5 : ch));
+      var qtg = q.dataset.target && document.getElementById(q.dataset.target), z = qz(), zf = ofSlug(qsl || (qtg && qtg.dataset.slug) || '') ? OF : 1; qt.textContent = money(ofR2((+qa.value || 0) * (z ? 85 * zf : ad) + (+qc.value || 0) * (z ? 42.5 * zf : ch)));
       if (qwa) { var d = $('input[name=date]', q), t = TQ.wa_msg.replace('{tour}', qtl);
         if (d && d.value) t += TQ.wa_on.replace('{d}', fmtDate(d.value, L));
         t += TQ.wa_for.replace('{a}', qa.value); if (+qc.value > 0) t += TQ.wa_kids.replace('{c}', qc.value);
@@ -843,7 +899,7 @@
       if (!t || !a) { brk.textContent = ''; return; }
       if ($('.bk-veh', fm)) { brk.textContent = T.brk_veh.replace('{t}', t); return; }
       var na = +a.value || 1, nc = c ? (+c.value || 0) : 0;
-      var p = na + (na === 1 ? T.adult : T.adults) + (nc > 0 ? ' + ' + nc + (nc === 1 ? T.child : T.children) : ' × $' + (fm.dataset.adult || '75'));
+      var p = na + (na === 1 ? T.adult : T.adults) + (nc > 0 ? ' + ' + nc + (nc === 1 ? T.child : T.children) : ' × ' + money(parseFloat(fm.dataset.adult || '75'))) + (ofSlug(fm.dataset.slug) ? ' (−10%)' : '');
       brk.textContent = T.brk.replace('{p}', p).replace('{t}', t);
     };
     var showStep = function (step) {
