@@ -103,14 +103,50 @@
           var bp = parseFloat(f0.dataset.adult);
           try { if (f0.dataset.opts) bp = Math.min.apply(null, JSON.parse(f0.dataset.opts).map(function (o) { return o.p; })); else if (f0.dataset.veh) bp = Math.min.apply(null, [].concat.apply([], JSON.parse(f0.dataset.veh).map(function (t) { return (t.v || []).map(function (o) { return o.p; }); }))); } catch (e) {}
           var was = money(Math.round(bp / OF)), now = money(bp);
-          Array.prototype.forEach.call(document.querySelectorAll('.offer-p b, .mbar-p b'), function (el) {
-            if (el.textContent.trim() !== was) return;
-            el.textContent = now; var st = document.createElement('s'); st.textContent = was; st.style.cssText = 'font-size:.5em;opacity:.6;margin-left:.3em;font-weight:600'; el.appendChild(st);
+          var euM = function (x) { return (x % 1 ? x.toFixed(2).replace('.', ',') : String(x)) + ' $'; };
+          Array.prototype.forEach.call(document.querySelectorAll('.offer-p b, .mbar-p b, .bk-price b'), function (el) {
+            var tx = el.textContent.trim(), eu = /^\d+(?:[.,]\d+)?\s*\$$/.test(tx); // "65 $" (DE/FR/IT) o "$65"
+            if (!(tx === was || (eu && parseFloat(tx.replace(',', '.')) === Math.round(bp / OF)))) return;
+            el.textContent = eu ? euM(bp) : now; var st = document.createElement("s"); st.textContent = eu ? tx : was; st.style.cssText = 'font-size:.5em;opacity:.6;margin-left:.3em;font-weight:600'; el.appendChild(st);
           });
-          Array.prototype.forEach.call(document.querySelectorAll('.qk-desk, .v2-save'), function (el) { if (el.textContent.indexOf(was) > -1 && el.children.length === 0) el.textContent = el.textContent.replace(was, now); });
+          Array.prototype.forEach.call(document.querySelectorAll('.qk-desk, .v2-save'), function (el) { if (el.children.length) return; var w2 = Math.round(bp / OF) + ' $'; if (el.textContent.indexOf(money(Math.round(bp / OF))) > -1) el.textContent = el.textContent.replace(money(Math.round(bp / OF)), now); else if (el.textContent.indexOf(w2) > -1) el.textContent = el.textContent.replace(w2, euM(bp)); });
+          // ahorro frente al mostrador del hotel recalculado con el precio con descuento ("Save ~$45 vs ~$120" → ~$52.50)
+          Array.prototype.forEach.call(document.querySelectorAll('.v2-save'), function (el) {
+            if (el.children.length) return;
+            var nums = (el.textContent.match(/\$\d+(?:\.\d+)?/g) || []).map(function (x) { return parseFloat(x.slice(1)); });
+            if (nums.length < 2) return;
+            var desk = Math.max.apply(null, nums), old = nums.filter(function (x) { return x !== desk; })[0];
+            if (old == null) return;
+            el.textContent = el.textContent.replace('$' + old, money(ofR2(desk - bp)).replace(/\.00$/, ''));
+          });
+          // precio de niños en el texto de la oferta ("Kids 5–8 $37.50" → $33.75)
+          var cp = parseFloat(f0.dataset.child);
+          if (cp > 0) {
+            // niños ($37.50 → $33.75) y total familia de 4 ($225 → $202.50)
+            var pairs = [[money(ofR2(cp / OF)), money(cp)], [money(ofR2(2 * bp / OF + 2 * cp / OF)), money(ofR2(2 * bp + 2 * cp))], ['$85 ', money(ofR2(85 * OF)) + ' '], ['$42.50 ', money(ofR2(42.5 * OF)) + ' ']].filter(function (q) { return q[0] !== was; });
+            Array.prototype.forEach.call(document.querySelectorAll('.offer, .mbar, .qk-desk, .bk-top'), function (root) {
+              var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nd;
+              while ((nd = tw.nextNode())) pairs.forEach(function (q) { if (nd.nodeValue.indexOf(q[0]) > -1) nd.nodeValue = nd.nodeValue.split(q[0]).join(q[1]); });
+            });
+          }
         }
       };
+      // Viajeros del vuelo: aún no tienen número de habitación. Que el formulario no les haga dudar.
+      var hotelNote = function () {
+        var NT = { en: 'No room number needed. Write your hotel as it appears in your booking; we confirm the exact pickup time by email.',
+          de: 'Keine Zimmernummer nötig. Hotel wie in Ihrer Buchung eingeben; die genaue Abholzeit bestätigen wir per E-Mail.',
+          fr: 'Pas besoin de numéro de chambre. Indiquez votre hôtel comme dans votre réservation ; nous confirmons l’heure de prise en charge par e-mail.',
+          it: 'Non serve il numero di camera. Scrivi l’hotel come nella tua prenotazione; confermiamo l’orario di prelievo via email.',
+          es: 'No hace falta número de habitación. Escribe tu hotel como aparece en tu reserva; te confirmamos la hora de recogida por correo.' };
+        Array.prototype.forEach.call(document.querySelectorAll('form.bk input[name=hotel]'), function (h) {
+          var f = h.closest('form'); if (!f || !ofSlug(f.dataset.slug) || h.parentNode.querySelector('.of-hn')) return;
+          var n = document.createElement('small'); n.className = 'of-hn'; n.textContent = NT[lgp] || NT.en;
+          n.style.cssText = 'display:block;margin-top:6px;color:#0e7c86;font-size:.82rem;line-height:1.35;font-weight:600';
+          h.insertAdjacentElement('afterend', n);
+        });
+      };
       if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hotelNote); else hotelNote();
     } catch (e) {}
   })();
   function ev(name) { try { if (typeof window.clarity === 'function') window.clarity('event', name); } catch (e) {} }
