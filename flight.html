@@ -75,64 +75,58 @@ h2.h{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:1.75rem;marg
 .bar a{text-decoration:none;font-weight:800;border-radius:14px;padding:14px;text-align:center}
 .bar .b1{flex:1;background:var(--sun);color:#fff}
 .bar .b2{background:#fff;color:#1f9e57;border:1.5px solid #cfe9da}
+
+.lsw{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+.lsw button{min-width:52px;letter-spacing:1px;font:800 .9rem Figtree,system-ui,sans-serif;color:#fff;background:rgba(8,26,40,.42);border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:7px 12px;cursor:pointer}
+.lsw button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.lx{display:none}.lx[data-l=en]{display:block}
+.fj .lx{display:none}.fj .lx.on{display:block}
+.hero .lx[data-l=en],.fj .hero .lx.on{display:flex;flex-direction:column;align-items:center}.fj .hero .lx[data-l=en]:not(.on){display:none}
+.lead2{text-align:center;font-size:1rem;line-height:1.45;color:var(--ink);margin:-120px auto 18px;max-width:30rem;position:relative;z-index:3;background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 18px 50px rgba(11,34,51,.16)}
+.lead2+.price{margin-top:0}
 </style>
 </head><body>
 <header class="hero">
 <picture><source type="image/webp" srcset="img/saona_cat_pool-1600.webp"><img src="img/saona_cat_pool-1600.jpg" alt="Catamaran in the natural pool at Saona Island" width="1600" height="900"></picture>
 <img class="logo" src="img/logo.png" alt="Excursions Punta Cana" width="180" height="159">
 <div class="brand">EXCURSIONS PUNTA CANA</div>
-<div class="badge">✈️ Flight offer · Flugangebot</div>
-<div class="n">10<span>%</span> OFF</div>
-<div class="w">your Punta Cana excursions</div>
-<div class="d">10 % Rabatt auf Ihre Ausflüge</div>
-<div class="lang"><a href="#en">English</a><a href="#de">Deutsch</a></div>
-<p class="lead">Nice to meet you on the flight from Zurich. Your 10% is applied automatically when you book from this page.</p>
+<div class="lx" data-l="en" lang="en"><div class="badge">✈️ Flight offer from Zurich</div><div class="n">10<span>%</span> OFF</div><div class="w">your Punta Cana excursions</div></div>
+<div class="lx" data-l="de" lang="de"><div class="badge">✈️ Flugangebot ab Zürich</div><div class="n">−10<span>%</span></div><div class="w">auf Ihre Ausflüge in Punta Cana</div></div>
+<div class="lx" data-l="fr" lang="fr"><div class="badge">✈️ Offre du vol depuis Zurich</div><div class="n">−10<span>%</span></div><div class="w">sur vos excursions à Punta Cana</div></div>
+<div class="lx" data-l="it" lang="it"><div class="badge">✈️ Offerta del volo da Zurigo</div><div class="n">−10<span>%</span></div><div class="w">sulle tue escursioni a Punta Cana</div></div>
+<div class="lx" data-l="es" lang="es"><div class="badge">✈️ Oferta del vuelo desde Zúrich</div><div class="n">−10<span>%</span></div><div class="w">en tus excursiones en Punta Cana</div></div>
+<div class="lsw" role="group" aria-label="Language"><button type="button" data-set="en" aria-pressed="false" lang="en" title="English">EN</button><button type="button" data-set="de" aria-pressed="false" lang="de" title="Deutsch">DE</button><button type="button" data-set="fr" aria-pressed="false" lang="fr" title="Français">FR</button><button type="button" data-set="it" aria-pressed="false" lang="it" title="Italiano">IT</button><button type="button" data-set="es" aria-pressed="false" lang="es" title="Español">ES</button></div>
 </header>
-
-<main class="wrapx" id="en">
+<main class="wrapx">
+<div class="lx" data-l="en" lang="en">
+<p class="lead2">Nice to meet you on the flight from Zurich. Your 10% is applied automatically when you book from this page.</p>
 <div class="price">
 <div class="t">SAONA ISLAND · YOUR PRICE</div>
 <div class="p">$67.50<s>$75</s></div>
 <div class="u">per adult · kids 5–8 $33.75 · hotel pickup included</div>
 <a class="cta" href="saona-island.html">See dates and book</a>
-<p class="fine">You see your total before paying. Hotel tour desks charge about $120.</p>
+<p class="fine">You see your total before paying.</p>
 </div>
-
-<section class="vs" aria-label="Price comparison">
+<section class="vs">
 <div class="k2">BEFORE YOU BOOK AT YOUR HOTEL</div>
 <h3>Same island. Much less than the hotel.</h3>
 <div class="row r1"><span>Hotel tour desk · Saona</span><b>≈ $120</b></div>
 <div class="row r2"><span>With Carlos · this page</span><b>$67.50</b></div>
 <div class="sv">You save about $105 per couple</div>
-<ul><li>Pickup at your hotel with an exact time</li><li>Free cancellation up to 24 h, full refund</li><li>Pay securely by card or Apple Pay</li><li>Answers on WhatsApp in minutes, also in German</li></ul>
+<ul><li>Pickup at your hotel with an exact time</li><li>Free cancellation up to 24 h, full refund</li><li>Pay securely by card or Apple Pay</li><li>Answers on WhatsApp in minutes, in your language</li></ul>
 <p class="tip">Tip: check this page before you pay anyone at the resort.</p>
 </section>
-
 <div class="me"><div class="av">C</div><p>I’m <b>Carlos Castillo</b>, owner of <b>Excursions Punta Cana</b>, a local tour company in Punta Cana. We pick you up at your hotel, you pay by card online, and if your plans change you cancel for free up to 24 hours before.</p></div>
-
-<div class="pills">
-<div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><div>Hotel pickup<small>Exact time for your hotel</small></div></div>
-<div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><div>Free cancellation<small>Up to 24 h, full refund</small></div></div>
-<div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div>Card · Apple Pay<small>Secure on Stripe, no cash</small></div></div>
-<div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V7l8-3.5L20 7v13M2.5 20h19"/></svg><div>Registered company<small>CASTILLO GLOBAL LLC (USA)</small></div></div>
-</div>
-
+<div class="pills"><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><div>Hotel pickup<small>Exact time for your hotel</small></div></div><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><div>Free cancellation<small>Up to 24 h, full refund</small></div></div><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div>Card · Apple Pay<small>Secure on Stripe, no cash</small></div></div><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V7l8-3.5L20 7v13M2.5 20h19"/></svg><div>Registered company<small>CASTILLO GLOBAL LLC (USA)</small></div></div></div>
 <p class="k">SAONA ISLAND</p>
 <h2 class="h">Catamaran, natural pool, white sand</h2>
-<div class="gal">
-<img src="img/saona_pool_people-800.webp" alt="Natural pool at Saona" loading="lazy">
-<img src="img/saona_beach_palms-800.webp" alt="Saona beach" loading="lazy">
-<img src="img/saona_cat_dance-800.webp" alt="Music on the catamaran" loading="lazy">
-<img src="img/catalina_snorkel-800.webp" alt="Snorkel at Catalina" loading="lazy">
-</div>
+<div class="gal"><img src="img/saona_pool_people-800.webp" alt="" loading="lazy"><img src="img/saona_beach_palms-800.webp" alt="" loading="lazy"><img src="img/saona_cat_dance-800.webp" alt="" loading="lazy"><img src="img/catalina_snorkel-800.webp" alt="" loading="lazy"></div>
 <p class="note">Catamaran out, speedboat back · buffet lunch on the beach · rum, soft drinks and water on board · back around 6 PM.</p>
-
 <p class="k">★★★★★ 5.0 ON GOOGLE</p>
 <div class="rvs">
-<div class="rv"><span class="st">★★★★★</span><q>If you go to Punta Cana, do Saona. Turquoise water, great food, and a beautiful spot. We paid $75 and it was way better than what the hotel was trying to sell us.</q><span><b>Andy A.</b> · Google review</span></div>
-<div class="rv"><span class="st">★★★★★</span><q>I loved how well organized they are. No long waits, everything explained clearly, and always making sure we had a good time.</q><span><b>Estarling D.</b> · Google review</span></div>
+<div class="rv"><span class="st">★★★★★</span><q lang="en">If you go to Punta Cana, do Saona. Turquoise water, great food, and a beautiful spot. We paid $75 and it was way better than what the hotel was trying to sell us.</q><span><b>Andy A.</b> · Google review</span></div>
+<div class="rv"><span class="st">★★★★★</span><q lang="en">I loved how well organized they are. No long waits, everything explained clearly, and always making sure we had a good time.</q><span><b>Estarling D.</b> · Google review</span></div>
 </div>
-
 <p class="k">10 TOURS · 10% OFF EACH</p>
 <h2 class="h">Choose your day</h2>
 <div class="tl">
@@ -148,34 +142,39 @@ h2.h{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:1.75rem;marg
 <a href="atv.html"><img src="img/atv-800.webp" alt="" loading="lazy"><span><b>ATV (quad)</b><small>Your own quad, Macao trails · per ATV</small></span><em>$72<s>$80</s></em></a>
 </div>
 <p class="note">Your 10% stays saved on this phone for 30 days: open this page again when you know your dates. Every tour 10% off except the dolphin tour (fixed price).</p>
-
-<section class="de" id="de" lang="de">
-<p class="k">DEUTSCH</p>
-<h2 class="h">10 % Rabatt auf Ihre Ausflüge</h2>
-<div class="me"><div class="av">C</div><p>Schön, Sie im Flug aus Zürich kennengelernt zu haben. Ich bin <b>Carlos Castillo</b>, Inhaber von <b>Excursions Punta Cana</b>, einem lokalen Tourenanbieter in Punta Cana. Ihre 10 % werden automatisch abgezogen, wenn Sie über diese Seite buchen.</p></div>
-<div class="price" style="margin-top:16px">
+<div class="bar"><a class="b1" href="saona-island.html">Book Saona · $67.50</a><a class="b2" href="https://wa.me/18299621705?text=Hi%21%20I%20met%20Carlos%20on%20the%20flight%20from%20Zurich.%20I%27d%20like%20to%20book%20with%20the%2010%25%20flight%20offer." target="_blank" rel="noopener">WhatsApp</a></div>
+</div>
+<div class="lx" data-l="de" lang="de">
+<p class="lead2">Schön, Sie im Flug aus Zürich kennengelernt zu haben. Ihre 10 % werden automatisch abgezogen, wenn Sie über diese Seite buchen.</p>
+<div class="price">
 <div class="t">INSEL SAONA · IHR PREIS</div>
 <div class="p">$67.50<s>$75</s></div>
 <div class="u">pro Erwachsener · Kinder 5–8 $33.75 · Hotelabholung inklusive</div>
 <a class="cta" href="de/saona-island.html">Termine ansehen und buchen</a>
-<p class="fine">Sie sehen den Gesamtpreis vor der Zahlung. Am Hotelschalter ca. $120.</p>
+<p class="fine">Sie sehen den Gesamtpreis vor der Zahlung.</p>
 </div>
-
-<section class="vs" aria-label="Preisvergleich">
+<section class="vs">
 <div class="k2">BEVOR SIE IM HOTEL BUCHEN</div>
 <h3>Gleiche Insel. Viel günstiger als im Hotel.</h3>
 <div class="row r1"><span>Hotel-Tourschalter · Saona</span><b>≈ $120</b></div>
 <div class="row r2"><span>Mit Carlos · diese Seite</span><b>$67.50</b></div>
 <div class="sv">Sie sparen ca. $105 pro Paar</div>
-<ul><li>Abholung am Hotel mit genauer Uhrzeit</li><li>Gratis-Storno bis 24 Std., volle Rückerstattung</li><li>Sicher zahlen mit Karte oder Apple Pay</li><li>WhatsApp-Antwort in Minuten, auch auf Deutsch</li></ul>
+<ul><li>Abholung am Hotel mit genauer Uhrzeit</li><li>Gratis-Storno bis 24 Std., volle Rückerstattung</li><li>Sicher zahlen mit Karte oder Apple Pay</li><li>WhatsApp-Antwort in Minuten, auf Deutsch</li></ul>
 <p class="tip">Tipp: Schauen Sie hier nach, bevor Sie im Resort etwas bezahlen.</p>
 </section>
-<div class="pills">
-<div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><div>Hotelabholung<small>Genaue Uhrzeit für Ihr Hotel</small></div></div>
-<div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><div>Gratis-Storno<small>Bis 24 Std., volle Rückerstattung</small></div></div>
-<div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div>Karte · Apple Pay<small>Sicher über Stripe, kein Bargeld</small></div></div>
-<div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V7l8-3.5L20 7v13M2.5 20h19"/></svg><div>Eingetragene Firma<small>CASTILLO GLOBAL LLC (USA)</small></div></div>
+<div class="me"><div class="av">C</div><p>Ich bin <b>Carlos Castillo</b>, Inhaber von <b>Excursions Punta Cana</b>, einem lokalen Tourenanbieter in Punta Cana. Wir holen Sie am Hotel ab, Sie zahlen online mit Karte, und wenn sich Ihre Pläne ändern, stornieren Sie bis 24 Stunden vorher kostenlos.</p></div>
+<div class="pills"><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><div>Hotelabholung<small>Genaue Uhrzeit für Ihr Hotel</small></div></div><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><div>Gratis-Storno<small>Bis 24 Std., volle Rückerstattung</small></div></div><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div>Karte · Apple Pay<small>Sicher über Stripe, kein Bargeld</small></div></div><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V7l8-3.5L20 7v13M2.5 20h19"/></svg><div>Eingetragene Firma<small>CASTILLO GLOBAL LLC (USA)</small></div></div></div>
+<p class="k">INSEL SAONA</p>
+<h2 class="h">Katamaran, Naturpool, weißer Sand</h2>
+<div class="gal"><img src="img/saona_pool_people-800.webp" alt="" loading="lazy"><img src="img/saona_beach_palms-800.webp" alt="" loading="lazy"><img src="img/saona_cat_dance-800.webp" alt="" loading="lazy"><img src="img/catalina_snorkel-800.webp" alt="" loading="lazy"></div>
+<p class="note">Hinfahrt im Katamaran, Rückfahrt im Schnellboot · Buffet am Strand · Rum, Softdrinks und Wasser an Bord · zurück gegen 18 Uhr.</p>
+<p class="k">★★★★★ 5,0 BEI GOOGLE</p>
+<div class="rvs">
+<div class="rv"><span class="st">★★★★★</span><q lang="en">If you go to Punta Cana, do Saona. Turquoise water, great food, and a beautiful spot. We paid $75 and it was way better than what the hotel was trying to sell us.</q><span><b>Andy A.</b> · Google-Bewertung</span></div>
+<div class="rv"><span class="st">★★★★★</span><q lang="en">I loved how well organized they are. No long waits, everything explained clearly, and always making sure we had a good time.</q><span><b>Estarling D.</b> · Google-Bewertung</span></div>
 </div>
+<p class="k">10 TOUREN · JE 10 % RABATT</p>
+<h2 class="h">Wählen Sie Ihren Tag</h2>
 <div class="tl">
 <a href="de/saona-island.html"><img src="img/saona_pool_people-800.webp" alt="" loading="lazy"><span><b>Insel Saona</b><small>Katamaran, Naturpool, Strand-Buffet</small></span><em>$67.50<s>$75</s></em></a>
 <a href="saona-vip.html"><img src="img/hero_saona_b-800.webp" alt="" loading="lazy"><span><b>Saona VIP im Schnellboot</b><small>4 Strände + Naturpool</small></span><em>$108<s>$120</s></em></a>
@@ -188,10 +187,148 @@ h2.h{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:1.75rem;marg
 <a href="de/buggy.html"><img src="img/buggy_mud-800.webp" alt="" loading="lazy"><span><b>Buggy-Tour</b><small>Schlammpisten, Höhlenbad · pro Fahrzeug</small></span><em>$72<s>$80</s></em></a>
 <a href="de/atv.html"><img src="img/atv-800.webp" alt="" loading="lazy"><span><b>Quad (ATV)</b><small>Eigenes Quad, Pisten in Macao · pro ATV</small></span><em>$72<s>$80</s></em></a>
 </div>
-<p class="note">Ihre 10 % bleiben 30 Tage auf diesem Handy gespeichert. WhatsApp-Antwort in Minuten, auch auf Deutsch. 10 % auf alle Touren außer Delfin-Tour (Festpreis).</p>
+<p class="note">Ihre 10 % bleiben 30 Tage auf diesem Handy gespeichert: Öffnen Sie diese Seite wieder, wenn Sie Ihre Daten kennen. 10 % auf alle Touren außer der Delfin-Tour (Festpreis).</p>
+<div class="bar"><a class="b1" href="de/saona-island.html">Saona buchen · $67.50</a><a class="b2" href="https://wa.me/18299621705?text=Hallo%21%20Ich%20habe%20Carlos%20im%20Flug%20aus%20Z%C3%BCrich%20kennengelernt.%20Ich%20m%C3%B6chte%20mit%20dem%2010%20%25%20Flugangebot%20buchen." target="_blank" rel="noopener">WhatsApp</a></div>
+</div>
+<div class="lx" data-l="fr" lang="fr">
+<p class="lead2">Ravi de vous avoir rencontré sur le vol depuis Zurich. Vos 10 % sont appliqués automatiquement quand vous réservez depuis cette page.</p>
+<div class="price">
+<div class="t">ÎLE SAONA · VOTRE PRIX</div>
+<div class="p">$67.50<s>$75</s></div>
+<div class="u">par adulte · enfants 5–8 ans $33.75 · prise en charge à l’hôtel incluse</div>
+<a class="cta" href="fr/saona-island.html">Voir les dates et réserver</a>
+<p class="fine">Vous voyez le total avant de payer.</p>
+</div>
+<section class="vs">
+<div class="k2">AVANT DE RÉSERVER À VOTRE HÔTEL</div>
+<h3>Même île. Bien moins cher qu’à l’hôtel.</h3>
+<div class="row r1"><span>Comptoir excursions de l’hôtel · Saona</span><b>≈ $120</b></div>
+<div class="row r2"><span>Avec Carlos · cette page</span><b>$67.50</b></div>
+<div class="sv">Vous économisez environ $105 par couple</div>
+<ul><li>Prise en charge à votre hôtel avec une heure précise</li><li>Annulation gratuite jusqu’à 24 h, remboursement total</li><li>Paiement sécurisé par carte ou Apple Pay</li><li>Réponse sur WhatsApp en quelques minutes, en français</li></ul>
+<p class="tip">Conseil : regardez cette page avant de payer qui que ce soit au resort.</p>
 </section>
-
+<div class="me"><div class="av">C</div><p>Je suis <b>Carlos Castillo</b>, propriétaire d’<b>Excursions Punta Cana</b>, une agence locale à Punta Cana. Nous venons vous chercher à votre hôtel, vous payez par carte en ligne, et si vos plans changent, vous annulez gratuitement jusqu’à 24 heures avant.</p></div>
+<div class="pills"><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><div>Prise en charge<small>Heure précise pour votre hôtel</small></div></div><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><div>Annulation gratuite<small>Jusqu’à 24 h, remboursement total</small></div></div><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div>Carte · Apple Pay<small>Sécurisé par Stripe, sans espèces</small></div></div><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V7l8-3.5L20 7v13M2.5 20h19"/></svg><div>Société enregistrée<small>CASTILLO GLOBAL LLC (USA)</small></div></div></div>
+<p class="k">ÎLE SAONA</p>
+<h2 class="h">Catamaran, piscine naturelle, sable blanc</h2>
+<div class="gal"><img src="img/saona_pool_people-800.webp" alt="" loading="lazy"><img src="img/saona_beach_palms-800.webp" alt="" loading="lazy"><img src="img/saona_cat_dance-800.webp" alt="" loading="lazy"><img src="img/catalina_snorkel-800.webp" alt="" loading="lazy"></div>
+<p class="note">Aller en catamaran, retour en bateau rapide · buffet sur la plage · rhum, sodas et eau à bord · retour vers 18 h.</p>
+<p class="k">★★★★★ 5,0 SUR GOOGLE</p>
+<div class="rvs">
+<div class="rv"><span class="st">★★★★★</span><q lang="en">If you go to Punta Cana, do Saona. Turquoise water, great food, and a beautiful spot. We paid $75 and it was way better than what the hotel was trying to sell us.</q><span><b>Andy A.</b> · Avis Google</span></div>
+<div class="rv"><span class="st">★★★★★</span><q lang="en">I loved how well organized they are. No long waits, everything explained clearly, and always making sure we had a good time.</q><span><b>Estarling D.</b> · Avis Google</span></div>
+</div>
+<p class="k">10 EXCURSIONS · −10 % SUR CHACUNE</p>
+<h2 class="h">Choisissez votre journée</h2>
+<div class="tl">
+<a href="fr/saona-island.html"><img src="img/saona_pool_people-800.webp" alt="" loading="lazy"><span><b>Île Saona</b><small>Catamaran, piscine naturelle, déjeuner sur la plage</small></span><em>$67.50<s>$75</s></em></a>
+<a href="saona-vip.html"><img src="img/hero_saona_b-800.webp" alt="" loading="lazy"><span><b>Saona VIP en bateau rapide</b><small>4 plages + piscine naturelle</small></span><em>$108<s>$120</s></em></a>
+<a href="fr/catalina-island.html"><img src="img/catalina_snorkel-800.webp" alt="" loading="lazy"><span><b>Île Catalina</b><small>Snorkeling sur le récif + plage de sable blanc</small></span><em>$67.50<s>$75</s></em></a>
+<a href="fr/snorkeling-punta-cana.html"><img src="img/snorkel-800.webp" alt="" loading="lazy"><span><b>Catamaran snorkeling</b><small>3 h depuis Bávaro, récif + piscine naturelle</small></span><em>$67.50<s>$75</s></em></a>
+<a href="fr/party-boat.html"><img src="img/partyboat-800.webp" alt="" loading="lazy"><span><b>Party boat</b><small>Adultes 18+, open bar, piscine naturelle</small></span><em>$58.50<s>$65</s></em></a>
+<a href="https://wa.me/18299621705?text=Bonjour%20%21%20J%E2%80%99ai%20rencontr%C3%A9%20Carlos%20sur%20le%20vol%20depuis%20Zurich.%20Je%20voudrais%20Saman%C3%A1%20avec%20l%E2%80%99offre%20du%20vol%20%E2%88%9210%20%25." target="_blank" rel="noopener"><img src="img/samana_cayo-800.webp" alt="" loading="lazy"><span><b>Samaná et cascade El Limón</b><small>Journée complète, Cayo Levantado · par WhatsApp</small></span><em>$99<s>$110</s></em></a>
+<a href="fr/santo-domingo.html"><img src="img/santodomingo-800.webp" alt="" loading="lazy"><span><b>Saint-Domingue</b><small>Première ville des Amériques, déjeuner</small></span><em>$67.50<s>$75</s></em></a>
+<a href="fr/horseback-riding.html"><img src="img/horseback-800.webp" alt="" loading="lazy"><span><b>Balade à cheval</b><small>Coucher de soleil sur la plage ou campagne de Macao</small></span><em>$67.50<s>$75</s></em></a>
+<a href="fr/buggy.html"><img src="img/buggy_mud-800.webp" alt="" loading="lazy"><span><b>Buggy</b><small>Pistes de boue, baignade dans une grotte · par véhicule</small></span><em>$72<s>$80</s></em></a>
+<a href="fr/atv.html"><img src="img/atv-800.webp" alt="" loading="lazy"><span><b>Quad (ATV)</b><small>Votre propre quad, pistes de Macao · par quad</small></span><em>$72<s>$80</s></em></a>
+</div>
+<p class="note">Vos 10 % restent enregistrés sur ce téléphone pendant 30 jours : rouvrez cette page quand vous connaissez vos dates. −10 % sur toutes les excursions sauf les dauphins (prix fixe).</p>
+<div class="bar"><a class="b1" href="fr/saona-island.html">Réserver Saona · $67.50</a><a class="b2" href="https://wa.me/18299621705?text=Bonjour%20%21%20J%E2%80%99ai%20rencontr%C3%A9%20Carlos%20sur%20le%20vol%20depuis%20Zurich.%20Je%20voudrais%20r%C3%A9server%20avec%20l%E2%80%99offre%20du%20vol%20%E2%88%9210%20%25." target="_blank" rel="noopener">WhatsApp</a></div>
+</div>
+<div class="lx" data-l="it" lang="it">
+<p class="lead2">Piacere di averti conosciuto sul volo da Zurigo. Il tuo 10% si applica in automatico quando prenoti da questa pagina.</p>
+<div class="price">
+<div class="t">ISOLA SAONA · IL TUO PREZZO</div>
+<div class="p">$67.50<s>$75</s></div>
+<div class="u">per adulto · bambini 5–8 anni $33.75 · prelievo in hotel incluso</div>
+<a class="cta" href="it/saona-island.html">Vedi le date e prenota</a>
+<p class="fine">Vedi il totale prima di pagare.</p>
+</div>
+<section class="vs">
+<div class="k2">PRIMA DI PRENOTARE IN HOTEL</div>
+<h3>Stessa isola. Molto meno che in hotel.</h3>
+<div class="row r1"><span>Banco escursioni dell’hotel · Saona</span><b>≈ $120</b></div>
+<div class="row r2"><span>Con Carlos · questa pagina</span><b>$67.50</b></div>
+<div class="sv">Risparmi circa $105 a coppia</div>
+<ul><li>Prelievo in hotel con orario preciso</li><li>Cancellazione gratuita fino a 24 h, rimborso totale</li><li>Paghi sicuro con carta o Apple Pay</li><li>Risposta su WhatsApp in pochi minuti, in italiano</li></ul>
+<p class="tip">Consiglio: guarda questa pagina prima di pagare chiunque nel resort.</p>
+</section>
+<div class="me"><div class="av">C</div><p>Sono <b>Carlos Castillo</b>, titolare di <b>Excursions Punta Cana</b>, un’agenzia locale a Punta Cana. Ti veniamo a prendere in hotel, paghi con carta online e, se i tuoi piani cambiano, cancelli gratis fino a 24 ore prima.</p></div>
+<div class="pills"><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><div>Prelievo in hotel<small>Orario preciso per il tuo hotel</small></div></div><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><div>Cancellazione gratuita<small>Fino a 24 h, rimborso totale</small></div></div><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div>Carta · Apple Pay<small>Sicuro con Stripe, niente contanti</small></div></div><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V7l8-3.5L20 7v13M2.5 20h19"/></svg><div>Azienda registrata<small>CASTILLO GLOBAL LLC (USA)</small></div></div></div>
+<p class="k">ISOLA SAONA</p>
+<h2 class="h">Catamarano, piscina naturale, sabbia bianca</h2>
+<div class="gal"><img src="img/saona_pool_people-800.webp" alt="" loading="lazy"><img src="img/saona_beach_palms-800.webp" alt="" loading="lazy"><img src="img/saona_cat_dance-800.webp" alt="" loading="lazy"><img src="img/catalina_snorkel-800.webp" alt="" loading="lazy"></div>
+<p class="note">Andata in catamarano, ritorno in motoscafo · buffet in spiaggia · rum, bibite e acqua a bordo · rientro verso le 18.</p>
+<p class="k">★★★★★ 5,0 SU GOOGLE</p>
+<div class="rvs">
+<div class="rv"><span class="st">★★★★★</span><q lang="en">If you go to Punta Cana, do Saona. Turquoise water, great food, and a beautiful spot. We paid $75 and it was way better than what the hotel was trying to sell us.</q><span><b>Andy A.</b> · Recensione Google</span></div>
+<div class="rv"><span class="st">★★★★★</span><q lang="en">I loved how well organized they are. No long waits, everything explained clearly, and always making sure we had a good time.</q><span><b>Estarling D.</b> · Recensione Google</span></div>
+</div>
+<p class="k">10 ESCURSIONI · −10% SU OGNUNA</p>
+<h2 class="h">Scegli la tua giornata</h2>
+<div class="tl">
+<a href="it/saona-island.html"><img src="img/saona_pool_people-800.webp" alt="" loading="lazy"><span><b>Isola Saona</b><small>Catamarano, piscina naturale, pranzo in spiaggia</small></span><em>$67.50<s>$75</s></em></a>
+<a href="saona-vip.html"><img src="img/hero_saona_b-800.webp" alt="" loading="lazy"><span><b>Saona VIP in motoscafo</b><small>4 spiagge + piscina naturale</small></span><em>$108<s>$120</s></em></a>
+<a href="it/catalina-island.html"><img src="img/catalina_snorkel-800.webp" alt="" loading="lazy"><span><b>Isola Catalina</b><small>Snorkeling sulla barriera + spiaggia bianca</small></span><em>$67.50<s>$75</s></em></a>
+<a href="it/snorkeling-punta-cana.html"><img src="img/snorkel-800.webp" alt="" loading="lazy"><span><b>Catamarano snorkeling</b><small>3 h da Bávaro, barriera + piscina naturale</small></span><em>$67.50<s>$75</s></em></a>
+<a href="it/party-boat.html"><img src="img/partyboat-800.webp" alt="" loading="lazy"><span><b>Party boat</b><small>Adulti 18+, open bar, piscina naturale</small></span><em>$58.50<s>$65</s></em></a>
+<a href="https://wa.me/18299621705?text=Ciao%21%20Ho%20conosciuto%20Carlos%20sul%20volo%20da%20Zurigo.%20Vorrei%20Saman%C3%A1%20con%20l%E2%80%99offerta%20del%20volo%20%E2%88%9210%25." target="_blank" rel="noopener"><img src="img/samana_cayo-800.webp" alt="" loading="lazy"><span><b>Samaná e cascata El Limón</b><small>Giornata intera, Cayo Levantado · via WhatsApp</small></span><em>$99<s>$110</s></em></a>
+<a href="it/santo-domingo.html"><img src="img/santodomingo-800.webp" alt="" loading="lazy"><span><b>Santo Domingo</b><small>Prima città delle Americhe, pranzo</small></span><em>$67.50<s>$75</s></em></a>
+<a href="it/horseback-riding.html"><img src="img/horseback-800.webp" alt="" loading="lazy"><span><b>Passeggiata a cavallo</b><small>Tramonto in spiaggia o campagna di Macao</small></span><em>$67.50<s>$75</s></em></a>
+<a href="it/buggy.html"><img src="img/buggy_mud-800.webp" alt="" loading="lazy"><span><b>Buggy</b><small>Piste di fango, bagno in grotta · per veicolo</small></span><em>$72<s>$80</s></em></a>
+<a href="it/atv.html"><img src="img/atv-800.webp" alt="" loading="lazy"><span><b>Quad (ATV)</b><small>Il tuo quad, piste di Macao · per quad</small></span><em>$72<s>$80</s></em></a>
+</div>
+<p class="note">Il tuo 10% resta salvato su questo telefono per 30 giorni: riapri questa pagina quando sai le date. −10% su tutte le escursioni tranne i delfini (prezzo fisso).</p>
+<div class="bar"><a class="b1" href="it/saona-island.html">Prenota Saona · $67.50</a><a class="b2" href="https://wa.me/18299621705?text=Ciao%21%20Ho%20conosciuto%20Carlos%20sul%20volo%20da%20Zurigo.%20Vorrei%20prenotare%20con%20l%E2%80%99offerta%20del%20volo%20%E2%88%9210%25." target="_blank" rel="noopener">WhatsApp</a></div>
+</div>
+<div class="lx" data-l="es" lang="es">
+<p class="lead2">Encantado de conocerte en el vuelo desde Zúrich. Tu 10 % se aplica solo cuando reservas desde esta página.</p>
+<div class="price">
+<div class="t">ISLA SAONA · TU PRECIO</div>
+<div class="p">$67.50<s>$75</s></div>
+<div class="u">por adulto · niños 5–8 $33.75 · recogida en el hotel incluida</div>
+<a class="cta" href="es/saona-island.html">Ver fechas y reservar</a>
+<p class="fine">Ves el total antes de pagar.</p>
+</div>
+<section class="vs">
+<div class="k2">ANTES DE RESERVAR EN TU HOTEL</div>
+<h3>La misma isla. Mucho menos que en el hotel.</h3>
+<div class="row r1"><span>Mostrador de tours del hotel · Saona</span><b>≈ $120</b></div>
+<div class="row r2"><span>Con Carlos · esta página</span><b>$67.50</b></div>
+<div class="sv">Ahorras unos $105 por pareja</div>
+<ul><li>Recogida en tu hotel con hora exacta</li><li>Cancelación gratis hasta 24 h, reembolso total</li><li>Pago seguro con tarjeta o Apple Pay</li><li>Respuesta por WhatsApp en minutos, en español</li></ul>
+<p class="tip">Consejo: mira esta página antes de pagarle a nadie en el resort.</p>
+</section>
+<div class="me"><div class="av">C</div><p>Soy <b>Carlos Castillo</b>, dueño de <b>Excursions Punta Cana</b>, una agencia local en Punta Cana. Te recogemos en tu hotel, pagas con tarjeta en línea y, si cambian tus planes, cancelas gratis hasta 24 horas antes.</p></div>
+<div class="pills"><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><div>Recogida en el hotel<small>Hora exacta para tu hotel</small></div></div><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><div>Cancelación gratis<small>Hasta 24 h, reembolso total</small></div></div><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div>Tarjeta · Apple Pay<small>Seguro con Stripe, sin efectivo</small></div></div><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V7l8-3.5L20 7v13M2.5 20h19"/></svg><div>Empresa registrada<small>CASTILLO GLOBAL LLC (EE. UU.)</small></div></div></div>
+<p class="k">ISLA SAONA</p>
+<h2 class="h">Catamarán, piscina natural, arena blanca</h2>
+<div class="gal"><img src="img/saona_pool_people-800.webp" alt="" loading="lazy"><img src="img/saona_beach_palms-800.webp" alt="" loading="lazy"><img src="img/saona_cat_dance-800.webp" alt="" loading="lazy"><img src="img/catalina_snorkel-800.webp" alt="" loading="lazy"></div>
+<p class="note">Ida en catamarán, vuelta en lancha · bufé en la playa · ron, refrescos y agua a bordo · regreso hacia las 6 PM.</p>
+<p class="k">★★★★★ 5,0 EN GOOGLE</p>
+<div class="rvs">
+<div class="rv"><span class="st">★★★★★</span><q lang="en">If you go to Punta Cana, do Saona. Turquoise water, great food, and a beautiful spot. We paid $75 and it was way better than what the hotel was trying to sell us.</q><span><b>Andy A.</b> · Reseña de Google</span></div>
+<div class="rv"><span class="st">★★★★★</span><q lang="en">I loved how well organized they are. No long waits, everything explained clearly, and always making sure we had a good time.</q><span><b>Estarling D.</b> · Reseña de Google</span></div>
+</div>
+<p class="k">10 EXCURSIONES · −10 % EN CADA UNA</p>
+<h2 class="h">Elige tu día</h2>
+<div class="tl">
+<a href="es/saona-island.html"><img src="img/saona_pool_people-800.webp" alt="" loading="lazy"><span><b>Isla Saona</b><small>Catamarán, piscina natural, almuerzo en la playa</small></span><em>$67.50<s>$75</s></em></a>
+<a href="es/saona-vip.html"><img src="img/hero_saona_b-800.webp" alt="" loading="lazy"><span><b>Saona VIP en lancha</b><small>4 playas + piscina natural</small></span><em>$108<s>$120</s></em></a>
+<a href="es/catalina-island.html"><img src="img/catalina_snorkel-800.webp" alt="" loading="lazy"><span><b>Isla Catalina</b><small>Snorkel en el arrecife + playa blanca</small></span><em>$67.50<s>$75</s></em></a>
+<a href="es/snorkeling-punta-cana.html"><img src="img/snorkel-800.webp" alt="" loading="lazy"><span><b>Catamarán de snorkel</b><small>3 h desde Bávaro, arrecife + piscina natural</small></span><em>$67.50<s>$75</s></em></a>
+<a href="es/party-boat.html"><img src="img/partyboat-800.webp" alt="" loading="lazy"><span><b>Party boat</b><small>Adultos 18+, barra libre, piscina natural</small></span><em>$58.50<s>$65</s></em></a>
+<a href="https://wa.me/18299621705?text=%C2%A1Hola%21%20Conoc%C3%AD%20a%20Carlos%20en%20el%20vuelo%20desde%20Z%C3%BArich.%20Quiero%20Saman%C3%A1%20con%20la%20oferta%20del%20vuelo%20%E2%88%9210%20%25." target="_blank" rel="noopener"><img src="img/samana_cayo-800.webp" alt="" loading="lazy"><span><b>Samaná y salto El Limón</b><small>Día completo, Cayo Levantado · por WhatsApp</small></span><em>$99<s>$110</s></em></a>
+<a href="es/santo-domingo.html"><img src="img/santodomingo-800.webp" alt="" loading="lazy"><span><b>Santo Domingo</b><small>Primera ciudad de América, almuerzo</small></span><em>$67.50<s>$75</s></em></a>
+<a href="es/horseback-riding.html"><img src="img/horseback-800.webp" alt="" loading="lazy"><span><b>Paseo a caballo</b><small>Atardecer en la playa o campo de Macao</small></span><em>$67.50<s>$75</s></em></a>
+<a href="es/buggy.html"><img src="img/buggy_mud-800.webp" alt="" loading="lazy"><span><b>Buggy</b><small>Caminos de lodo, baño en cueva · por vehículo</small></span><em>$72<s>$80</s></em></a>
+<a href="es/atv.html"><img src="img/atv-800.webp" alt="" loading="lazy"><span><b>ATV (cuatrimoto)</b><small>Tu propia cuatrimoto, caminos de Macao · por ATV</small></span><em>$72<s>$80</s></em></a>
+</div>
+<p class="note">Tu 10 % queda guardado en este teléfono 30 días: abre esta página de nuevo cuando sepas tus fechas. −10 % en todas las excursiones menos delfines (precio fijo).</p>
+<div class="bar"><a class="b1" href="es/saona-island.html">Reservar Saona · $67.50</a><a class="b2" href="https://wa.me/18299621705?text=%C2%A1Hola%21%20Conoc%C3%AD%20a%20Carlos%20en%20el%20vuelo%20desde%20Z%C3%BArich.%20Quiero%20reservar%20con%20la%20oferta%20del%20vuelo%20%E2%88%9210%20%25." target="_blank" rel="noopener">WhatsApp</a></div>
+</div>
 <p class="foot"><b>CARLOS CASTILLO</b> · EXCURSIONS PUNTA CANA<br>CASTILLO GLOBAL LLC · <a href="mailto:info@excursionspuntacana.net">INFO@EXCURSIONSPUNTACANA.NET</a></p>
 </main>
-<div class="bar"><a class="b1" href="saona-island.html">Book Saona · $67.50</a><a class="b2" href="https://wa.me/18299621705?text=Hi%21%20I%20met%20Carlos%20on%20the%20flight%20from%20Zurich.%20I%27d%20like%20to%20book%20with%20the%2010%25%20flight%20offer." target="_blank" rel="noopener">WhatsApp</a></div>
+<script src="flight.js?v=1" defer></script>
 <script src="app.js?v=fl1206" defer></script></body></html>

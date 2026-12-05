@@ -82,7 +82,9 @@
       var TX = {
         en: dl ? '✈️ Flight offer active · not valid for the dolphin tour (fixed price)' : '✈️ Your flight offer is active: 10% off your total when you book here (Saona $67.50 instead of $75)',
         de: dl ? '✈️ Flugangebot aktiv · gilt nicht für die Delfin-Tour (Festpreis)' : '✈️ Ihr Flugangebot ist aktiv: 10 % Rabatt auf Ihren Gesamtpreis bei Buchung hier (Saona $67.50 statt $75)',
-        es: dl ? '✈️ Oferta del vuelo activa · no aplica a delfines (precio fijo)' : '✈️ Tu oferta del vuelo está activa: 10 % menos en tu total al reservar aquí (Saona $67.50 en vez de $75)'
+        es: dl ? '✈️ Oferta del vuelo activa · no aplica a delfines (precio fijo)' : '✈️ Tu oferta del vuelo está activa: 10 % menos en tu total al reservar aquí (Saona $67.50 en vez de $75)',
+        fr: dl ? '✈️ Offre du vol active · non valable pour les dauphins (prix fixe)' : '✈️ Votre offre du vol est active : −10 % sur votre total en réservant ici (Saona $67.50 au lieu de $75)',
+        it: dl ? '✈️ Offerta del volo attiva · non valida per i delfini (prezzo fisso)' : '✈️ La tua offerta del volo è attiva: −10% sul totale prenotando qui (Saona $67.50 invece di $75)'
       };
       var b = document.createElement('div'); b.className = 'of-bar'; b.setAttribute('role', 'status');
       b.style.cssText = 'background:#0e7c86;color:#fff;font:600 14px/1.35 system-ui,sans-serif;text-align:center;padding:9px 14px;position:relative;z-index:50';
@@ -170,6 +172,8 @@
       if (!SOCIO || a.href.indexOf('18299621705') < 0) return;
       try { fetch('https://sofia-bot-0s0d.onrender.com/socios/clic', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ s: SOCIO }), keepalive: true, credentials: 'omit' }); } catch (e) {}
       var u = new URL(a.href), txt = (u.searchParams.get('text') || '').replace(/[\u200B\u200C\u200D\u2060\u2064]/g, '').trim();
+      // Oferta del vuelo: además del código invisible, una frase corta y natural que Sofía reconoce aunque WhatsApp quite los invisibles.
+      if (OFERTA && !/z[uü]ri(ch|go)/i.test(txt)) { var lo = (document.documentElement.lang || 'en').slice(0, 2); txt += ' ' + ({ de: '(Angebot Flug aus Zürich)', fr: '(offre vol depuis Zurich)', it: '(offerta volo da Zurigo)', es: '(oferta vuelo desde Zúrich)' }[lo] || '(flight from Zurich offer)'); }
       u.searchParams.set('text', txt + zw(SOCIO)); a.href = u.toString();
     } catch (e) {}
   }
