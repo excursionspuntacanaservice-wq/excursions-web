@@ -2,98 +2,157 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.clarity.ms https://c.bing.com; connect-src https://sofia-bot-0s0d.onrender.com https://hook.us2.make.com https://*.clarity.ms https://c.bing.com; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
-<title>Flight offer: 10% off Punta Cana excursions · Excursions Punta Cana</title>
+<title>Flight offer: 10% off your Punta Cana excursions · Excursions Punta Cana</title>
 <meta name="description" content="For passengers from Zurich: 10% off Saona Island and Punta Cana tours with hotel pickup, free cancellation up to 24 h and secure card payment.">
-<meta property="og:title" content="10% off your Punta Cana excursions · Flight offer"><meta property="og:description" content="Saona Island $67.50 instead of $75. Hotel pickup, free cancellation 24 h, pay by card on Stripe."><meta property="og:image" content="https://excursionspuntacana.net/img/og.jpg">
-<meta name="theme-color" content="#0E2A3A"><link rel="icon" type="image/png" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="10% off your Punta Cana excursions · Flight offer"><meta property="og:description" content="Saona Island $67.50 instead of $75. Hotel pickup, free cancellation 24 h, pay by card on Stripe."><meta property="og:image" content="https://excursionspuntacana.net/img/saona_cat_pool-1600.jpg">
+<meta name="theme-color" content="#0B2233"><link rel="icon" type="image/png" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" as="image" href="img/saona_cat_pool-1600.webp">
 <script src="cfg.js?v=in1203" defer></script>
 <link rel="stylesheet" href="style.css?v=sp1204">
 <style>
-.fl{max-width:720px;margin:0 auto;padding:0 16px 48px}
-.fl-hero{position:relative;border-radius:0 0 18px 18px;overflow:hidden;margin:0 -16px 18px}
-.fl-hero img{display:block;width:100%;height:300px;object-fit:cover;object-position:70% 50%}
-.fl-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,26,40,0) 55%,rgba(8,26,40,.45) 100%)}
-.fl-hero .fl-tag{z-index:2}
-.fl-hero .fl-tag{position:absolute;left:14px;bottom:14px;background:#fff;color:#0E2A3A;font-weight:800;border-radius:999px;padding:.35rem .85rem;font-size:.95rem}
-.fl h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(1.9rem,7vw,2.6rem);line-height:1.08;margin:.2rem 0 .7rem;color:#0E2A3A}
-.fl .fl-by{display:flex;gap:.7rem;align-items:center;margin:0 0 1rem;color:#33505f}
-.fl .fl-by img{width:46px;height:46px;border-radius:50%;object-fit:contain;background:#f3efe6}
-.fl-cmp{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1rem 0}
-.fl-cmp div{border-radius:14px;padding:.8rem .9rem;background:#f3efe6}
-.fl-cmp div.us{background:#0e7c86;color:#fff}
-.fl-cmp b{display:block;font-size:1.6rem;line-height:1.1}
-.fl-cmp s{opacity:.75}
-.fl-ok{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.45rem}
-.fl-ok li{padding-left:1.7rem;position:relative}
-.fl-ok li::before{content:"✓";position:absolute;left:.2rem;color:#0e7c86;font-weight:900}
-.fl-t{display:grid;gap:.6rem;margin:1rem 0}
-.fl-t a{display:flex;gap:.8rem;align-items:center;text-decoration:none;color:inherit;border:1.5px solid #e3dccd;border-radius:14px;padding:.55rem;background:#fff}
-.fl-t img{width:84px;height:64px;border-radius:10px;object-fit:cover;flex:none}
-.fl-t span{flex:1;line-height:1.3}
-.fl-t small{display:block;color:#5b6f79}
-.fl-t em{font-style:normal;font-weight:800;color:#0e7c86;white-space:nowrap;text-align:right}
-.fl-t em s{display:block;font-weight:400;color:#8a989f;font-size:.85rem}
-.fl-btn{display:block;text-align:center;background:#f28c28;color:#fff;font-weight:800;border-radius:12px;padding:.95rem 1rem;text-decoration:none;font-size:1.08rem;margin:.6rem 0}
-.fl-btn.wa{background:#1f9e57}
-.fl-note{font-size:.9rem;color:#5b6f79}
-.fl-de{margin-top:2.2rem;padding-top:1.4rem;border-top:2px dashed #e3dccd}
-.fl-de h2{font-size:1.45rem;color:#0E2A3A;margin:.2rem 0 .6rem}
-.fl-sw{display:inline-block;font-size:.85rem;margin:.2rem 0 .8rem;color:#0e7c86}
+:root{--ink:#0B2233;--sea:#0e7c86;--sand:#F6F1E9;--line:#E7E1D7;--mute:#5d7080;--sun:#E8622C}
+body{background:var(--sand);color:var(--ink);font-family:Figtree,system-ui,sans-serif;margin:0;padding-bottom:96px}
+.of-bar{display:none!important}
+.hero{position:relative;min-height:86vh;min-height:86svh;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;padding:calc(30px + env(safe-area-inset-top,0px)) 20px 140px;overflow:hidden}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:47% 60%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,26,40,.66) 0%,rgba(8,26,40,.3) 38%,rgba(8,26,40,.05) 62%,rgba(8,26,40,.55) 100%)}
+.hero>*:not(picture){position:relative;z-index:2}
+.hero .logo{width:76px;height:auto;filter:brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0,0,0,.3))}
+.hero .brand{font-size:12px;letter-spacing:6px;font-weight:700;margin-top:6px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.badge{margin-top:20px;background:#fff;color:var(--ink);font-weight:800;font-size:15px;border-radius:999px;padding:9px 18px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.hero .n{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(4rem,19vw,8rem);line-height:.9;letter-spacing:-2px;white-space:nowrap;margin-top:22px;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+.hero .n span{font-size:.6em;letter-spacing:-1px}
+.hero .w{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:clamp(1.6rem,7vw,2.4rem);margin-top:6px;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.hero .d{font-size:1rem;font-weight:600;margin-top:6px;opacity:.95}
+.hero .lead{margin-top:auto;font-size:1rem;line-height:1.45;max-width:28rem;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.wrapx{max-width:620px;margin:0 auto;padding:0 18px}
+.price{position:relative;z-index:3;margin:-108px auto 0;background:#fff;border-radius:28px;box-shadow:0 24px 70px rgba(11,34,51,.22);padding:22px 20px 18px;text-align:center}
+.price .t{font-size:.8rem;font-weight:800;letter-spacing:3px;color:var(--sea)}
+.price .p{font-family:Newsreader,Georgia,serif;font-size:4rem;line-height:1;margin:6px 0 2px;font-weight:500}
+.price .p s{font-family:Figtree,sans-serif;font-size:1.2rem;color:#9aa6ae;font-weight:600;margin-left:8px;vertical-align:middle}
+.price .u{color:var(--mute);font-size:.95rem}
+.price .cta{display:block;margin:16px 0 8px;background:var(--sun);color:#fff;font-weight:800;font-size:1.1rem;border-radius:16px;padding:16px;text-decoration:none;box-shadow:0 10px 24px rgba(232,98,44,.3)}
+.price .fine{font-size:.84rem;color:var(--mute);margin:0}
+.me{display:flex;gap:14px;align-items:flex-start;margin:24px 0 4px;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:16px}
+.me .av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Newsreader,serif;font-size:1.4rem}
+.me p{margin:0;line-height:1.5;font-size:.97rem}
+.pills{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.pill{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px;font-weight:700;font-size:.92rem;line-height:1.2}
+.pill small{display:block;font-weight:500;color:var(--mute);font-size:.8rem;margin-top:2px}
+.pill svg{width:24px;height:24px;flex:none}
+.k{font-size:.78rem;letter-spacing:3px;font-weight:800;color:var(--sea);margin:30px 0 0}
+h2.h{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:1.75rem;margin:4px 0 0;line-height:1.1}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -18px 0;padding:0 18px 6px}
+.gal img{flex:none;width:78%;max-width:380px;height:230px;object-fit:cover;border-radius:20px;scroll-snap-align:center}
+.rvs{display:grid;gap:10px;margin-top:14px}
+.rv{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:16px}
+.rv .st{color:#F5B301;letter-spacing:2px}
+.rv q{display:block;margin:6px 0 8px;line-height:1.45;quotes:none}
+.rv span{font-size:.85rem;color:var(--mute)}
+.tl{display:grid;gap:10px;margin-top:14px}
+.tl a{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:8px}
+.tl img{width:92px;height:72px;border-radius:14px;object-fit:cover;flex:none}
+.tl span{flex:1;line-height:1.3}.tl small{display:block;color:var(--mute);font-size:.82rem}
+.tl em{font-style:normal;font-weight:800;color:var(--ink);text-align:right;white-space:nowrap;padding-right:6px;font-size:1.05rem}
+.tl em s{display:block;color:#9aa6ae;font-weight:500;font-size:.8rem}
+.note{font-size:.86rem;color:var(--mute);line-height:1.5;margin:14px 0}
+.de{margin-top:44px;padding-top:6px;border-top:2px solid var(--line)}
+.lang{display:inline-flex;gap:8px;margin-top:14px}
+.lang a{color:#fff;text-decoration:none;font-weight:700;font-size:.88rem;background:rgba(8,26,40,.42);border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 14px}
+.foot{text-align:center;font-size:.78rem;color:#7a8a96;letter-spacing:1.5px;font-weight:600;line-height:1.7;margin:40px 0 0}
+.foot b{color:var(--ink)}.foot a{color:inherit}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px}
+.bar a{text-decoration:none;font-weight:800;border-radius:14px;padding:14px;text-align:center}
+.bar .b1{flex:1;background:var(--sun);color:#fff}
+.bar .b2{background:#fff;color:#1f9e57;border:1.5px solid #cfe9da}
 </style>
 </head><body>
-<main class="fl" id="main">
-<div class="fl-hero"><picture><source type="image/webp" srcset="img/saona_beach_palms-1600.webp"><img src="img/saona_beach_palms-1600.jpg" alt="Saona Island beach with palm trees" width="1600" height="900"></picture><span class="fl-tag">✈️ Flight offer · −10%</span></div>
-<a class="fl-sw" href="#de">🇩🇪 Deutsch ↓</a>
+<header class="hero">
+<picture><source type="image/webp" srcset="img/saona_cat_pool-1600.webp"><img src="img/saona_cat_pool-1600.jpg" alt="Catamaran in the natural pool at Saona Island" width="1600" height="900"></picture>
+<img class="logo" src="img/logo.png" alt="Excursions Punta Cana" width="180" height="159">
+<div class="brand">EXCURSIONS PUNTA CANA</div>
+<div class="badge">✈️ Flight offer · Flugangebot</div>
+<div class="n">10<span>%</span> OFF</div>
+<div class="w">your Punta Cana excursions</div>
+<div class="d">10 % Rabatt auf Ihre Ausflüge</div>
+<div class="lang"><a href="#en">English</a><a href="#de">Deutsch</a></div>
+<p class="lead">Nice to meet you on the flight from Zurich. Your 10% is applied automatically when you book from this page.</p>
+</header>
 
-<h1>Nice to meet you! 10% off your Punta Cana excursions</h1>
-<div class="fl-by"><p style="margin:0">I’m <b>Carlos Castillo</b>, owner of <b>Excursions Punta Cana</b>, a local tour company in Punta Cana. As a thank-you for meeting me on the flight from Zurich, you get <b>10% off</b>, applied automatically when you book from this page.</p></div>
-
-<div class="fl-cmp"><div><span>Hotel tour desk</span><b>~$120</b><span>Saona Island, per adult</span></div><div class="us"><span>Your price</span><b>$67.50</b><span><s>$75</s> per adult · kids 5–8 $33.75</span></div></div>
-
-<ul class="fl-ok">
-<li><b>Pickup at your hotel</b> with an exact time for your hotel (Bávaro, Punta Cana, Cap Cana, Uvero Alto)</li>
-<li><b>Free cancellation up to 24 h before</b>, full refund</li>
-<li><b>Pay by card on Stripe</b> (Apple Pay / Google Pay) · nothing to pay at pickup, no cash</li>
-<li>Ticket by email and WhatsApp right after paying · WhatsApp answers in minutes, also in German</li>
-<li>Registered company: CASTILLO GLOBAL LLC (USA)</li>
-</ul>
-
-<h2 style="font-size:1.3rem;margin:1.4rem 0 .2rem;color:#0E2A3A">Choose your tour</h2>
-<p class="fl-note" style="margin:0">Prices per adult with your 10% already taken off. Pick a date on the next page and you see your total before paying.</p>
-<div class="fl-t">
-<a href="saona-island.html"><img src="img/hero_saona_b-800.webp" alt="" loading="lazy"><span><b>Saona Island</b><small>Catamaran, natural pool, beach lunch, rum &amp; soft drinks on board</small></span><em>$67.50<s>$75</s></em></a>
-<a href="saona-vip.html"><img src="img/hero_saona_a-800.webp" alt="" loading="lazy"><span><b>Saona VIP by speedboat</b><small>4 beaches + natural pool, smaller group</small></span><em>$108<s>$120</s></em></a>
-<a href="catalina-island.html"><img src="img/catalina_snorkel-800.webp" alt="" loading="lazy"><span><b>Catalina Island</b><small>Snorkel on the reef + white-sand beach</small></span><em>$67.50<s>$75</s></em></a>
-<a href="santo-domingo.html"><img src="img/santodomingo-800.webp" alt="" loading="lazy"><span><b>Santo Domingo</b><small>First city of the Americas, with lunch</small></span><em>$67.50<s>$75</s></em></a>
-<a href="party-boat.html"><img src="img/partyboat-800.webp" alt="" loading="lazy"><span><b>Party boat</b><small>Adults 18+ · snorkel, natural pool, open bar</small></span><em>$58.50<s>$65</s></em></a>
-<a href="buggy.html"><img src="img/buggy_mud-800.webp" alt="" loading="lazy"><span><b>Dune buggy</b><small>Mud trails, cave swim, coffee tasting · per vehicle</small></span><em>$72<s>$80</s></em></a>
+<main class="wrapx" id="en">
+<div class="price">
+<div class="t">SAONA ISLAND · YOUR PRICE</div>
+<div class="p">$67.50<s>$75</s></div>
+<div class="u">per adult · kids 5–8 $33.75 · hotel pickup included</div>
+<a class="cta" href="saona-island.html">See dates and book</a>
+<p class="fine">You see your total before paying. Hotel tour desks charge about $120.</p>
 </div>
-<a class="fl-btn" href="saona-island.html">See dates and book Saona · $67.50</a>
-<a class="fl-btn wa" href="https://wa.me/18299621705?text=Hi%21%20I%20met%20Carlos%20on%20the%20flight%20from%20Zurich.%20I%27d%20like%20to%20book%20with%20the%2010%25%20flight%20offer." target="_blank" rel="noopener">Questions? WhatsApp us</a>
-<p class="fl-note">Your 10% stays saved on this phone for 30 days: open this page again (or any tour from here) when you know your dates. Dolphin tour excluded (fixed price).</p>
 
-<section class="fl-de" id="de" lang="de">
-<h2>🇩🇪 Schön, Sie kennenzulernen! 10 % Rabatt auf Ihre Ausflüge in Punta Cana</h2>
-<p>Ich bin <b>Carlos Castillo</b>, Inhaber von <b>Excursions Punta Cana</b>, einem lokalen Tourenanbieter in Punta Cana. Als Dankeschön für das Treffen auf dem Flug aus Zürich erhalten Sie <b>10 % Rabatt</b>, automatisch abgezogen, wenn Sie über diese Seite buchen.</p>
-<div class="fl-cmp"><div><span>Tour-Schalter im Hotel</span><b>~$120</b><span>Saona, pro Erwachsener</span></div><div class="us"><span>Ihr Preis</span><b>$67.50</b><span><s>$75</s> pro Erwachsener · Kinder 5–8 $33.75</span></div></div>
-<ul class="fl-ok">
-<li><b>Abholung an Ihrem Hotel</b> mit genauer Uhrzeit für Ihr Hotel</li>
-<li><b>Kostenlose Stornierung bis 24 Std. vorher</b>, volle Rückerstattung</li>
-<li><b>Kartenzahlung über Stripe</b> (Apple Pay / Google Pay) · bei der Abholung nichts zu zahlen, kein Bargeld</li>
-<li>Ticket per E-Mail und WhatsApp direkt nach der Zahlung · WhatsApp-Antwort in Minuten, auch auf Deutsch</li>
-<li>Eingetragenes Unternehmen: CASTILLO GLOBAL LLC (USA)</li>
-</ul>
-<div class="fl-t">
-<a href="de/saona-island.html"><img src="img/hero_saona_b-800.webp" alt="" loading="lazy"><span><b>Insel Saona</b><small>Katamaran, Naturpool, Mittagessen am Strand, Rum &amp; Softdrinks an Bord</small></span><em>$67.50<s>$75</s></em></a>
-<a href="de/catalina-island.html"><img src="img/catalina_snorkel-800.webp" alt="" loading="lazy"><span><b>Insel Catalina</b><small>Schnorcheln am Riff + weißer Sandstrand</small></span><em>$67.50<s>$75</s></em></a>
-<a href="de/santo-domingo.html"><img src="img/santodomingo-800.webp" alt="" loading="lazy"><span><b>Santo Domingo</b><small>Erste Stadt Amerikas, mit Mittagessen</small></span><em>$67.50<s>$75</s></em></a>
-<a href="de/party-boat.html"><img src="img/partyboat-800.webp" alt="" loading="lazy"><span><b>Partyboot</b><small>Ab 18 · Schnorcheln, Naturpool, Open Bar</small></span><em>$58.50<s>$65</s></em></a>
-<a href="de/buggy.html"><img src="img/buggy_mud-800.webp" alt="" loading="lazy"><span><b>Buggy-Tour</b><small>Schlammpisten, Höhlenbad, Kaffeeprobe · pro Fahrzeug</small></span><em>$72<s>$80</s></em></a>
+<div class="me"><div class="av">C</div><p>I’m <b>Carlos Castillo</b>, owner of <b>Excursions Punta Cana</b>, a local tour company in Punta Cana. We pick you up at your hotel, you pay by card online, and if your plans change you cancel for free up to 24 hours before.</p></div>
+
+<div class="pills">
+<div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><div>Hotel pickup<small>Exact time for your hotel</small></div></div>
+<div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><div>Free cancellation<small>Up to 24 h, full refund</small></div></div>
+<div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div>Card · Apple Pay<small>Secure on Stripe, no cash</small></div></div>
+<div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V7l8-3.5L20 7v13M2.5 20h19"/></svg><div>Registered company<small>CASTILLO GLOBAL LLC (USA)</small></div></div>
 </div>
-<a class="fl-btn" href="de/saona-island.html">Termine ansehen und Saona buchen · $67.50</a>
-<a class="fl-btn wa" href="https://wa.me/18299621705?text=Hallo%21%20Ich%20habe%20Carlos%20im%20Flug%20aus%20Z%C3%BCrich%20getroffen%20und%20m%C3%B6chte%20mit%20dem%2010-%25-Flugangebot%20buchen." target="_blank" rel="noopener">Fragen? Schreiben Sie uns auf WhatsApp</a>
-<p class="fl-note">Ihre 10 % bleiben 30 Tage auf diesem Handy gespeichert: Öffnen Sie diese Seite wieder, wenn Sie Ihre Daten kennen. Delfin-Tour ausgenommen (Festpreis).</p>
+
+<p class="k">SAONA ISLAND</p>
+<h2 class="h">Catamaran, natural pool, white sand</h2>
+<div class="gal">
+<img src="img/saona_pool_people-800.webp" alt="Natural pool at Saona" loading="lazy">
+<img src="img/saona_beach_palms-800.webp" alt="Saona beach" loading="lazy">
+<img src="img/saona_cat_dance-800.webp" alt="Music on the catamaran" loading="lazy">
+<img src="img/catalina_snorkel-800.webp" alt="Snorkel at Catalina" loading="lazy">
+</div>
+<p class="note">Catamaran out, speedboat back · buffet lunch on the beach · rum, soft drinks and water on board · back around 6 PM.</p>
+
+<p class="k">★★★★★ 5.0 ON GOOGLE</p>
+<div class="rvs">
+<div class="rv"><span class="st">★★★★★</span><q>If you go to Punta Cana, do Saona. Turquoise water, great food, and a beautiful spot. We paid $75 and it was way better than what the hotel was trying to sell us.</q><span><b>Andy A.</b> · Google review</span></div>
+<div class="rv"><span class="st">★★★★★</span><q>I loved how well organized they are. No long waits, everything explained clearly, and always making sure we had a good time.</q><span><b>Estarling D.</b> · Google review</span></div>
+</div>
+
+<p class="k">ALL TOURS · 10% OFF</p>
+<h2 class="h">Choose your day</h2>
+<div class="tl">
+<a href="saona-island.html"><img src="img/saona_pool_people-800.webp" alt="" loading="lazy"><span><b>Saona Island</b><small>Catamaran, natural pool, beach lunch</small></span><em>$67.50<s>$75</s></em></a>
+<a href="saona-vip.html"><img src="img/hero_saona_b-800.webp" alt="" loading="lazy"><span><b>Saona VIP by speedboat</b><small>4 beaches + natural pool</small></span><em>$108<s>$120</s></em></a>
+<a href="catalina-island.html"><img src="img/catalina_snorkel-800.webp" alt="" loading="lazy"><span><b>Catalina Island</b><small>Reef snorkel + white-sand beach</small></span><em>$67.50<s>$75</s></em></a>
+<a href="santo-domingo.html"><img src="img/santodomingo-800.webp" alt="" loading="lazy"><span><b>Santo Domingo</b><small>First city of the Americas, lunch</small></span><em>$67.50<s>$75</s></em></a>
+<a href="party-boat.html"><img src="img/partyboat-800.webp" alt="" loading="lazy"><span><b>Party boat</b><small>Adults 18+, open bar, natural pool</small></span><em>$58.50<s>$65</s></em></a>
+<a href="buggy.html"><img src="img/buggy_mud-800.webp" alt="" loading="lazy"><span><b>Dune buggy</b><small>Mud trails, cave swim · per vehicle</small></span><em>$72<s>$80</s></em></a>
+</div>
+<p class="note">Your 10% stays saved on this phone for 30 days: open this page again when you know your dates. Dolphin tour excluded (fixed price).</p>
+
+<section class="de" id="de" lang="de">
+<p class="k">DEUTSCH</p>
+<h2 class="h">10 % Rabatt auf Ihre Ausflüge</h2>
+<div class="me"><div class="av">C</div><p>Schön, Sie im Flug aus Zürich kennengelernt zu haben. Ich bin <b>Carlos Castillo</b>, Inhaber von <b>Excursions Punta Cana</b>, einem lokalen Tourenanbieter in Punta Cana. Ihre 10 % werden automatisch abgezogen, wenn Sie über diese Seite buchen.</p></div>
+<div class="price" style="margin-top:16px">
+<div class="t">INSEL SAONA · IHR PREIS</div>
+<div class="p">$67.50<s>$75</s></div>
+<div class="u">pro Erwachsener · Kinder 5–8 $33.75 · Hotelabholung inklusive</div>
+<a class="cta" href="de/saona-island.html">Termine ansehen und buchen</a>
+<p class="fine">Sie sehen den Gesamtpreis vor der Zahlung. Am Hotelschalter ca. $120.</p>
+</div>
+<div class="pills">
+<div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><div>Hotelabholung<small>Genaue Uhrzeit für Ihr Hotel</small></div></div>
+<div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><div>Gratis-Storno<small>Bis 24 Std., volle Rückerstattung</small></div></div>
+<div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div>Karte · Apple Pay<small>Sicher über Stripe, kein Bargeld</small></div></div>
+<div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#CF4A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V7l8-3.5L20 7v13M2.5 20h19"/></svg><div>Eingetragene Firma<small>CASTILLO GLOBAL LLC (USA)</small></div></div>
+</div>
+<div class="tl">
+<a href="de/saona-island.html"><img src="img/saona_pool_people-800.webp" alt="" loading="lazy"><span><b>Insel Saona</b><small>Katamaran, Naturpool, Strand-Buffet</small></span><em>$67.50<s>$75</s></em></a>
+<a href="de/catalina-island.html"><img src="img/catalina_snorkel-800.webp" alt="" loading="lazy"><span><b>Insel Catalina</b><small>Schnorcheln am Riff, weißer Strand</small></span><em>$67.50<s>$75</s></em></a>
+<a href="de/santo-domingo.html"><img src="img/santodomingo-800.webp" alt="" loading="lazy"><span><b>Santo Domingo</b><small>Erste Stadt Amerikas, Mittagessen</small></span><em>$67.50<s>$75</s></em></a>
+<a href="de/party-boat.html"><img src="img/partyboat-800.webp" alt="" loading="lazy"><span><b>Partyboot</b><small>Ab 18, Open Bar, Naturpool</small></span><em>$58.50<s>$65</s></em></a>
+<a href="de/buggy.html"><img src="img/buggy_mud-800.webp" alt="" loading="lazy"><span><b>Buggy-Tour</b><small>Schlammpisten, Höhlenbad · pro Fahrzeug</small></span><em>$72<s>$80</s></em></a>
+</div>
+<p class="note">Ihre 10 % bleiben 30 Tage auf diesem Handy gespeichert. WhatsApp-Antwort in Minuten, auch auf Deutsch. Delfin-Tour ausgenommen (Festpreis).</p>
 </section>
-<p class="fl-note" style="margin-top:2rem">CASTILLO GLOBAL LLC dba Excursions Punta Cana · <a href="mailto:info@excursionspuntacana.net">info@excursionspuntacana.net</a> · <a href="index.html">excursionspuntacana.net</a></p>
+
+<p class="foot"><b>CARLOS CASTILLO</b> · EXCURSIONS PUNTA CANA<br>CASTILLO GLOBAL LLC · <a href="mailto:info@excursionspuntacana.net">INFO@EXCURSIONSPUNTACANA.NET</a></p>
 </main>
+<div class="bar"><a class="b1" href="saona-island.html">Book Saona · $67.50</a><a class="b2" href="https://wa.me/18299621705?text=Hi%21%20I%20met%20Carlos%20on%20the%20flight%20from%20Zurich.%20I%27d%20like%20to%20book%20with%20the%2010%25%20flight%20offer." target="_blank" rel="noopener">WhatsApp</a></div>
 <script src="app.js?v=fl1206" defer></script></body></html>
