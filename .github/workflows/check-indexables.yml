@@ -14,3 +14,4 @@ jobs:
       - run: python3 tools/check_indexables.py
       - run: python3 tools/check_optcards.py
       - run: python3 tools/check_i18n.py
+      - run: python3 tools/check_doctype.py
