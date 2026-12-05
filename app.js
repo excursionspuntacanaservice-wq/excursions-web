@@ -71,7 +71,8 @@
     try {
       Array.prototype.forEach.call(document.querySelectorAll('form.bk[data-slug], .qk'), function (f) {
         var tg = f.dataset.target && document.getElementById(f.dataset.target), sl0 = f.dataset.slug || (tg && tg.dataset.slug) || '';
-        if (!sl0 || !ofSlug(sl0) || f.dataset.opts) return;
+        if (!sl0 || !ofSlug(sl0)) return;
+        if (f.dataset.opts) { try { var op = JSON.parse(f.dataset.opts); op.forEach(function (o) { if (o.p) o.p = ofR2(o.p * OF); }); f.dataset.opts = JSON.stringify(op); } catch (e) {} }
         if (f.dataset.adult) f.dataset.adult = String(ofR2(parseFloat(f.dataset.adult) * OF));
         if (f.dataset.child) f.dataset.child = String(ofR2(parseFloat(f.dataset.child) * OF));
         if (f.dataset.veh) { try { var v = JSON.parse(f.dataset.veh); v.forEach(function (t) { (t.v || []).forEach(function (o) { o.p = ofR2(o.p * OF); }); }); f.dataset.veh = JSON.stringify(v); } catch (e) {} }
@@ -96,8 +97,10 @@
         }
         // precio grande, barra fija y botón: $75 → $67.50 con el original tachado (solo en la página del tour con su precio)
         var f0 = document.querySelector('form.bk[data-slug]');
-        if (f0 && ofSlug(f0.dataset.slug) && !f0.dataset.opts && !f0.dataset.veh) {
-          var was = money(ofR2(parseFloat(f0.dataset.adult) / OF)), now = money(parseFloat(f0.dataset.adult));
+        if (f0 && ofSlug(f0.dataset.slug)) {
+          var bp = parseFloat(f0.dataset.adult);
+          try { if (f0.dataset.opts) bp = Math.min.apply(null, JSON.parse(f0.dataset.opts).map(function (o) { return o.p; })); else if (f0.dataset.veh) bp = Math.min.apply(null, [].concat.apply([], JSON.parse(f0.dataset.veh).map(function (t) { return (t.v || []).map(function (o) { return o.p; }); }))); } catch (e) {}
+          var was = money(Math.round(bp / OF)), now = money(bp);
           Array.prototype.forEach.call(document.querySelectorAll('.offer-p b, .mbar-p b'), function (el) {
             if (el.textContent.trim() !== was) return;
             el.textContent = now; var st = document.createElement('s'); st.textContent = was; st.style.cssText = 'font-size:.5em;opacity:.6;margin-left:.3em;font-weight:600'; el.appendChild(st);
