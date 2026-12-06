@@ -1080,3 +1080,8 @@ pt/tours-from-zoetry-agua.html
 de/tours-from-zoetry-agua.html
 it/tours-from-zoetry-agua.html
 pl/tours-from-zoetry-agua.html
+samana.html
+es/samana.html
+de/samana.html
+fr/samana.html
+it/samana.html

@@ -32,7 +32,7 @@ L['en'] = dict(name='English', n='10<span>%</span> OFF', w='your Punta Cana excu
  rk='★★★★★ 5.0 ON GOOGLE', rl='Google review', tk='10 TOURS · 10% OFF EACH', th='Choose your day',
  t={'saona-island':('Saona Island','Catamaran, natural pool, beach lunch'),'saona-vip':('Saona VIP by speedboat','4 beaches + natural pool'),
   'catalina-island':('Catalina Island','Reef snorkel + white-sand beach'),'snorkeling-punta-cana':('Snorkeling catamaran','3 h from Bávaro, reef + natural pool'),
-  'party-boat':('Party boat','Adults 18+, open bar, natural pool'),'samana':('Samaná & El Limón waterfall','Full day, Cayo Levantado · book by WhatsApp'),
+  'party-boat':('Party boat','Adults 18+, open bar, natural pool'),'samana':('Samaná & El Limón waterfall','Full day, Cayo Levantado · daily except Sunday'),
   'santo-domingo':('Santo Domingo','First city of the Americas, lunch'),'horseback-riding':('Horseback riding','Beach sunset or Macao countryside'),
   'buggy':('Dune buggy','Mud trails, cave swim · per vehicle'),'atv':('ATV (quad)','Your own quad, Macao trails · per ATV')},
  note='Your 10% stays saved on this phone for 30 days: open this page again when you know your dates. Every tour 10% off except the dolphin tour (fixed price).',
@@ -51,7 +51,7 @@ L['de'] = dict(name='Deutsch', n='−10<span>%</span>', w='auf Ihre Ausflüge in
  rk='★★★★★ 5,0 BEI GOOGLE', rl='Google-Bewertung', tk='10 TOUREN · JE 10 % RABATT', th='Wählen Sie Ihren Tag',
  t={'saona-island':('Insel Saona','Katamaran, Naturpool, Strand-Buffet'),'saona-vip':('Saona VIP im Schnellboot','4 Strände + Naturpool'),
   'catalina-island':('Insel Catalina','Schnorcheln am Riff, weißer Strand'),'snorkeling-punta-cana':('Schnorchel-Katamaran','3 Std. ab Bávaro, Riff + Naturpool'),
-  'party-boat':('Partyboot','Ab 18, Open Bar, Naturpool'),'samana':('Samaná & Wasserfall El Limón','Ganzer Tag, Cayo Levantado · per WhatsApp'),
+  'party-boat':('Partyboot','Ab 18, Open Bar, Naturpool'),'samana':('Samaná & Wasserfall El Limón','Ganzer Tag, Cayo Levantado · täglich außer So.'),
   'santo-domingo':('Santo Domingo','Erste Stadt Amerikas, Mittagessen'),'horseback-riding':('Reiten','Sonnenuntergang am Strand oder Macao'),
   'buggy':('Buggy-Tour','Schlammpisten, Höhlenbad · pro Fahrzeug'),'atv':('Quad (ATV)','Eigenes Quad, Pisten in Macao · pro ATV')},
  note='Ihre 10 % bleiben 30 Tage auf diesem Handy gespeichert: Öffnen Sie diese Seite wieder, wenn Sie Ihre Daten kennen. 10 % auf alle Touren außer der Delfin-Tour (Festpreis).',
@@ -70,7 +70,7 @@ L['fr'] = dict(name='Français', n='−10<span>%</span>', w='sur vos excursions 
  rk='★★★★★ 5,0 SUR GOOGLE', rl='Avis Google', tk='10 EXCURSIONS · −10 % SUR CHACUNE', th='Choisissez votre journée',
  t={'saona-island':('Île Saona','Catamaran, piscine naturelle, déjeuner sur la plage'),'saona-vip':('Saona VIP en bateau rapide','4 plages + piscine naturelle'),
   'catalina-island':('Île Catalina','Snorkeling sur le récif + plage de sable blanc'),'snorkeling-punta-cana':('Catamaran snorkeling','3 h depuis Bávaro, récif + piscine naturelle'),
-  'party-boat':('Party boat','Adultes 18+, open bar, piscine naturelle'),'samana':('Samaná et cascade El Limón','Journée complète, Cayo Levantado · par WhatsApp'),
+  'party-boat':('Party boat','Adultes 18+, open bar, piscine naturelle'),'samana':('Samaná et cascade El Limón','Journée complète, Cayo Levantado · sauf le dimanche'),
   'santo-domingo':('Saint-Domingue','Première ville des Amériques, déjeuner'),'horseback-riding':('Balade à cheval','Coucher de soleil sur la plage ou campagne de Macao'),
   'buggy':('Buggy','Pistes de boue, baignade dans une grotte · par véhicule'),'atv':('Quad (ATV)','Votre propre quad, pistes de Macao · par quad')},
  note='Vos 10 % restent enregistrés sur ce téléphone pendant 30 jours : rouvrez cette page quand vous connaissez vos dates. −10 % sur toutes les excursions sauf les dauphins (prix fixe).',
@@ -89,7 +89,7 @@ L['it'] = dict(name='Italiano', n='−10<span>%</span>', w='sulle tue escursioni
  rk='★★★★★ 5,0 SU GOOGLE', rl='Recensione Google', tk='10 ESCURSIONI · −10% SU OGNUNA', th='Scegli la tua giornata',
  t={'saona-island':('Isola Saona','Catamarano, piscina naturale, pranzo in spiaggia'),'saona-vip':('Saona VIP in motoscafo','4 spiagge + piscina naturale'),
   'catalina-island':('Isola Catalina','Snorkeling sulla barriera + spiaggia bianca'),'snorkeling-punta-cana':('Catamarano snorkeling','3 h da Bávaro, barriera + piscina naturale'),
-  'party-boat':('Party boat','Adulti 18+, open bar, piscina naturale'),'samana':('Samaná e cascata El Limón','Giornata intera, Cayo Levantado · via WhatsApp'),
+  'party-boat':('Party boat','Adulti 18+, open bar, piscina naturale'),'samana':('Samaná e cascata El Limón','Giornata intera, Cayo Levantado · tranne la domenica'),
   'santo-domingo':('Santo Domingo','Prima città delle Americhe, pranzo'),'horseback-riding':('Passeggiata a cavallo','Tramonto in spiaggia o campagna di Macao'),
   'buggy':('Buggy','Piste di fango, bagno in grotta · per veicolo'),'atv':('Quad (ATV)','Il tuo quad, piste di Macao · per quad')},
  note='Il tuo 10% resta salvato su questo telefono per 30 giorni: riapri questa pagina quando sai le date. −10% su tutte le escursioni tranne i delfini (prezzo fisso).',
@@ -108,7 +108,7 @@ L['es'] = dict(name='Español', n='−10<span>%</span>', w='en tus excursiones e
  rk='★★★★★ 5,0 EN GOOGLE', rl='Reseña de Google', tk='10 EXCURSIONES · −10 % EN CADA UNA', th='Elige tu día',
  t={'saona-island':('Isla Saona','Catamarán, piscina natural, almuerzo en la playa'),'saona-vip':('Saona VIP en lancha','4 playas + piscina natural'),
   'catalina-island':('Isla Catalina','Snorkel en el arrecife + playa blanca'),'snorkeling-punta-cana':('Catamarán de snorkel','3 h desde Bávaro, arrecife + piscina natural'),
-  'party-boat':('Party boat','Adultos 18+, barra libre, piscina natural'),'samana':('Samaná y salto El Limón','Día completo, Cayo Levantado · por WhatsApp'),
+  'party-boat':('Party boat','Adultos 18+, barra libre, piscina natural'),'samana':('Samaná y salto El Limón','Día completo, Cayo Levantado · todos los días menos domingo'),
   'santo-domingo':('Santo Domingo','Primera ciudad de América, almuerzo'),'horseback-riding':('Paseo a caballo','Atardecer en la playa o campo de Macao'),
   'buggy':('Buggy','Caminos de lodo, baño en cueva · por vehículo'),'atv':('ATV (cuatrimoto)','Tu propia cuatrimoto, caminos de Macao · por ATV')},
  note='Tu 10 % queda guardado en este teléfono 30 días: abre esta página de nuevo cuando sepas tus fechas. −10 % en todas las excursiones menos delfines (precio fijo).',
@@ -117,8 +117,6 @@ L['es'] = dict(name='Español', n='−10<span>%</span>', w='en tus excursiones e
 ORDER = ['en', 'de', 'fr', 'it', 'es']
 
 def link(lg, slug):
-    if slug == 'samana':
-        return WA + quote(L[lg]['wsam']), True
     if lg == 'en' or (slug == 'saona-vip' and lg not in VIP_LANGS):
         return slug + '.html', False
     return f'{lg}/{slug}.html', False
@@ -180,6 +178,6 @@ out.append('<div class="lsw" role="group" aria-label="Language">' + ''.join(f'<b
 out += ['</header>', '<main class="wrapx">']
 out += [body(lg) for lg in ORDER]
 out += ['<p class="foot"><b>CARLOS CASTILLO</b> · EXCURSIONS PUNTA CANA<br>CASTILLO GLOBAL LLC · <a href="mailto:info@excursionspuntacana.net">INFO@EXCURSIONSPUNTACANA.NET</a></p>',
-        '</main>', '<script src="flight.js?v=1" defer></script>', '<script src="app.js?v=fl1206b" defer></script></body></html>\n']
+        '</main>', '<script src="flight.js?v=1" defer></script>', '<script src="app.js?v=sm1206" defer></script></body></html>\n']
 (ROOT / 'flight.html').write_text('\n'.join(out))
 print('flight.html OK')
