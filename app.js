@@ -64,6 +64,8 @@
   // el 10 % en el servidor y exige socio:ZURICH). El checkout normal 6697046 no se toca. Sofía aplica el mismo 10 % (sofia-bot).
   var OFERTAS = { ZURICH: 10 }, OFERTA = OFERTAS[SOCIO] || 0, OF = OFERTA ? (100 - OFERTA) / 100 : 1;
   if (OFERTA) HOOK = 'https://hook.us2.make.com/holm875lmc5gaulylkm54u7cgm82hl64';
+  // Samaná (6-dic): cobro propio en Make 7323348 ($110/$55, no sale domingo; aplica solo la oferta del vuelo si la fuente lleva socio:ZURICH)
+  var SAM_HOOK = 'https://hook.us2.make.com/aptkxmadgkm37mwu994k5pdldokdjabj';
   window.EPC_OFERTA = OFERTA;
   function ofSlug(sl) { return OFERTA && sl !== 'dolphin-explorer' && sl !== 'private-boat' && sl !== 'barco-privado'; }
   var ofR2 = function (x) { return Math.round(x * 100) / 100; };
@@ -129,6 +131,18 @@
               while ((nd = tw.nextNode())) pairs.forEach(function (q) { if (nd.nodeValue.indexOf(q[0]) > -1) nd.nodeValue = nd.nodeValue.split(q[0]).join(q[1]); });
             });
           }
+          // 6-dic: botones "Book … · $75", tabla de datos, resumen y FAQ también con el precio de la oferta (antes se quedaban en $75)
+          (function () {
+            var oldN = Math.round(bp / OF * 100) / 100, kidsO = cp > 0 ? ofR2(cp / OF) : 0;
+            var esc = function (x) { return String(x).replace(/[.$]/g, '\\$&'); };
+            var reps = [[new RegExp(esc(money(oldN)) + '(?![\\d.,])', 'g'), now], [new RegExp('(^|[^\\d.,$])' + esc(String(oldN).replace('.', ',')) + ' \\$', 'g'), '$1' + euM(bp)]];
+            if (kidsO) reps.push([new RegExp(esc(money(kidsO)) + '(?![\\d.,])', 'g'), money(cp)]);
+            if (/^(saona-island|catalina-island|santo-domingo)$/.test(f0.dataset.slug)) { reps.push([/\$85(?![\d.,])/g, money(ofR2(85 * OF))]); reps.push([/\$42\.50(?![\d.,])/g, money(ofR2(42.5 * OF))]); } // zona Cap Cana / Uvero Alto
+            Array.prototype.forEach.call(document.querySelectorAll('.top-cta, .final-b, #facts, #faq, .glance'), function (root) {
+              var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nd;
+              while ((nd = tw.nextNode())) reps.forEach(function (r) { var v = nd.nodeValue.replace(r[0], function (m0, g1) { return typeof g1 === 'string' && r[1].indexOf('$1') === 0 ? g1 + r[1].slice(2) : r[1]; }); if (v !== nd.nodeValue) nd.nodeValue = v; });
+            });
+          })();
         }
       };
       // Viajeros del vuelo: aún no tienen número de habitación. Que el formulario no les haga dudar.
@@ -359,8 +373,8 @@
     // Días de operación (Carlos 27-nov): Samaná no sale en domingo; Santo Domingo el lunes es la versión panorámica.
     var slugEl = root.closest('[data-slug]'), slug = slugEl ? slugEl.dataset.slug : (location.pathname.split('/').pop() || '');
     var isSam = /saman/i.test(slug), isSD = /santo-domingo/i.test(slug);
-    var PAN = { es: 'Los lunes el tour de Santo Domingo es panorámico.', fr: 'Le lundi, le tour de Saint-Domingue est panoramique.', pt: 'Às segundas, o tour de Santo Domingo é panorâmico.',
-      de: 'Montags ist die Santo-Domingo-Tour eine Panoramatour.', it: 'Il lunedì il tour di Santo Domingo è panoramico.', pl: 'W poniedziałki wycieczka do Santo Domingo jest panoramiczna.' }[lg(L)] || 'On Mondays the Santo Domingo tour is the panoramic version.';
+    var PAN = { es: 'Los lunes el tour de Santo Domingo es solo panorámico. Para el tour completo te recomendamos otro día (de martes a domingo).', fr: 'Le lundi, le tour de Saint-Domingue est seulement panoramique. Pour le tour complet, nous vous conseillons un autre jour (du mardi au dimanche).', pt: 'Às segundas, o tour de Santo Domingo é só panorâmico. Para o tour completo, recomendamos outro dia (de terça a domingo).',
+      de: 'Montags ist die Santo-Domingo-Tour nur eine Panoramatour. Für die komplette Tour empfehlen wir einen anderen Tag (Dienstag bis Sonntag).', it: 'Il lunedì il tour di Santo Domingo è solo panoramico. Per il tour completo ti consigliamo un altro giorno (da martedì a domenica).', pl: 'W poniedziałki wycieczka do Santo Domingo jest tylko panoramiczna. Na pełną wycieczkę polecamy inny dzień (od wtorku do niedzieli).' }[lg(L)] || 'On Mondays the Santo Domingo tour is panoramic only. For the full tour, we recommend another day (Tuesday to Sunday).';
     var panEl = null;
     function dayNote(d) {
       if (!isSD || !btn) return;
@@ -393,7 +407,7 @@
     function open() { if (!pop.hidden) return; if (sel) { view = new Date(sel.getFullYear(), sel.getMonth(), 1); focusDay = new Date(sel); } render(); pop.hidden = false; btn.setAttribute('aria-expanded', 'true');
       var f = $('.dp-d[tabindex="0"]:not([disabled])', pop) || $('.dp-d:not([disabled])', pop); if (f) f.focus(); }
     function close(refocus) { if (pop.hidden) return; pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (refocus) btn.focus(); }
-    function pick(s) { var p = s.split('-'); sel = new Date(+p[0], +p[1] - 1, +p[2]); input.value = s; val.textContent = fLong.format(sel); root.classList.add('has');
+    function pick(s) { var p = s.split('-'); if (isSam && new Date(+p[0], +p[1] - 1, +p[2]).getDay() === 0) return; sel = new Date(+p[0], +p[1] - 1, +p[2]); input.value = s; val.textContent = fLong.format(sel); root.classList.add('has');
       btn.setAttribute('aria-invalid', 'false'); close(true); syncQ(s); dayNote(sel); onPick(); }
     // atajos "Mañana · dom 22 nov" / "Pasado mañana · lun 23 nov" (21-nov, P4): salen de firstDay(), así que pasadas
     // las 10 PM RD (CUTOFF_H) el primero ya es pasado mañana. Debajo, el corte dicho antes de que pase.
@@ -406,6 +420,7 @@
       qd = document.createElement('div'); qd.className = 'dp-q';
       [0, 1].forEach(function (k) {
         var d = new Date(min.getFullYear(), min.getMonth(), min.getDate() + k), b = document.createElement('button'), w = mdays > 0 ? '' : (lateQ ? (k ? '' : qn[1]) : qn[k]);
+        if (isSam && d.getDay() === 0) return; // Samaná no sale domingo: sin atajo para ese día
         b.type = 'button'; b.className = 'dp-qb'; b.dataset.d = iso(d); b.setAttribute('aria-pressed', 'false');
         b.textContent = w ? w + ' · ' : ''; var sp = document.createElement('span'); sp.className = 'dp-qd'; sp.textContent = qLabel(d); b.appendChild(sp);
         b.addEventListener('click', function () { pick(b.dataset.d); ev('date_quick'); });
@@ -437,7 +452,7 @@
       if (mv) { e.preventDefault(); focusDay = new Date(e.target.dataset.d.replace(/-/g, '/')); moveFocus(mv); }
     });
     document.addEventListener('click', function (e) { if (e.target.isConnected && !root.contains(e.target)) close(false); });
-    return { el: btn, input: input, pick: pick, first: iso(min) };
+    return { el: btn, input: input, pick: pick, first: iso(isSam && min.getDay() === 0 ? new Date(min.getFullYear(), min.getMonth(), min.getDate() + 1) : min) };
   }
 
   // pista concreta por campo cuando falla la validación del paso 2 (4-dic)
@@ -674,7 +689,7 @@
       });
       pay.disabled = true; pay.textContent = T.opening;
       var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
-      fetch(HOOK, { method: 'POST', body: body, signal: ctl ? ctl.signal : undefined, credentials: 'omit', referrerPolicy: 'strict-origin' })
+      fetch(/saman/.test(form.dataset.slug || '') ? SAM_HOOK : HOOK, { method: 'POST', body: body, signal: ctl ? ctl.signal : undefined, credentials: 'omit', referrerPolicy: 'strict-origin' })
         .then(function (r) { return r.json(); })
         .then(function (j) {
           clearTimeout(timer);
