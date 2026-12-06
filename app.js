@@ -886,8 +886,26 @@
   function twoStep(fm) {
     var L = lg(fm.dataset.lang), T = S[L];
     var dIn = $('[name=date]', fm), payB = $('button.pay', fm);
+    // Carlos 6-dic-2026: quien se va sin pagar y sin dejar número no vuelve. WhatsApp OPCIONAL en el paso 2, junto al correo,
+    // con su permiso explícito (para la confirmación y sus dudas). No es obligatorio: Stripe sigue pidiendo el teléfono al pagar.
+    (function () {
+      var em0 = $('[name=email]', fm), box = em0 && em0.closest('.row2, .fld');
+      if (!box || $('[name=whatsapp]', fm) || fm.dataset.mode !== 'pay') return;
+      var W = { en: ['WhatsApp (optional): we can message you there with your confirmation and answers', '+1 555 123 4567'],
+        es: ['WhatsApp (opcional): te escribimos ahí la confirmación y respondemos tus dudas', '+1 555 123 4567'],
+        fr: ['WhatsApp (facultatif) : nous pouvons vous y envoyer la confirmation et répondre à vos questions', '+33 6 12 34 56 78'],
+        pt: ['WhatsApp (opcional): podemos te mandar a confirmação e tirar suas dúvidas por lá', '+55 11 91234 5678'],
+        de: ['WhatsApp (optional): Dort schicken wir Ihnen die Bestätigung und beantworten Fragen', '+49 151 23456789'],
+        it: ['WhatsApp (facoltativo): ti scriviamo lì la conferma e rispondiamo ai tuoi dubbi', '+39 312 345 6789'],
+        pl: ['WhatsApp (opcjonalnie): wyślemy tam potwierdzenie i odpowiemy na pytania', '+48 512 345 678'] }[lg(fm.dataset.lang)];
+      var d = document.createElement('div'); d.className = 'fld wa-opt';
+      var id = 'wa-' + Math.random().toString(36).slice(2, 8);
+      d.innerHTML = '<label for="' + id + '"></label><input id="' + id + '" name="whatsapp" type="tel" maxlength="22" autocomplete="tel" inputmode="tel">';
+      $('label', d).textContent = W[0]; $('input', d).placeholder = W[1];
+      box.parentNode.insertBefore(d, box.nextSibling);
+    })();
     var s1 = [$('.fld.dp', fm), $('.row2', fm), $('.bk-veh', fm)].filter(Boolean);
-    var s2 = [$('.pk-shift', fm), $('.pk-sel', fm), $('[name=name]', fm) && $('[name=name]', fm).closest('.fld'), $('[name=whatsapp]', fm) && $('[name=whatsapp]', fm).closest('.row2'), $('[name=email]', fm) && $('[name=email]', fm).closest('.row2, .fld'), $('.hint', fm), payB].filter(Boolean);
+    var s2 = [$('.pk-shift', fm), $('.pk-sel', fm), $('[name=name]', fm) && $('[name=name]', fm).closest('.fld'), $('[name=whatsapp]', fm) && $('[name=whatsapp]', fm).closest('.row2, .fld'), $('[name=email]', fm) && $('[name=email]', fm).closest('.row2, .fld'), $('.hint', fm), payB].filter(Boolean);
     if (!(dIn && payB && s1.length >= 2 && s2.length >= 4)) return;
     // paso 2 (Clarity 23–26 nov): el primer campo era un cuadro vacío con solo "Correo"; la mayoría se iba sin escribirlo.
     // Decimos para qué es (el ticket) y mostramos el formato. Solo cambia el texto del campo.
@@ -1273,7 +1291,7 @@
       var body = new URLSearchParams({
         email: em.value.trim(), tour: fm.dataset.tourL || fm.dataset.tour || '', slug: fm.dataset.slug || '', fecha: val('date'),
         adultos: val('adults') || '0', ninos: val('children') || '0', bebes: val('infants') || '0',
-        hotel: val('hotel'), total: m ? m[0] : '', lang: fm.dataset.lang || document.documentElement.lang || 'en',
+        hotel: val('hotel'), whatsapp: val('whatsapp').replace(/[^\d+]/g, '').slice(0, 16), total: m ? m[0] : '', lang: fm.dataset.lang || document.documentElement.lang || 'en',
         pagina: 'https://excursionspuntacana.net' + location.pathname, fuente: SRC, motivo: why
       });
       ev('book_half_saved');
