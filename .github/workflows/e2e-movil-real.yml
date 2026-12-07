@@ -1,9 +1,10 @@
-# Prueba real en móvil (toques y tecleo) del paso 1 → paso 2 → Stripe y de "reserva a medias". A mano o al empujar esta rama.
+# Prueba real en móvil (toques y tecleo) del paso 1 → paso 2 → Stripe y de "reserva a medias", PC y Cancún.
+# La prueba diaria de escritorio rellena por JS y no ve fallos de móvil (donde compra el 62 %). Corre 9:20 AM RD y a mano.
 name: Prueba real en móvil
 on:
+  schedule:
+    - cron: '20 13 * * *'
   workflow_dispatch:
-  push:
-    branches: ['claude/project-thread-4rl4g1']
 permissions:
   contents: read
 jobs:
