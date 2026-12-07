@@ -1156,9 +1156,11 @@
     el.addEventListener('keydown', function (e) { if (e.key === 'Enter') goBk('save'); }); });
   // Clarity 25-nov: "Hotel pickup included" / "Recogida en el hotel incluida" (fila de garantías y chips) era un clic muerto.
   // Ahora lleva a la tabla de horarios de recogida (#pickup) o, si la página no la tiene, al formulario de reserva.
-  var pkT = document.getElementById('pickup'), PKR = /pickup|pick-up|recogida|ramassage|recolha|abholung|prelievo|odbi[oó]r/i;
+  var pkT = document.getElementById('pickup'), PKR = /pickup|pick-up|recogida|ramassage|prise en charge|recolha|busca no hotel|abholung|prelievo|odbi[oó]r/i;
   var goPk = function () { var t = pkT || bkT; if (!t) return; try { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { t.scrollIntoView(); } ev('deadtap_pickup'); };
-  $$('.trust-row .ti, .trust-in .ti, ul.chips li, ol.day li, ol.iti li').forEach(function (el) {
+  // Clarity 7-dic (fr/party-boat, Canadá, ChatGPT): tocó "Prise en charge à l’hôtel incluse" del bloque de oferta, no pasó nada y se fue a WhatsApp.
+  // Ahora también el sello de la oferta (.offer-key) y la lista "incluye" (.offer-inc) llevan a la tabla de recogida; FR y PT añadidos al patrón.
+  $$('.trust-row .ti, .trust-in .ti, ul.chips li, ol.day li, ol.iti li, .offer-key span, ul.offer-inc li').forEach(function (el) {
     if (el.closest('a,button') || el.querySelector('a,button')) return;
     if (!PKR.test((el.querySelector('b') || el).textContent || '') || !(pkT || bkT)) return;
     if (el.matches('ol.day li, ol.iti li') && !pkT) return;
