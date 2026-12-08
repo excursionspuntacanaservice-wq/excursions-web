@@ -1454,6 +1454,25 @@
     // 2) portada en móvil: fechas en la primera pantalla, encima de "Reservar"
     var hc = $('.offer .hero-cta');
     if (hc && !$('.qk') && vis(hc)) { var sh = strip('home', PL), ot = $('.offer .offer-top'); if (sh) { if (ot && ot.parentNode === hc.parentNode) ot.parentNode.insertBefore(sh, ot.nextSibling); else hc.parentNode.insertBefore(sh, hc); } }
+    // 2b) 8-dic noche (Carlos: "Party Boat está vendiendo… hay que poner todos los productos top"): en Party Boat lo más
+    // tocado es "Mañana · fecha" en la primera pantalla. Donde la primera pantalla no tiene fechas (Saona ES y Saona VIP,
+    // plantilla x-first) un marcador data-dq las pone encima del botón. Medir 15-dic: dq_top.
+    $$('[data-dq]').forEach(function (ph) { var s = strip(ph.getAttribute('data-dq'), PL); if (s) ph.parentNode.replaceChild(s, ph); else ph.parentNode.removeChild(ph); });
+    // 2c) portada: tours top con precio y "Mañana · fecha" → página del tour con la fecha puesta (?date=). Medir 15-dic: tt_date, tt_open.
+    $$('.tt-c[data-href]').forEach(function (c) {
+      var a = $('.tt-d', c), href = c.getAttribute('data-href') || '';
+      $$('a', c).forEach(function (x) { if (x !== a) x.addEventListener('click', function () { ev('tt_open'); }); });
+      if (!a) return;
+      if (c.getAttribute('data-min')) { a.addEventListener('click', function () { ev('tt_open'); }); return; } // delfines: 5+ días, sin "Mañana"
+      var L = PL, d = firstDay(); if (c.getAttribute('data-nosun') && d.getDay() === 0) d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+      var rd = new Date(Date.now() - 4 * 3600 * 1000), today = new Date(rd.getUTCFullYear(), rd.getUTCMonth(), rd.getUTCDate()), k = Math.round((d - today) / 864e5);
+      var nm = k === 1 ? X(L, 'Mañana', 'Tomorrow') : k === 2 ? X(L, 'Pasado mañana', 'Day after') : '';
+      var loc = { es: 'es-DO', fr: 'fr-FR', pt: 'pt-BR', de: 'de-DE', it: 'it-IT', pl: 'pl-PL' }[lg(L)] || 'en-US', o = {};
+      new Intl.DateTimeFormat(loc, { weekday: 'short', day: 'numeric', month: 'short' }).formatToParts(d).forEach(function (x) { o[x.type] = String(x.value).replace(/\.$/, ''); });
+      a.href = href.replace('#', '?date=' + iso(d) + '#'); a.textContent = nm ? nm + ' · ' : '';
+      var sp = document.createElement('span'); sp.className = 'dp-qd'; sp.textContent = lg(L) === 'en' ? o.weekday + ', ' + o.month + ' ' + o.day : o.weekday + ' ' + o.day + ' ' + o.month; a.appendChild(sp);
+      a.addEventListener('click', function () { ev('tt_date'); });
+    });
     // 3) páginas de hotel: el botón principal lleva la fecha a la página del tour (?date=) con un toque
     $$('.top-cta a.btn-sea[href*="#bk-side"]').forEach(function (a) {
       var href = a.getAttribute('href') || ''; if (/samana|dolphin|delfin|private-boat|barco-privado/.test(href)) return;
