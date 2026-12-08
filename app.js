@@ -477,6 +477,7 @@
     var a = $('[name=adults]', form), c = $('[name=children]', form);
     var pay = $('.pay', form), chat = $('.chat', form), msg = $('.msg', form);
     var dpRoot = $('.dp', form), dp = dpRoot ? picker(dpRoot, L, function () { refresh(); }) : null, date = dp ? dp.input : null;
+    form._dp = dp; // 8-dic: "Retoma tu reserva" pone la fecha guardada
 
     function clamp(inp) { var v = parseInt(inp.value, 10), mn = +inp.min, mx = +inp.max; if (isNaN(v)) v = mn; inp.value = Math.max(mn, Math.min(mx, v)); }
     // Uvero Alto / Cap Cana hotels: Saona, Catalina, Santo Domingo cost $85 / $42.50 and need 4+ people (same rule as Make)
@@ -1024,11 +1025,21 @@
       sumT.textContent = T.avail_ok.replace('{d}', dv ? dv.textContent : dIn.value);
       sumS.textContent = ppl + ' · ' + amount();
       showStep(2); ev('book_step2');
+      saveRs(fm, { d: dIn.value, a: a ? a.value : '2', c: c ? c.value : '0', i: $('[name=infants]', fm) ? $('[name=infants]', fm).value : '0', amt: amount(), ppl: ppl });
       // en el celular no abrimos el teclado solo: tapaba "Aún no sé mi hotel", el correo y el botón de pago (Clarity 16-nov, kvryb7)
       var h = $('[name=hotel]', fm), touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
       if (h && !h.closest('[hidden]')) { if (touch) { try { sum.scrollIntoView({ block: 'start' }); } catch (e) {} } else { var em2 = $('[name=email]', fm); ((em2 && !em2.value.trim() && !em2.closest('[hidden]')) ? em2 : h).focus({ preventScroll: true }); } }
     });
     sumE.addEventListener('click', function () { showStep(1); });
+    // 8-dic: retomar la reserva guardada (fecha + personas) y dejarla en el paso 2
+    fm._resume = function (o) {
+      if (!fm._dp || !o || !o.d) return false;
+      showStep(1); fm._dp.pick(o.d); if (dIn.value !== o.d) return false;
+      [['adults', o.a], ['children', o.c], ['infants', o.i]].forEach(function (x) { var i = $('[name=' + x[0] + ']', fm); if (i && x[1] != null) { i.value = x[1]; try { i.dispatchEvent(new Event('change')); } catch (e) {} } });
+      ['hotel', 'email'].forEach(function (k) { var i = $('[name=' + k + ']', fm); if (i && !i.value && o[k]) { i.value = o[k]; try { i.dispatchEvent(new Event('change')); } catch (e) {} } });
+      label(); nxt.click(); return true;
+    };
+    ['hotel', 'email'].forEach(function (k) { var i = $('[name=' + k + ']', fm); if (i) i.addEventListener('change', function () { var v = i.value.trim(); if (v && (k !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v))) saveRs(fm, null, k, v.slice(0, 80)); }); });
     kbFit(fm, payB);
     $$('.sb, input', fm).forEach(function (el) { el.addEventListener('click', function () { setTimeout(label, 0); }); el.addEventListener('change', function () { setTimeout(label, 0); }); });
     new MutationObserver(label).observe(payB, { childList: true, characterData: true, subtree: true });
@@ -1054,7 +1065,54 @@
       [ht, nr].forEach(function (i) { if (i) i.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.defaultPrevented) { e.preventDefault(); em.focus(); } }); });
     })();
   }
+  // 8-dic (0 ventas; Clarity hoy: 3 de 3 visitas de Saona con intención eligieron fecha y personas, vieron "Disponible"
+  // en el paso 2 y se fueron; wspqbx volvió 3 veces en 2 días y empezó de cero cada vez). Guardamos en el teléfono
+  // (localStorage, nada se envía) tour + fecha + personas al llegar al paso 2, y quien vuelve ve "Retoma tu reserva"
+  // con un toque que lo deja en el paso 2. Medir 15-dic: rs_shown, rs_click, rs_restored, book_submit tras rs_click.
+  var RSK = 'epc_resume';
+  function getRs() { try { var o = JSON.parse(localStorage.getItem(RSK) || 'null'); return o && o.d ? o : null; } catch (e) { return null; } }
+  function dropRs() { try { localStorage.setItem(RSK, 'null'); } catch (e) {} }
+  function saveRs(fm, o, k, v) {
+    try {
+      var cur = getRs() || {};
+      if (o) { cur = { p: location.pathname, tour: fm.dataset.tourL || fm.dataset.tour || '', t: Date.now(), hotel: cur.p === location.pathname ? cur.hotel : '', email: cur.email || '' }; for (var x in o) cur[x] = o[x]; }
+      else if (cur.p === location.pathname) { cur[k] = v; } else return;
+      localStorage.setItem(RSK, JSON.stringify(cur));
+    } catch (e) {}
+  }
   $$('form.bk[data-mode="pay"]').forEach(twoStep);
+  (function () {
+    var o = getRs(); if (!o) return;
+    var paid = 0; try { paid = +localStorage.getItem('sf_paid') || 0; } catch (e) {}
+    if (/thanks\.html$/.test(location.pathname) || paid > o.t) { dropRs(); return; }
+    var age = Date.now() - o.t;
+    if (o.d < tomorrow() || age > 14 * 864e5) { dropRs(); return; }
+    var here = location.pathname === o.p, qs = new URLSearchParams(location.search);
+    var isMob = function () { return window.matchMedia('(max-width:979px)').matches; };
+    var restore = function () {
+      var mf = $('form#bk-m[data-mode="pay"]'), useM = isMob() && modal && mf;
+      if (useM) openM();
+      var fm = useM ? mf : ($('form#bk-side[data-mode="pay"]') || $('form.bk[data-mode="pay"]'));
+      if (!fm || !fm._resume) return false;
+      if (!useM) { try { fm.scrollIntoView({ block: 'start' }); } catch (e) {} }
+      return fm._resume(o);
+    };
+    if (here && qs.get('resume') === '1') { setTimeout(function () { if (restore()) ev('rs_restored'); }, 400); return; }
+    if (age < 3 * 60 * 1000) return; // misma visita: no molestar
+    var L = lg((document.documentElement.lang || 'en').slice(0, 2));
+    var TX = { en: ['Continue your booking', 'Continue'], es: ['Retoma tu reserva', 'Continuar'], fr: ['Reprenez votre réservation', 'Continuer'],
+      pt: ['Retome sua reserva', 'Continuar'], de: ['Buchung fortsetzen', 'Weiter'], it: ['Riprendi la tua prenotazione', 'Continua'], pl: ['Wróć do rezerwacji', 'Dalej'] }[L] || ['Continue your booking', 'Continue'];
+    var loc = { es: 'es-DO', fr: 'fr-FR', pt: 'pt-BR', de: 'de-DE', it: 'it-IT', pl: 'pl-PL' }[L] || 'en-US', p = o.d.split('-');
+    var dt = new Intl.DateTimeFormat(loc, { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(+p[0], +p[1] - 1, +p[2]));
+    var bar = document.createElement('div'); bar.className = 'rsm'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', TX[0]);
+    bar.innerHTML = '<button type="button" class="x" aria-label="×">×</button><b></b><span></span><a class="btn btn-sea"></a>';
+    $('b', bar).textContent = TX[0]; $('span', bar).textContent = [o.tour, dt, o.ppl, o.amt].filter(Boolean).join(' · ');
+    var go = $('a', bar); go.textContent = TX[1] + ' →'; go.href = o.p + '?resume=1';
+    go.addEventListener('click', function (e) { ev('rs_click'); if (here) { e.preventDefault(); bar.parentNode.removeChild(bar); if (restore()) ev('rs_restored'); } });
+    $('.x', bar).addEventListener('click', function () { bar.parentNode.removeChild(bar); ev('rs_closed'); dropRs(); });
+    var put = function () { if (document.body.classList.contains('lock')) { setTimeout(put, 3000); return; } document.body.appendChild(bar); document.body.classList.add('rs-on'); ev('rs_shown'); };
+    setTimeout(put, 1200);
+  })();
   // textos que cambian con el corte de las 10 PM RD (landing "mañana"): [data-early] antes, [data-late] después
   (function () { var lt = lateCut(); $$('[data-early]').forEach(function (el) { el.hidden = lt; }); $$('[data-late]').forEach(function (el) { el.hidden = !lt; }); })();
 

@@ -19,4 +19,5 @@ jobs:
       - run: python3 tools/check_doctype.py
       - run: python3 tools/check_fecha_primero.py
       - run: python3 tools/check_wa_step2.py
+      - run: python3 tools/check_resume.py
       - run: python3 tools/check_top_tours.py
