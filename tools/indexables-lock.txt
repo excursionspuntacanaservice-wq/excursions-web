@@ -1254,3 +1254,26 @@ es/samana.html
 de/samana.html
 fr/samana.html
 it/samana.html
+# 8-dic-2026 páginas Saona por país
+es/isla-saona-desde-colombia.html
+es/isla-saona-desde-chile.html
+es/isla-saona-desde-mexico.html
+es/isla-saona-desde-peru.html
+es/isla-saona-desde-uruguay.html
+es/isla-saona-desde-paraguay.html
+es/isla-saona-desde-ecuador.html
+es/isla-saona-desde-espana.html
+saona-island-for-us-travelers.html
+saona-island-for-canadian-travelers.html
+saona-island-for-uk-travelers.html
+fr/ile-saona-depuis-le-quebec.html
+fr/ile-saona-depuis-la-france.html
+fr/ile-saona-depuis-la-belgique.html
+fr/ile-saona-depuis-la-suisse.html
+pt/ilha-saona-saindo-do-brasil.html
+pt/ilha-saona-saindo-de-portugal.html
+de/saona-aus-deutschland.html
+de/saona-aus-der-schweiz.html
+de/saona-aus-oesterreich.html
+it/isola-saona-dall-italia.html
+pl/saona-z-polski.html
