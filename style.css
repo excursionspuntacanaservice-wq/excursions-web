@@ -1120,3 +1120,7 @@ body:has(.wa-back) .wa-fab{display:none}
 .rsm .x{position:absolute;top:6px;right:6px}
 body.rs-on .save{display:none}
 @media (min-width:980px){.rsm{left:24px;right:auto;bottom:24px;width:400px;margin:0}}
+
+/* 8-dic: título legible sobre fotos con mucho detalle (Party Boat: ChatGPT aterriza y se va en 1ª pantalla) */
+.th-v2 h1,.th-tour.th-v2 h1{text-shadow:0 1px 3px rgba(0,0,0,.6),0 2px 18px rgba(0,0,0,.55)}
+.th-tour.th-v2:not(.th-x):has(img[src*="partyboat"])::after{background:linear-gradient(180deg,rgba(6,20,31,.6),rgba(6,20,31,.6) 30%,rgba(6,20,31,.62) 60%,rgba(6,20,31,.66) 80%,rgba(6,20,31,.82))}
