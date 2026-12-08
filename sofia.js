@@ -410,7 +410,10 @@
   // 4) vuelve otro día con una reserva a medias: se la recordamos con sus datos (máx. 1 aviso cada 24 h)
   var tr0 = trip(), visitNew = !get('sf_seen') || Date.now() - (+get('sf_seen')) > 30 * 60 * 1000;
   set('sf_seen', String(Date.now())); setInterval(function () { set('sf_seen', String(Date.now())); }, 60000);
-  if (tr0 && visitNew && Date.now() - tr0.t > 30 * 60 * 1000) setTimeout(function () { if (!why0) nudge('ret'); }, 6000);
+  // 8-dic (Clarity gtqg7y: el aviso 'Welcome back' salió a los 5 s en Party Boat, lo cerró y se fue): si ya está la tarjeta
+  // 'Retoma tu reserva' (app.js, abajo y sin tapar), no sacamos un segundo aviso encima para la misma reserva
+  function rsOn() { return document.body.classList.contains('rs-on') || !!document.querySelector('.rsm'); }
+  if (tr0 && visitNew && Date.now() - tr0.t > 30 * 60 * 1000) setTimeout(function () { if (!why0 && !rsOn()) nudge('ret'); else if (!why0) ev('sofia_ret_cedido'); }, 6000);
 
   // Avisos 'hi' automáticos APAGADOS (Clarity 14–20 nov: salieron en 97 de 195 visitas, 27 los cerraron con la X
   // y 0 abrieron el chat desde ellos; en el móvil tapaban el botón Reservar de la primera pantalla).
