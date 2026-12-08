@@ -1499,7 +1499,7 @@
       var h = document.createElement('p'); h.className = 'dq-h'; h.textContent = X(L, '¿Cuándo vas?', 'When are you going?'); w.appendChild(h);
       var r = document.createElement('div'); r.className = 'dq-r';
       qbs.forEach(function (q) {
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'dq-b'; b.innerHTML = q.innerHTML; b.dataset.d = q.dataset.d;
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'dq-b'; b.innerHTML = q.innerHTML.replace(' · <span', '<span'); /* 8-dic: en columna el ' · ' quedaba colgando */ b.dataset.d = q.dataset.d;
         b.addEventListener('click', function (e) { e.stopPropagation(); if (onPick) onPick(); var t = target(); if (t) go(t, b.dataset.d, src); });
         r.appendChild(b);
       });
@@ -1548,7 +1548,7 @@
       [0, 1].forEach(function (k) {
         var d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + k), nm = late ? (k ? '' : qn[1]) : qn[k];
         var b = document.createElement('a'); b.className = 'dq-b'; b.href = href.replace('#', (href.indexOf('?') > -1 ? '&' : '?') + 'date=' + iso(d) + '#');
-        b.textContent = nm ? nm + ' · ' : ''; var sp = document.createElement('span'); sp.className = 'dp-qd'; sp.textContent = lab(d); b.appendChild(sp);
+        b.textContent = nm || ''; /* 8-dic: botón en columna, sin ' · ' colgando */ var sp = document.createElement('span'); sp.className = 'dp-qd'; sp.textContent = lab(d); b.appendChild(sp);
         b.addEventListener('click', function () { ev('dq_hotel'); }); r.appendChild(b);
       });
       var o = document.createElement('a'); o.className = 'dq-b dq-o'; o.href = href; o.textContent = X(L, 'Otra fecha', 'Other date');
