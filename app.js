@@ -1451,10 +1451,12 @@
     // 4) llegada con ?date= (desde la página de hotel): la fecha ya elegida y la reserva a la vista
     try {
       var qd = new URLSearchParams(location.search).get('date');
-      if (qd && /^\d{4}-\d{2}-\d{2}$/.test(qd)) setTimeout(function () {
-        var n = 0; ['.qk', '#bk-m', '#bk-side'].forEach(function (sel) { var r = $(sel), b = r && $('.dp-qb[data-d="' + qd + '"]', r); if (b && b.getAttribute('aria-pressed') !== 'true') { b.click(); n++; } });
-        if (n) ev('dq_arrive');
-      }, 120);
+      if (qd && /^\d{4}-\d{2}-\d{2}$/.test(qd)) {
+        var sent = false, put = function () { var n = 0; ['.qk', '#bk-m', '#bk-side'].forEach(function (sel) { var r = $(sel), b = r && $('.dp-qb[data-d="' + qd + '"]', r); if (b && b.getAttribute('aria-pressed') !== 'true') { b.click(); n++; } });
+          if (n && !sent) { sent = true; ev('dq_arrive'); } };
+        // dos pasadas: al cargar y después de que se abra la hoja de reserva por el #bk-side de la URL
+        setTimeout(put, 120); window.addEventListener('load', function () { setTimeout(put, 700); });
+      }
     } catch (e) {}
     // medición: tocar la tarjeta rápida del móvil (.qk) no contaba como inicio (book_start solo mira form.bk)
     $$('.qk').forEach(function (q) { var once = false; q.addEventListener('click', function () { if (!once) { once = true; ev('qk_start'); } }, true); });
