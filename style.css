@@ -1083,3 +1083,6 @@ body:has(.wa-back) .wa-fab{display:none}
 .lb .dq-h{color:#fff;text-align:center}
 .lb .dq-b{position:static;width:auto;height:auto;border-radius:12px;font-size:.88rem;line-height:1.2;background:#fff;color:var(--ink)}
 .dq-hotel{margin:12px 0 6px;max-width:520px}
+
+.bk-sum.ok .bk-wa2{display:block;margin-top:4px;font-size:.88rem;font-weight:600;color:#128C4B;text-decoration:underline;text-underline-offset:2px}
+.bk-sum.ok .bk-wa2::before{content:"💬 "}

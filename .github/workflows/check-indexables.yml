@@ -18,3 +18,4 @@ jobs:
       - run: python3 tools/check_i18n.py
       - run: python3 tools/check_doctype.py
       - run: python3 tools/check_fecha_primero.py
+      - run: python3 tools/check_wa_step2.py

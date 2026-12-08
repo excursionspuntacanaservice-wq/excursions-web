@@ -954,6 +954,32 @@
     var sumT = document.createElement('b'), sumS = document.createElement('span'), sumE = document.createElement('button');
     sumT.className = 'bk-ok'; sumE.type = 'button'; sumE.className = 'bk-edit'; sumE.textContent = T.change;
     sum.appendChild(sumT); sum.appendChild(sumS); sum.appendChild(sumE);
+    // Clarity 7-dic: los 3 que pagaron Party Boat (2 por WhatsApp con mensaje prellenado, link en 5 min) vs 3 de Saona que
+    // llegaron al paso 2 (8–27 min, fecha+personas+hotel) y se fueron sin pagar ni escribir: el atajo a WhatsApp estaba
+    // debajo del botón fijo de pago. Lo subimos al resumen del paso 2 con fecha, personas y hotel. El pago web sigue primero.
+    // Medir 15-dic: wa_step2 y chats nuevos "Quiero reservar … para el …" vs book_step2.
+    (function () {
+      if (fm.dataset.mode !== 'pay') return;
+      var W2 = { es: '¿Dudas? Reserva por WhatsApp: te mandamos el link de pago con estos datos', en: 'Questions? Book on WhatsApp: we’ll send your payment link with these details',
+        fr: 'Une question ? Réservez sur WhatsApp : on vous envoie le lien de paiement avec ces infos', pt: 'Dúvidas? Reserve pelo WhatsApp: mandamos o link de pagamento com estes dados',
+        de: 'Fragen? Per WhatsApp buchen: wir senden Ihnen den Zahlungslink mit diesen Angaben', it: 'Dubbi? Prenota su WhatsApp: ti mandiamo il link di pagamento con questi dati',
+        pl: 'Pytania? Zarezerwuj na WhatsAppie: wyślemy link do płatności z tymi danymi' }[lg(L)];
+      var w2 = document.createElement('a'); w2.className = 'bk-wa2'; w2.target = '_blank'; w2.rel = 'noopener'; w2.textContent = W2; w2.href = waLink('');
+      var w2t = function () {
+        var a = $('[name=adults]', fm), c = $('[name=children]', fm), h = $('[name=hotel]', fm), nr = $('[name=near]', fm);
+        var t = T.wa_msg.replace('{tour}', fm.dataset.tourL || fm.dataset.tour || '');
+        if (dIn.value) t += T.wa_on.replace('{d}', fmtDate(dIn.value, L));
+        if (a) t += T.wa_for.replace('{a}', a.value);
+        if (c && +c.value > 0) t += T.wa_kids.replace('{c}', c.value);
+        var hv = (h && !h.disabled && h.value.trim()) || (nr && nr.value.trim()) || '';
+        if (hv) t += '. Hotel: ' + hv;
+        return t + '.';
+      };
+      var upd = function () { w2.href = waLink(w2t()); };
+      w2.addEventListener('pointerdown', upd); w2.addEventListener('focus', upd);
+      w2.addEventListener('click', function () { upd(); ev('wa_step2'); });
+      sum.appendChild(w2);
+    })();
     var note = document.createElement('p'); note.className = 'bk-step'; note.textContent = T.step1;
     var anc = s1[0].parentNode.classList.contains('row2') ? s1[0].parentNode : s1[0];
     anc.parentNode.insertBefore(note, anc);
