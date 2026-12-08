@@ -35,6 +35,26 @@
 .sc-pg section ul li::before{content:"";position:absolute;left:0;top:.2rem;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23CF4A24' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center/70% no-repeat}
 .sc-cta{display:flex;margin:1.1rem 0 .4rem}
 .sc-cta .btn{width:100%;justify-content:center;text-align:center}
+.pp-hero{position:relative;margin:0 -20px 1.4rem;padding:26px 20px 24px;border-radius:0 0 22px 22px;color:#fff;background:#0B2233 url(img/saona_beach_aerial-800.webp) center/cover;overflow:hidden}
+.pp-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,34,51,.55),rgba(11,34,51,.45) 40%,rgba(11,34,51,.92))}
+.pp-hero>*{position:relative}
+.pp-eye{display:inline-block;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);border-radius:999px;padding:.3rem .8rem;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pp-hero h1{color:#fff;font-size:clamp(1.8rem,7vw,2.6rem);line-height:1.08;margin:.8rem 0 .6rem}
+.pp-hero h1 em{color:#FFD9B8}
+.pp-money{display:flex;align-items:flex-end;gap:.7rem;margin:.4rem 0 .9rem}
+.pp-money b{font-size:3.4rem;line-height:.85;font-weight:800;letter-spacing:-.02em}
+.pp-money span{font-size:1rem;line-height:1.3;opacity:.95}
+.pp-notif{background:#fff;color:#11202B;border-radius:18px;padding:.8rem .95rem;box-shadow:0 14px 30px rgba(0,0,0,.3);margin:.4rem 0 1rem;position:relative;font-size:.95rem;line-height:1.4}
+.pp-notif small{display:block;color:#5B6670;font-weight:600;margin-bottom:.25rem}
+.pp-notif strong{color:#0A7A3D}
+.pp-notif i{position:absolute;top:-.6rem;right:.9rem;background:#0B2233;color:#fff;font-style:normal;font-size:.66rem;font-weight:800;letter-spacing:.1em;border-radius:6px;padding:.15rem .45rem}
+.pp-hero .btn{width:100%;justify-content:center}
+.pp-fine{font-size:.82rem;opacity:.8;text-align:center;margin:.55rem 0 0}
+.pp-why{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.8rem 0 1.2rem}
+.pp-why div{background:var(--sand);border-radius:14px;padding:.8rem .85rem;font-size:.92rem;line-height:1.35}
+.pp-why b{display:block;font-size:1.05rem;margin-bottom:.15rem}
+.sc-pg details{border:1.5px solid var(--line);border-radius:14px;padding:.2rem 1rem;margin:.8rem 0;background:#fff}
+.sc-pg details summary{cursor:pointer;font-weight:700;padding:.75rem 0;list-style-position:inside}
 [hidden]{display:none!important}
 </style>
 </head><body class="art-pg">
@@ -46,10 +66,21 @@
 
 <!-- ESPAÑOL -->
 <section data-lang="es">
-<p class="kick">Punta Cana Partners</p>
-<h1>Gana US$10 por cada adulto que nos recomiendes</h1>
-<p class="intro big">Para trabajadores de hotel, taxistas, choferes y guías de Punta Cana, Bávaro y Cap Cana. Tú compartes tu link. El turista reserva y paga solo, con tarjeta. Tú no cobras, no vendes y no das seguimiento.</p>
-<div class="sc-cta"><a class="btn btn-sea btn-lg" href="#alta">Quiero mi link y mi QR</a></div>
+<div class="pp-hero">
+<span class="pp-eye">¿Trabajas con turistas en Punta Cana?</span>
+<h1>Los turistas te preguntan por excursiones. <em>Recomiéndalas y gana.</em></h1>
+<div class="pp-money"><b>US$10</b><span>por cada adulto que reserve y haga su tour</span></div>
+<div class="pp-notif"><i>EJEMPLO</i><small>Sofía · Excursions Punta Cana</small>✅ Reserva pagada con tu link: <b>Isla Saona, 2 adultos</b>. Ganaste <strong>US$20</strong>. Te pagamos el lunes.</div>
+<a class="btn btn-sea btn-lg" href="#alta">Quiero mi link y mi QR gratis</a>
+<p class="pp-fine">Registro gratis · 1 minuto · sin contrato ni mínimo</p>
+</div>
+<h2>Por qué tus turistas dicen que sí</h2>
+<div class="pp-why">
+<div><b>US$75 vs ~US$120</b>Isla Saona más barata que en el tour desk del hotel.</div>
+<div><b>Recogida en su hotel</b>Con hora y punto concretos en el ticket.</div>
+<div><b>Cancelación gratis</b>Hasta 24 h antes, con reembolso completo.</div>
+<div><b>Pago seguro</b>Tarjeta, Apple Pay o Google Pay. Tú no cobras nada.</div>
+</div>
 <h2>Cómo funciona</h2>
 <ol class="sc-steps">
 <li>Te registras abajo (1 minuto) y recibes al momento tu link personal y tu tarjeta con QR.</li>
@@ -57,7 +88,7 @@
 <li>Mandas tu link por WhatsApp o enseñas tu QR. El cliente no tiene que decir ningún código: si escanea, toca tu link o nos escribe por WhatsApp desde ahí, la venta queda a tu nombre.</li>
 <li>Cuando la persona paga y hace su excursión, ganas US$10 por cada adulto que pagó. Te pagamos el lunes siguiente.</li>
 </ol>
-<h2>¿Ya pasas clientes directo a un proveedor?</h2>
+<details><summary>¿Ya pasas clientes directo a un proveedor? Mira por qué pierdes ventas</summary>
 <p>Muchos los pasan y pierden la venta sin saberlo:</p>
 <ul>
 <li>El cliente no compra en el momento, lo piensa y se enfría.</li>
@@ -72,7 +103,7 @@
 <li>Precio directo: Isla Saona desde US$75 por adulto, menos que en el tour desk del hotel (~US$120). Es fácil de recomendar.</li>
 <li>Tu comisión es fija: US$10 por adulto. Tu link queda guardado en el teléfono del cliente hasta 30 días, aunque pague días después. Si nos escribe por WhatsApp, queda a tu nombre para siempre.</li>
 </ul>
-<h2>Lo que gana tu cliente</h2>
+<h3>Lo que gana tu cliente</h3>
 <ul>
 <li>Recogida en su hotel (Punta Cana, Bávaro y Cap Cana).</li>
 <li>Paga en línea con tarjeta, en página segura de Stripe. Nada de efectivo.</li>
@@ -80,7 +111,8 @@
 <li>Cancelación gratis hasta 24 horas antes, con reembolso completo.</li>
 <li>Isla Saona, Isla Catalina, Santo Domingo, Samaná, snorkel, party boat, caballos, buggy, delfines y barco privado.</li>
 </ul>
-<h2>Reglas claras</h2>
+</details>
+<details open><summary>Reglas claras (léelas antes de registrarte)</summary>
 <ul>
 <li>US$10 por cada adulto que paga. Los niños no cuentan.</li>
 <li>Solo cuenta la reserva pagada y hecha. Si el cliente cancela y se le devuelve el dinero, no hay comisión.</li>
@@ -91,14 +123,26 @@
 <li>Sin contrato, sin mínimo y sin costo para ti. Puedes dejarlo cuando quieras.</li>
 </ul>
 <p>No te prometemos un ingreso fijo: ganas solo cuando una persona que tú enviaste paga y hace su tour.</p>
+</details>
 </section>
 
 <!-- ENGLISH -->
 <section data-lang="en" hidden>
-<p class="kick">Punta Cana Partners</p>
-<h1>Earn US$10 for every adult guest you refer</h1>
-<p class="intro big">For hotel staff, taxi drivers, drivers and guides in Punta Cana, Bávaro and Cap Cana. You share your link. The guest books and pays on their own, by card. You don't collect money, sell or follow up.</p>
-<div class="sc-cta"><a class="btn btn-sea btn-lg" href="#alta">Get my link and QR card</a></div>
+<div class="pp-hero">
+<span class="pp-eye">Do you work with tourists in Punta Cana?</span>
+<h1>Guests ask you about tours. <em>Recommend them and earn.</em></h1>
+<div class="pp-money"><b>US$10</b><span>for every adult who books and takes the tour</span></div>
+<div class="pp-notif"><i>EXAMPLE</i><small>Sofía · Excursions Punta Cana</small>✅ Paid booking with your link: <b>Saona Island, 2 adults</b>. You earned <strong>US$20</strong>. Paid on Monday.</div>
+<a class="btn btn-sea btn-lg" href="#alta">Get my free link and QR</a>
+<p class="pp-fine">Free sign-up · 1 minute · no contract or minimum</p>
+</div>
+<h2>Why your guests say yes</h2>
+<div class="pp-why">
+<div><b>US$75 vs ~US$120</b>Saona Island for less than the hotel tour desk.</div>
+<div><b>Hotel pickup</b>With exact time and place on the ticket.</div>
+<div><b>Free cancellation</b>Up to 24 h before, full refund.</div>
+<div><b>Secure payment</b>Card, Apple Pay or Google Pay. You collect nothing.</div>
+</div>
 <h2>How it works</h2>
 <ol class="sc-steps">
 <li>Sign up below (1 minute) and get your personal link and QR card right away.</li>
@@ -106,7 +150,7 @@
 <li>Send your link on WhatsApp or show your QR. The guest never has to mention a code: if they scan, tap your link or message us on WhatsApp from it, the sale is yours.</li>
 <li>When the person pays and takes the tour, you earn US$10 for each adult who paid. We pay you the following Monday.</li>
 </ol>
-<h2>Already sending guests straight to a tour operator?</h2>
+<details><summary>Already sending guests to an operator? Why you lose sales</summary>
 <p>Many people do, and lose the sale without knowing it:</p>
 <ul>
 <li>The guest doesn't buy on the spot, thinks about it and loses interest.</li>
@@ -121,7 +165,7 @@
 <li>Direct price: Saona Island from US$75 per adult, less than the hotel tour desk (~US$120). Easy to recommend.</li>
 <li>Your commission is fixed: US$10 per adult. Your link stays saved on the guest's phone for up to 30 days, even if they pay days later. If they message us on WhatsApp, they stay yours for good.</li>
 </ul>
-<h2>What your guest gets</h2>
+<h3>What your guest gets</h3>
 <ul>
 <li>Pickup at their hotel (Punta Cana, Bávaro and Cap Cana).</li>
 <li>Online card payment on a secure Stripe page. No cash.</li>
@@ -129,7 +173,8 @@
 <li>Free cancellation up to 24 hours before, with a full refund.</li>
 <li>Saona Island, Catalina Island, Santo Domingo, Samaná, snorkeling, party boat, horseback riding, buggy, dolphins and private boat.</li>
 </ul>
-<h2>Clear rules</h2>
+</details>
+<details open><summary>Clear rules (read before signing up)</summary>
 <ul>
 <li>US$10 for each adult who pays. Children don't count.</li>
 <li>Only paid bookings that took place count. If the guest cancels and is refunded, there is no commission.</li>
@@ -140,6 +185,7 @@
 <li>No contract, no minimum and no cost to you. You can stop anytime.</li>
 </ul>
 <p>We don't promise a fixed income: you earn only when someone you sent pays and takes their tour.</p>
+</details>
 </section>
 
 <p class="sc-inv" id="sc-inv" hidden></p>
@@ -183,6 +229,7 @@
 </select></label>
 <label><span data-t="¿Cómo nos conociste?|How did you hear about us?">¿Cómo nos conociste?</span><select name="fuente">
 <option value="" data-t="Elige uno|Choose one">Elige uno</option>
+<option value="wa" data-t="Me escribió Sofía por WhatsApp|Sofía on WhatsApp">Me escribió Sofía por WhatsApp</option>
 <option value="Instagram" data-t="Instagram|Instagram">Instagram</option>
 <option value="Video" data-t="Un video|A video">Un video</option>
 <option value="Carlos en persona" data-t="Carlos en persona|Carlos in person">Carlos en persona</option>
@@ -218,5 +265,5 @@
 
 <p style="font-size:.9rem;color:var(--ink-2)" data-t="¿Dudas sobre el programa? Escríbenos a info@excursionspuntacana.net. Excursions Punta Cana es el nombre comercial de CASTILLO GLOBAL LLC.|Questions about the program? Write to info@excursionspuntacana.net. Excursions Punta Cana is the trade name of CASTILLO GLOBAL LLC.">¿Dudas sobre el programa? Escríbenos a info@excursionspuntacana.net. Excursions Punta Cana es el nombre comercial de CASTILLO GLOBAL LLC.</p>
 </div></main>
-<script src="partners.js?v=pp1204e" defer></script>
+<script src="partners.js?v=pp1208" defer></script>
 </body></html>

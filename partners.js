@@ -25,6 +25,7 @@
   var start = 'es';
   try { start = new URLSearchParams(location.search).get('lang') || localStorage.getItem('sc_lang') || 'es'; } catch (e) {} // público: trabajadores de RD → español por defecto
   setLang(start === 'en' ? 'en' : 'es');
+  try { var fsel = document.querySelector('select[name=fuente]'); if (fsel && SRC === 'wa') fsel.value = 'wa'; } catch (e) {} // viene del filtro de Sofía (8-dic)
 
   var ZW = ['​', '‌', '‍', '⁠'], ZA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   function zw(c) { var o = '⁤'; for (var k = 0; k < c.length; k++) { var n = ZA.indexOf(c[k]); if (n < 0) continue; o += ZW[(n >> 4) & 3] + ZW[(n >> 2) & 3] + ZW[n & 3]; } return o + '⁤'; }
