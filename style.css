@@ -1070,3 +1070,16 @@ body:has(.wa-back) .wa-fab{display:none}
    El botón quedaba 1–2 pantallas más abajo (tras garantía y reseñas). Se queda pegado abajo mientras se ve el
    formulario; garantía y reseñas siguen en su sitio. Medir 11-dic: book_step2 → book_submit (base 14 %). */
 @media (max-width:979px){.modal form.bk.st2 button.pay,form.bk[data-one] button.pay{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 0 0 6px rgba(255,255,255,.92),0 10px 24px rgba(12,40,54,.28)}}
+
+/* 8-dic fecha primero: ¿Cuándo vas? Mañana / Pasado mañana / Otra fecha (visor de fotos, portada móvil, páginas de hotel). Medir 15-dic. */
+.dq{display:grid;gap:8px;margin:0 0 12px}
+.dq-h{margin:0;font:700 1rem/1.25 var(--body);color:var(--ink)}
+.dq-r{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.dq-b{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:.45rem .35rem;border:1.5px solid var(--sea);border-radius:var(--r-sm);background:#fff;color:var(--ink);font:700 .88rem/1.2 var(--body);text-align:center;text-decoration:none;cursor:pointer}
+.dq-b .dp-qd{display:block;font-weight:500;font-size:.8rem;color:var(--ink-2)}
+.dq-b:hover{background:#F2FAFA}
+.dq-o{font-weight:600}
+.lb .dq{width:min(440px,100%);margin:0}
+.lb .dq-h{color:#fff;text-align:center}
+.lb .dq-b{position:static;width:auto;height:auto;border-radius:12px;font-size:.88rem;line-height:1.2;background:#fff;color:var(--ink)}
+.dq-hotel{margin:12px 0 6px;max-width:520px}
