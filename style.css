@@ -1112,3 +1112,11 @@ body:has(.wa-back) .wa-fab{display:none}
   .x-first .dq{margin-bottom:10px}
 }
 @media (max-width:420px){.th-rate u{display:none}}
+/* 8-dic "Retoma tu reserva": quien volvió tras llegar al paso 2 */
+.rsm{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:36;max-width:520px;margin:0 auto;padding:14px 16px;border-radius:var(--r-lg);background:#fff;color:var(--ink);box-shadow:var(--shadow-3);border:2px solid var(--sea);display:grid;gap:6px;animation:up .35s ease}
+.rsm b{font-size:1.05rem;padding-right:40px}
+.rsm span{font-size:.92rem;color:var(--ink-2)}
+.rsm .btn{margin-top:4px;text-align:center}
+.rsm .x{position:absolute;top:6px;right:6px}
+body.rs-on .save{display:none}
+@media (min-width:980px){.rsm{left:24px;right:auto;bottom:24px;width:400px;margin:0}}
