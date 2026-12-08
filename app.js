@@ -1075,8 +1075,8 @@
   function saveRs(fm, o, k, v) {
     try {
       var cur = getRs() || {};
-      if (o) { cur = { p: location.pathname, tour: fm.dataset.tourL || fm.dataset.tour || '', t: Date.now(), hotel: cur.p === location.pathname ? cur.hotel : '', email: cur.email || '' }; for (var x in o) cur[x] = o[x]; }
-      else if (cur.p === location.pathname) { cur[k] = v; } else return;
+      if (o) { cur = { p: location.pathname, slug: fm.dataset.slug || '', tour: fm.dataset.tourL || fm.dataset.tour || '', t: Date.now(), hotel: cur.p === location.pathname ? cur.hotel : '', email: cur.email || '' }; for (var x in o) cur[x] = o[x]; }
+      else if (cur.p === location.pathname || (cur.slug && cur.slug === fm.dataset.slug)) { cur[k] = v; } else return;
       localStorage.setItem(RSK, JSON.stringify(cur));
     } catch (e) {}
   }
@@ -1087,7 +1087,7 @@
     if (/thanks\.html$/.test(location.pathname) || paid > o.t) { dropRs(); return; }
     var age = Date.now() - o.t;
     if (o.d < tomorrow() || age > 14 * 864e5) { dropRs(); return; }
-    var here = location.pathname === o.p, qs = new URLSearchParams(location.search);
+    var here = location.pathname === o.p || (!!o.slug && !!$('form.bk[data-mode="pay"][data-slug="' + o.slug + '"]')), qs = new URLSearchParams(location.search);
     var isMob = function () { return window.matchMedia('(max-width:979px)').matches; };
     var restore = function () {
       var mf = $('form#bk-m[data-mode="pay"]'), useM = isMob() && modal && mf;
