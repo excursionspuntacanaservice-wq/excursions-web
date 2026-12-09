@@ -23,7 +23,8 @@
         rows.sort(function (x, y) { return x.h.localeCompare(y.h) || x.n.localeCompare(y.n); });
         $('#gp-t tbody').innerHTML = rows.map(function (r, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(r.n) + '</td><td>' + esc(r.h) + '</td><td>' + r.a + '</td></tr>'; }).join('');
         $('#gp-t').hidden = !rows.length;
-        $('#gp-load').textContent = rows.length ? '' : 'No bookings yet. Share the group link to get started.'; $('#gp-load').hidden = !!rows.length;
+        $('#gp-load').textContent = rows.length ? '' : 'Nobody has paid yet. Names appear here automatically after each payment.'; $('#gp-load').hidden = !!rows.length;
+        var u = $('#gp-upd'); if (u) u.textContent = 'Last updated: ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
       }).catch(function () { $('#gp-load').textContent = 'Could not load the list. Try Refresh in a minute.'; });
   }
   $('#gp-rf').addEventListener('click', load); load();
