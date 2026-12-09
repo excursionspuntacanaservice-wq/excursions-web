@@ -10,6 +10,10 @@ REQ = {
  'horseback-riding.html': 'How much is the sunset horseback ride in Punta Cana?',
  'snorkeling-punta-cana.html': 'Where do you snorkel in Punta Cana, and how much is it with kids?',
  'buggy.html': 'Can kids ride the buggy, and how much is it for a family of 4?',
+    'es/party-boat.html': '¿Cuánto cuesta el party boat en Punta Cana para un grupo de 6?',
+    'es/santo-domingo.html': '¿Cuánto cuesta el tour a Santo Domingo para 2 adultos y 2 niños?',
+    'party-boat.html': 'How much is the Punta Cana party boat for a group of 6?',
+    'santo-domingo.html': 'How much is the Santo Domingo tour for 2 adults and 2 kids?',
 }
 bad = []
 for f, q in REQ.items():
