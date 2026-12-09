@@ -1,8 +1,8 @@
-/* Portal OCULTO de grupo Party Boat (Carlos 9-dic): grupo de Sarah, feb 2027. Cada persona paga lo suyo a $55 (precio fijado en el
+/* Portal OCULTO de grupo Party Boat (Carlos 9-dic): grupo de Sarah, feb 2027. Cada persona paga lo suyo a $50 (precio fijado en el
    servidor: Make 7374200, webhook propio; el checkout normal 6697046 no se toca). Fecha por ?d=2027-02-17 o 2027-02-18. */
 (function () {
   'use strict';
-  var HOOK = 'https://hook.us2.make.com/vq7oak0e5iulnhe99r1zuv17pbwx0dgg', PP = 55, OK = { '2027-02-17': 'Wednesday, February 17, 2027', '2027-02-18': 'Thursday, February 18, 2027' };
+  var HOOK = 'https://hook.us2.make.com/vq7oak0e5iulnhe99r1zuv17pbwx0dgg', PP = 50, OK = { '2027-02-17': 'Wednesday, February 17, 2027', '2027-02-18': 'Thursday, February 18, 2027' };
   var $ = function (s) { return document.querySelector(s); };
   /* Plazo real del grupo (Carlos 9-dic): 2 semanas para que todos paguen y coordinar las 3 recogidas. */
   var DL = Date.parse('2026-12-24T03:59:00Z'), cdEl = $('#gp-cd');
