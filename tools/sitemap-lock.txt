@@ -1274,3 +1274,9 @@ es/spring-break-party-boat-punta-cana.html
 es/party-boat-grupos-grandes-punta-cana.html
 punta-cana-wedding-group-party-boat.html
 es/party-boat-boda-punta-cana.html
+punta-cana-group-excursions.html
+es/excursiones-para-grupos-punta-cana.html
+punta-cana-wedding-guest-excursions.html
+es/excursiones-para-invitados-de-boda-punta-cana.html
+punta-cana-spring-break-excursions.html
+es/excursiones-spring-break-punta-cana.html
