@@ -1270,3 +1270,7 @@ it/isola-saona-dall-italia.html
 pl/saona-z-polski.html
 punta-cana-spring-break-party-boat.html
 punta-cana-party-boat-large-groups.html
+es/spring-break-party-boat-punta-cana.html
+es/party-boat-grupos-grandes-punta-cana.html
+punta-cana-wedding-group-party-boat.html
+es/party-boat-boda-punta-cana.html
