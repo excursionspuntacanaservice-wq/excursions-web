@@ -12,7 +12,7 @@
     $('#og-link').textContent = link;
     $('#og-act').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Sofía, I want to activate my partner account ✅' + zw(code));
     $('#og-txt').value = 'Spring break in Punta Cana 🌴 Party boat with open bar (18+), about 3 hours, pickup at our hotel. ' +
-      '$65 per person, $55 if we are 30+, $50 if we are 50+. Free cancellation up to 24 h before, card payment.\n\nBook here: ' + link + '\nOr on WhatsApp: ' + waG;
+      '$65 per person, with a group price if we are 30+. Free cancellation up to 24 h before, card payment.\n\nBook here: ' + link + '\nOr on WhatsApp: ' + waG;
     $('#og-form').hidden = true; $('#og-out').hidden = false;
     try { localStorage.setItem('og_code', code); } catch (e) {}
   }
