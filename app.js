@@ -21,6 +21,8 @@
   function tomorrow() { var d = firstDay(); var m = d.getMonth() + 1, day = d.getDate();
     return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day; }
   function waLink(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
+  // 10-dic: en el paso 2 el botón pagar va dentro de .pay-row junto al botón WhatsApp; lo que antes se ponía junto al botón se pone junto a la fila
+  function payAnc(b) { return (b && b.parentNode && b.parentNode.classList && b.parentNode.classList.contains('pay-row')) ? b.parentNode : b; }
   // Google Ads secondary counters (observation only, not used for bidding)
   // Origen de la visita (primer toque, 30 días): anuncio, ChatGPT, Google, Instagram o directo.
   var SRC = (function () {
@@ -583,7 +585,7 @@
     function refresh() {
       if (pay) pay.textContent = vipZone() ? X(L, 'Uvero Alto y Cap Cana: VIP por WhatsApp', 'Uvero Alto and Cap Cana: VIP on WhatsApp') : (zone85() && pax() < 4) ? X(L, 'Mínimo 4 personas desde tu hotel · Reservar por WhatsApp', 'Min. 4 people from your hotel · Book on WhatsApp') : T.book_total.replace('{t}', money(total()));
       var zn = $('.bk-zone-msg', form), z = zone85();
-      if (z && !zn && pay) { zn = document.createElement('p'); zn.className = 'bk-zone-msg'; zn.setAttribute('aria-live', 'polite'); pay.parentNode.insertBefore(zn, pay); }
+      if (z && !zn && pay) { zn = document.createElement('p'); zn.className = 'bk-zone-msg'; zn.setAttribute('aria-live', 'polite'); payAnc(pay).parentNode.insertBefore(zn, payAnc(pay)); }
       if (zn) { zn.hidden = !z; zn.textContent = z ? (X(L, 'Hoteles de Uvero Alto y Cap Cana: $85 por adulto / $42.50 por niño, recogida directa en tu hotel, mínimo 4 personas.', 'Uvero Alto and Cap Cana hotels: $85 per adult / $42.50 per child, direct pickup at your hotel, minimum 4 people.')) : ''; }
       if (chat) chat.href = waLink(waText());
     }
@@ -674,7 +676,7 @@
         // 4-dic: el aviso iba debajo del botón (fuera de pantalla en móvil, botón fijo). Ahora: pista concreta bajo cada campo + aviso justo encima del botón pagar
         bad.forEach(function (i) { var h = fldHint(i, L); if (h) showHint(i, h); });
         msg.textContent = T.err_fields + (nm ? ' (' + nm.trim() + ')' : ''); msg.hidden = false;
-        if (pay && pay.parentNode && msg.nextElementSibling !== pay) pay.parentNode.insertBefore(msg, pay);
+        if (pay && pay.parentNode && msg.nextElementSibling !== payAnc(pay)) payAnc(pay).parentNode.insertBefore(msg, payAnc(pay));
         ev('book_missing_fields'); ev('book_missing_' + (bad[0].name || 'date')); bad[0].focus();
         try { bad[0].scrollIntoView({ block: 'center' }); } catch (x) {}
         return; }
@@ -984,6 +986,21 @@
       w2.addEventListener('pointerdown', upd); w2.addEventListener('focus', upd);
       w2.addEventListener('click', function () { upd(); ev('wa_step2'); });
       sum.appendChild(w2);
+      // 10-dic (Clarity 3–9 dic): 19 sesiones en el paso 2 → 3 a Stripe → 1 pago web; el enlace de arriba: 0 toques. Quien toca un
+      // botón de WhatsApp sí compra (7 sesiones → 3 pagos: Alliyah, Randy, Abieser). Botón WhatsApp visible al lado de "Pagar" (barra fija
+      // del móvil), con la reserva ya escrita. El pago web sigue siendo el botón grande. Medir 17-dic: wa_step2b, chats "Quiero reservar…" y pagos.
+      var WB = { es: ['WhatsApp', 'Preguntar por WhatsApp con esta reserva ya escrita'], en: ['WhatsApp', 'Ask on WhatsApp with this booking already written'],
+        fr: ['WhatsApp', 'Demander sur WhatsApp avec cette réservation déjà écrite'], pt: ['WhatsApp', 'Perguntar no WhatsApp com esta reserva já escrita'],
+        de: ['WhatsApp', 'Auf WhatsApp fragen, Buchung schon ausgefüllt'], it: ['WhatsApp', 'Chiedi su WhatsApp con questa prenotazione già scritta'],
+        pl: ['WhatsApp', 'Zapytaj na WhatsAppie z gotową rezerwacją'] }[lg(L)] || ['WhatsApp', 'Ask on WhatsApp'];
+      var wb = document.createElement('a'); wb.className = 'bk-wa3'; wb.target = '_blank'; wb.rel = 'noopener'; wb.href = waLink(''); wb.hidden = true;
+      wb.setAttribute('aria-label', WB[1]); wb.title = WB[1];
+      wb.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span></span>';
+      wb.lastChild.textContent = WB[0];
+      var updB = function () { wb.href = waLink(w2t()); };
+      wb.addEventListener('pointerdown', updB); wb.addEventListener('focus', updB);
+      wb.addEventListener('click', function () { updB(); ev('wa_step2b'); try { if (typeof waLog === 'function') waLog(fm, 'paso 2 (boton)'); } catch (e) {} });
+      fm._wb = wb;
     })();
     var note = document.createElement('p'); note.className = 'bk-step'; note.textContent = T.step1;
     var anc = s1[0].parentNode.classList.contains('row2') ? s1[0].parentNode : s1[0];
@@ -993,6 +1010,7 @@
     var amount = function () { var m = (payB.textContent || '').match(/\$[\d,.]+/); return m ? m[0] : ''; };
     // total explained under the button, so "$150" never reads as the price per person
     var brk = document.createElement('p'); brk.className = 'bk-brk'; nxt.parentNode.insertBefore(brk, nxt.nextSibling);
+    if (fm._wb) { var prow = document.createElement('div'); prow.className = 'pay-row'; payB.parentNode.insertBefore(prow, payB); prow.appendChild(fm._wb); prow.appendChild(payB); }
     var label = function () {
       nxt.textContent = T.avail;
       var t = amount(), a = $('[name=adults]', fm), c = $('[name=children]', fm);
@@ -1006,6 +1024,7 @@
       s1.forEach(function (el) { el.hidden = step === 2; });
       s2.forEach(function (el) { el.hidden = step === 1; });
       nxt.hidden = step === 2; brk.hidden = step === 2; sum.hidden = step === 1;
+      if (fm._wb) fm._wb.hidden = step === 1;
       fm.classList.toggle('st2', step === 2);
       if (fm._syncSun) fm._syncSun();
       note.textContent = step === 1 ? T.step1 : T.step2;
@@ -1426,7 +1445,7 @@
     var lp = document.createElement('p'); lp.style.cssText = 'margin:2px 0 0;font-size:.85em;opacity:.8'; lp.textContent = LT[1];
     var lo = document.createElement('p'); lo.setAttribute('role', 'status'); lo.style.cssText = 'margin:6px 0 0;font-size:.9em;font-weight:600'; lo.hidden = true;
     box.appendChild(lb); box.appendChild(lp); box.appendChild(lo);
-    payB.insertAdjacentElement('afterend', box);
+    payAnc(payB).insertAdjacentElement('afterend', box);
     var vis = function () { box.hidden = !fm.classList.contains('st2'); };
     vis(); if (window.MutationObserver) new MutationObserver(vis).observe(fm, { attributes: true, attributeFilter: ['class'] });
     lb.addEventListener('click', function () {
@@ -1467,7 +1486,7 @@
         q.textContent = '“' + it[0] + '” — '; b.textContent = it[1];
         li.appendChild(s); li.appendChild(q); li.appendChild(b); ul.appendChild(li);
       });
-      btn.parentNode.insertBefore(ul, btn);
+      payAnc(btn).parentNode.insertBefore(ul, payAnc(btn));
     });
   })();
 

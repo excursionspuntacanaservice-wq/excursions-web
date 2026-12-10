@@ -33,7 +33,7 @@ const srv = http.createServer((q, r) => {
       const msg = f.querySelector('.msg:not(.fld-msg)'), pay = f.querySelector('.pay');
       const hints = [...f.querySelectorAll('.fld-msg')].filter(x => !x.hidden).map(x => x.textContent);
       const ae = document.activeElement, mr = ae.getBoundingClientRect();
-      return { st2: f.classList.contains('st2'), msgHidden: msg.hidden, msgText: msg.textContent, msgBeforePay: msg.nextElementSibling === pay, hints,
+      return { st2: f.classList.contains('st2'), msgHidden: msg.hidden, msgText: msg.textContent, msgBeforePay: msg.nextElementSibling === pay || (msg.nextElementSibling && msg.nextElementSibling.classList.contains('pay-row') && msg.nextElementSibling.contains(pay)), hints,
         fieldInView: mr.top >= 0 && mr.bottom <= innerHeight, active: document.activeElement && document.activeElement.name };
     }, fid);
     // corregir: escribir correo válido y hotel → pistas se ocultan
