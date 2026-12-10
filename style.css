@@ -870,6 +870,7 @@ body.lock{overflow:hidden}
 .art li{margin:0 0 .45rem}
 .art b{color:var(--ink)}
 .art a{color:var(--accent-d)}
+.art a.btn-wa{color:#fff}.art a.btn-wa-ghost{color:var(--wa-d)}
 .art-tbl{overflow-x:auto;margin:0 0 1.2rem;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff}
 .art-tbl table{width:100%;border-collapse:collapse;font-size:.96rem;min-width:420px}
 .art-tbl th,.art-tbl td{padding:.75rem 1rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
