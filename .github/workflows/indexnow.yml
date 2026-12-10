@@ -6,7 +6,14 @@ on:
   push:
     branches: [main]
     paths: ['**.html', 'sitemap.xml']
+  schedule:
+    - cron: '23 11 * * 1'   # lunes 7:23 AM RD: sitemap completo
   workflow_dispatch:
+    inputs:
+      all:
+        description: 'Enviar TODO el sitemap (no solo lo cambiado)'
+        type: boolean
+        default: true
 permissions:
   contents: read
 jobs:
@@ -20,20 +27,27 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
+          ALL: ${{ github.event_name == 'schedule' || inputs.all == true }}
         run: |
           set -euo pipefail
           HOST=excursionspuntacana.net
           KEY=c4702fbdb25c48a68939764c91913175
-          if [ -z "${BEFORE:-}" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
-            BEFORE=$(git rev-parse HEAD~1)
+          : > urls.txt
+          if [ "${ALL:-false}" = "true" ]; then
+            # Sitemap completo: lo que Google/Bing aún no han rastreado (hoteles FR/DE/IT/PT/PL, países)
+            grep -o '<loc>[^<]*</loc>' sitemap.xml | sed -e 's/<loc>//' -e 's#</loc>##' | head -n 10000 > urls.txt
+          else
+            if [ -z "${BEFORE:-}" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+              BEFORE=$(git rev-parse HEAD~1)
+            fi
+            git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" -- '*.html' \
+              | { grep -v -E '^(404\.html|google[0-9a-f]+\.html)$' || true; } \
+              | while read -r f; do
+                  # solo páginas indexables (sin noindex)
+                  grep -qi 'name="robots"[^>]*noindex' "$f" && continue
+                  p="${f%index.html}"; echo "https://$HOST/$p"
+                done | head -n 10000 > urls.txt
           fi
-          git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" -- '*.html' \
-            | { grep -v -E '^(404\.html|google[0-9a-f]+\.html)$' || true; } \
-            | while read -r f; do
-                # solo páginas indexables (sin noindex)
-                grep -qi 'name="robots"[^>]*noindex' "$f" && continue
-                p="${f%index.html}"; echo "https://$HOST/$p"
-              done | head -n 10000 > urls.txt
           n=$(wc -l < urls.txt)
           echo "Páginas a avisar: $n"
           [ "$n" -eq 0 ] && exit 0
