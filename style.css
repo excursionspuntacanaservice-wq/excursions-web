@@ -1124,3 +1124,11 @@ body.rs-on .save{display:none}
 /* 8-dic: título legible sobre fotos con mucho detalle (Party Boat: ChatGPT aterriza y se va en 1ª pantalla) */
 .th-v2 h1,.th-tour.th-v2 h1{text-shadow:0 1px 3px rgba(0,0,0,.6),0 2px 18px rgba(0,0,0,.55)}
 .th-tour.th-v2:not(.th-x):has(img[src*="partyboat"])::after{background:linear-gradient(180deg,rgba(6,20,31,.6),rgba(6,20,31,.6) 30%,rgba(6,20,31,.62) 60%,rgba(6,20,31,.66) 80%,rgba(6,20,31,.82))}
+/* 10-dic: paso 2 con WhatsApp al lado de Pagar (barra fija en móvil). Medir 17-dic: wa_step2b */
+.pay-row{display:flex;gap:8px;align-items:stretch}
+.pay-row>button.pay{flex:1 1 auto;min-width:0;margin:0}
+.bk-wa3{flex:0 0 auto;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:64px;padding:6px 10px;border-radius:14px;background:#fff;border:2px solid #25D366;color:#128C4B;font-weight:700;font-size:.72rem;line-height:1.1;text-decoration:none}
+.bk-wa3[hidden]{display:none}
+.bk-wa3:active{transform:scale(.97)}
+@media (max-width:979px){.modal form.bk.st2 .pay-row,form.bk[data-one] .pay-row{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;background:#fff;border-radius:16px;box-shadow:0 0 0 6px rgba(255,255,255,.92),0 10px 24px rgba(12,40,54,.28)}
+.modal form.bk.st2 .pay-row>button.pay,form.bk[data-one] .pay-row>button.pay{position:static;box-shadow:none}}
