@@ -291,7 +291,7 @@
       // Bávaro (new provider)
       ['punta cana princess','7:10','L'],['princess punta cana','7:10','L'],['occidental caribe','7:15','B'],['royalton splash','7:15','B'],['splash punta cana','7:15','B'],
       ['riu republica','7:20','L'],['ocean blue','7:20','L'],['bahia principe','7:20','B'],['riu','7:25','L'],['bavaro princess','7:30','L'],['vista sol','7:30','B'],
-      ['iberostar','7:35','L'],['palladium','7:40','L'],['occidental punta cana','7:40','L'],['impressive','7:30','B'],['melia','7:55','B'],['lopesan','7:55','M'],['barcelo','8:00','L'],
+      ['iberostar','7:35','L'],['palladium','7:40','L'],['maracas','7:40','G'],['occidental punta cana','7:40','L'],['impressive','7:30','B'],['melia','7:55','B'],['lopesan','7:55','M'],['barcelo','8:00','L'],
       // Bávaro (previous provider)
       ['royalton','7:05'],['majestic','7:05'],['vik arena','7:30'],['caribe deluxe','7:40'],['whala','7:50'],['whalas','7:50'],['dreams royal beach','7:55'],
       // Cabeza de Toro (new provider: Catalonia, Serenade, Sunscape Coco)
@@ -354,8 +354,8 @@
     var out = t + (pm ? ' PM' : ' AM');
     // isl rows may carry the pickup spot: L = lobby, B = barrier/gate, M = hotel's excursion meeting point
     if (g === 'isl' && best[2]) {
-      var SPOT = { es: { L: 'lobby del hotel', B: 'barrera (entrada) del hotel', M: 'meeting point de excursiones del hotel' }, fr: { L: 'hall de l’hôtel', B: 'barrière (entrée) de l’hôtel', M: 'point de rendez-vous des excursions de l’hôtel' }, pt: { L: 'lobby do hotel', B: 'cancela (entrada) do hotel', M: 'ponto de encontro de passeios do hotel' }, de: { L: 'Hotellobby', B: 'Schranke (Einfahrt) des Hotels', M: 'Ausflugs-Treffpunkt des Hotels' }, it: { L: 'lobby dell’hotel', B: 'sbarra (ingresso) dell’hotel', M: 'punto d’incontro escursioni dell’hotel' }, pl: { L: 'lobby hotelu', B: 'szlaban (wjazd) hotelu', M: 'punkt zbiórki wycieczek w hotelu' } }[PL]
-                    || { L: 'hotel lobby', B: 'hotel barrier gate (entrance)', M: "hotel's excursion meeting point" };
+      var SPOT = { es: { L: 'lobby del hotel', B: 'barrera (entrada) del hotel', M: 'meeting point de excursiones del hotel', G: 'meeting point de excursiones del Grand Palladium (a 1,2 km de tu hotel)' }, fr: { L: 'hall de l’hôtel', B: 'barrière (entrée) de l’hôtel', M: 'point de rendez-vous des excursions de l’hôtel', G: 'point de rendez-vous des excursions du Grand Palladium (à 1,2 km de votre hôtel)' }, pt: { L: 'lobby do hotel', B: 'cancela (entrada) do hotel', M: 'ponto de encontro de passeios do hotel', G: 'ponto de encontro de passeios do Grand Palladium (a 1,2 km do seu hotel)' }, de: { L: 'Hotellobby', B: 'Schranke (Einfahrt) des Hotels', M: 'Ausflugs-Treffpunkt des Hotels', G: 'Ausflugs-Treffpunkt des Grand Palladium (1,2 km von Ihrem Hotel)' }, it: { L: 'lobby dell’hotel', B: 'sbarra (ingresso) dell’hotel', M: 'punto d’incontro escursioni dell’hotel', G: 'punto d’incontro escursioni del Grand Palladium (a 1,2 km dal tuo hotel)' }, pl: { L: 'lobby hotelu', B: 'szlaban (wjazd) hotelu', M: 'punkt zbiórki wycieczek w hotelu', G: 'punkt zbiórki wycieczek w Grand Palladium (1,2 km od Twojego hotelu)' } }[PL]
+                    || { L: 'hotel lobby', B: 'hotel barrier gate (entrance)', M: "hotel's excursion meeting point", G: 'Grand Palladium excursion meeting point (1.2 km from your hotel)' };
       if (SPOT[best[2]]) out += ' · ' + SPOT[best[2]];
     }
     return out;
@@ -831,7 +831,7 @@
     ['Occidental Caribe','Bávaro'],['Occidental Punta Cana','Bávaro'],['Royalton Bávaro','Bávaro'],['Royalton Punta Cana','Bávaro'],['Royalton Splash Punta Cana','Bávaro'],
     ['Majestic Elegance','Bávaro'],['Majestic Colonial','Bávaro'],['Majestic Mirage','Bávaro'],['Bahía Príncipe','Bávaro'],['Iberostar Selection Bávaro','Bávaro'],['Iberostar Dominicana','Bávaro'],
     ['Iberostar Punta Cana','Bávaro'],['Ocean Blue & Sand','Bávaro'],['Punta Cana Princess','Bávaro'],['Bávaro Princess','Bávaro'],['Caribe Deluxe Princess','Bávaro'],['Vik Arena Blanca','Bávaro'],
-    ['Grand Palladium','Bávaro'],['Impressive Punta Cana','Bávaro'],['Vista Sol Punta Cana','Bávaro'],['Whala Bávaro','Bávaro'],['Dreams Royal Beach','Bávaro'],['Secrets Royal Beach','Bávaro'],
+    ['Grand Palladium','Bávaro'],['Hotel Maracas Punta Cana','Bávaro'],['Impressive Punta Cana','Bávaro'],['Vista Sol Punta Cana','Bávaro'],['Whala Bávaro','Bávaro'],['Dreams Royal Beach','Bávaro'],['Secrets Royal Beach','Bávaro'],
     ['Meliá Caribe Beach','Bávaro'],['Paradisus Palma Real','Bávaro'],['Lopesan Costa Bávaro','Bávaro'],['Lopesan Caoba Lagoon','Bávaro'],['Lopesan Serenity Bay','Bávaro'],
     ['Lopesan Splash Cove','Bávaro'],['Barceló Bávaro Palace','Bávaro'],['Barceló Bávaro Beach','Bávaro'],
     ['Dreams Palm Beach','Cabeza de Toro'],['Dreams Flora','Cabeza de Toro'],['Jewel Palm Beach','Cabeza de Toro'],['Be Live Collection','Cabeza de Toro'],['Natura Park','Cabeza de Toro'],
