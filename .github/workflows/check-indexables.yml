@@ -20,6 +20,7 @@ jobs:
       - run: python3 tools/check_fecha_primero.py
       - run: python3 tools/check_wa_step2.py
       - run: python3 tools/check_wa_step2b.py
+      - run: python3 tools/check_maracas.py
       - run: python3 tools/check_resume.py
       - run: python3 tools/check_hero_legible.py
       - run: python3 tools/check_respuestas_tour.py
