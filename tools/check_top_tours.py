@@ -15,7 +15,10 @@ for L in ['', 'es/', 'fr/', 'de/', 'it/', 'pt/', 'pl/']:
     elif s.find('id="top-tours"') > s.find('<section class="trust"'): bad.append(L + 'index.html: tours top no está arriba')
     f = L + 'saona-island.html'; s = open(f, encoding='utf-8').read()
     if 'sa-tight' not in s and 'data-dq="top"' not in s: bad.append(f + ' sin fechas en primera pantalla')
-for f in ['saona-vip.html', 'es/saona-vip.html']:
+# 11-dic (Agente Web): caballo es la página de tour con más entradas desde ChatGPT (6 sesiones en 1 día) y no tenía fechas
+# en la primera pantalla del móvil -> marcador data-dq en el héroe de las 7 versiones; .th .dq-h legible sobre la foto.
+if '.th .dq-h' not in css: bad.append('style.css sin .th .dq-h')
+for f in ['saona-vip.html', 'es/saona-vip.html'] + [L + 'horseback-riding.html' for L in ['', 'es/', 'fr/', 'de/', 'it/', 'pt/', 'pl/']]:
     if 'data-dq="top"' not in open(f, encoding='utf-8').read(): bad.append(f + ' sin data-dq')
 if bad: print('\n'.join(bad)); sys.exit(1)
 print('tours top en portadas + fechas en primera pantalla de Saona/VIP OK')
