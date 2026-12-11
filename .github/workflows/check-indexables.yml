@@ -27,3 +27,4 @@ jobs:
       - run: python3 tools/check_ret_yield.py
       - run: python3 tools/check_top_tours.py
       - run: python3 tools/check_fuente.py
+      - run: python3 tools/check_saona_4am.py
