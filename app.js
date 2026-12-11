@@ -19,7 +19,7 @@
   // (sale en la lista de la mañana al proveedor). Sin corte de las 10 PM. La VIP y el privado siguen con el corte normal.
   var SAONA_H = 4;
   function isSaona(t) { t = String(t || ''); return /saona/i.test(t) && !/vip|priva/i.test(t); }
-  function tourOf(el) { var x = el && el.closest ? el.closest('[data-tour]') : null; return x ? (x.getAttribute('data-tour') || '') + ' ' + (x.getAttribute('data-slug') || '') : ''; }
+  function tourOf(el) { var x = el && el.closest ? el.closest('[data-tour]') : null; if (!x) x = document.querySelector('form.bk[data-tour]'); /* tarjeta rápida .qk del móvil: sin data-tour propio → el tour de la página */ return x ? (x.getAttribute('data-tour') || '') + ' ' + (x.getAttribute('data-slug') || '') : ''; }
   function firstDay(t) { var rd = new Date(Date.now() - 4 * 3600 * 1000), h = rd.getUTCHours();
     return new Date(rd.getUTCFullYear(), rd.getUTCMonth(), rd.getUTCDate() + (isSaona(t) ? (h < SAONA_H ? 0 : 1) : (h >= CUTOFF_H ? 2 : 1))); }
   function lateCut(t) { return !isSaona(t) && new Date(Date.now() - 4 * 3600 * 1000).getUTCHours() >= CUTOFF_H; }

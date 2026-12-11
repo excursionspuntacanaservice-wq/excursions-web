@@ -7,7 +7,7 @@ os.chdir(os.path.join(os.path.dirname(__file__), '..'))
 bad = []
 js = open('app.js', encoding='utf8').read()
 for need in ['var SAONA_H = 4;', "function isSaona(t)", "isSaona(t) ? (h < SAONA_H ? 0 : 1)", "function lateCut(t) { return !isSaona(t)",
-             'tomorrow(tourOf(form))', 'tomorrow(tourOf(fm))', 'firstDay(tn)', 'lateCut(tn)']:
+             'tomorrow(tourOf(form))', 'tomorrow(tourOf(fm))', 'firstDay(tn)', 'lateCut(tn)', "if (!x) x = document.querySelector('form.bk[data-tour]');"]:
     if need not in js: bad.append('app.js sin: ' + need)
 if re.search(r'tomorrow\(\)\)', js.split('function tomorrow')[1].split('\n', 1)[1].replace('o.d < tomorrow()', '')):
     bad.append('app.js: validación de fecha sin tour (tomorrow())')
