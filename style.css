@@ -1081,6 +1081,8 @@ body:has(.wa-back) .wa-fab{display:none}
 .dq-o{font-weight:600}
 .lb .dq{width:min(440px,100%);margin:0}
 .lb .dq-h{color:#fff;text-align:center}
+.th .dq{margin:14px 0 0;max-width:520px}
+.th .dq-h{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.75)}
 .lb .dq-b{position:static;width:auto;height:auto;border-radius:12px;font-size:.88rem;line-height:1.2;background:#fff;color:var(--ink)}
 .dq-hotel{margin:12px 0 6px;max-width:520px}
 
