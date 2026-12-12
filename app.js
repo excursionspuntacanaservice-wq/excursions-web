@@ -19,6 +19,8 @@
   // (sale en la lista de la mañana al proveedor). Sin corte de las 10 PM. La VIP y el privado siguen con el corte normal.
   var SAONA_H = 4;
   function isSaona(t) { t = String(t || ''); return /saona/i.test(t) && !/vip|priva/i.test(t); }
+  // Proveedor de Saona 12-dic-2026: la Saona no sale el 25 de diciembre ni el 1 de enero.
+  function saonaOff(d) { return (d.getMonth() === 11 && d.getDate() === 25) || (d.getMonth() === 0 && d.getDate() === 1); }
   function tourOf(el) { var x = el && el.closest ? el.closest('[data-tour]') : null; if (!x) x = document.querySelector('form.bk[data-tour]'); /* tarjeta rápida .qk del móvil: sin data-tour propio → el tour de la página */ return x ? (x.getAttribute('data-tour') || '') + ' ' + (x.getAttribute('data-slug') || '') : ''; }
   function firstDay(t) { var rd = new Date(Date.now() - 4 * 3600 * 1000), h = rd.getUTCHours();
     return new Date(rd.getUTCFullYear(), rd.getUTCMonth(), rd.getUTCDate() + (isSaona(t) ? (h < SAONA_H ? 0 : 1) : (h >= CUTOFF_H ? 2 : 1))); }
@@ -406,7 +408,7 @@
       var first = new Date(y, m, 1), lead = (first.getDay() - weekStart + 7) % 7, days = new Date(y, m + 1, 0).getDate();
       for (i = 0; i < lead; i++) h += '<span></span>';
       for (var d = 1; d <= days; d++) {
-        var dt = new Date(y, m, d), off = dt < min || dt > max || (isSam && dt.getDay() === 0);
+        var dt = new Date(y, m, d), off = dt < min || dt > max || (isSam && dt.getDay() === 0) || (sao && saonaOff(dt));
         h += '<button type="button" class="dp-d' + (same(dt, sel) ? ' on' : '') + '" data-d="' + iso(dt) + '" tabindex="' + (same(dt, focusDay) ? '0' : '-1') + '"' +
           (off ? ' disabled' : '') + (same(dt, sel) ? ' aria-pressed="true"' : '') + ' aria-label="' + fFull.format(dt) + '">' + d + '</button>';
       }
@@ -420,7 +422,7 @@
     function open() { if (!pop.hidden) return; if (sel) { view = new Date(sel.getFullYear(), sel.getMonth(), 1); focusDay = new Date(sel); } render(); pop.hidden = false; btn.setAttribute('aria-expanded', 'true');
       var f = $('.dp-d[tabindex="0"]:not([disabled])', pop) || $('.dp-d:not([disabled])', pop); if (f) f.focus(); }
     function close(refocus) { if (pop.hidden) return; pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (refocus) btn.focus(); }
-    function pick(s) { var p = s.split('-'); if (isSam && new Date(+p[0], +p[1] - 1, +p[2]).getDay() === 0) return; sel = new Date(+p[0], +p[1] - 1, +p[2]); input.value = s; val.textContent = fLong.format(sel); root.classList.add('has');
+    function pick(s) { var p = s.split('-'); if (isSam && new Date(+p[0], +p[1] - 1, +p[2]).getDay() === 0) return; if (sao && saonaOff(new Date(+p[0], +p[1] - 1, +p[2]))) return; sel = new Date(+p[0], +p[1] - 1, +p[2]); input.value = s; val.textContent = fLong.format(sel); root.classList.add('has');
       btn.setAttribute('aria-invalid', 'false'); close(true); syncQ(s); dayNote(sel); onPick(); }
     // atajos "Mañana · dom 22 nov" / "Pasado mañana · lun 23 nov" (21-nov, P4): salen de firstDay(), así que pasadas
     // las 10 PM RD (CUTOFF_H) el primero ya es pasado mañana. Debajo, el corte dicho antes de que pase.
@@ -434,6 +436,7 @@
       [0, 1].forEach(function (k) {
         var d = new Date(min.getFullYear(), min.getMonth(), min.getDate() + k), b = document.createElement('button'), w = mdays > 0 ? '' : relName(L, d);
         if (isSam && d.getDay() === 0) return; // Samaná no sale domingo: sin atajo para ese día
+        if (sao && saonaOff(d)) return; // Saona no sale 25/12 ni 1/1
         b.type = 'button'; b.className = 'dp-qb'; b.dataset.d = iso(d); b.setAttribute('aria-pressed', 'false');
         b.textContent = w ? w + ' · ' : ''; var sp = document.createElement('span'); sp.className = 'dp-qd'; sp.textContent = qLabel(d); b.appendChild(sp);
         b.addEventListener('click', function () { pick(b.dataset.d); ev('date_quick'); });
@@ -466,7 +469,7 @@
       if (mv) { e.preventDefault(); focusDay = new Date(e.target.dataset.d.replace(/-/g, '/')); moveFocus(mv); }
     });
     document.addEventListener('click', function (e) { if (e.target.isConnected && !root.contains(e.target)) close(false); });
-    return { el: btn, input: input, pick: pick, first: iso(isSam && min.getDay() === 0 ? new Date(min.getFullYear(), min.getMonth(), min.getDate() + 1) : min) };
+    return { el: btn, input: input, pick: pick, first: iso((isSam && min.getDay() === 0) || (sao && saonaOff(min)) ? new Date(min.getFullYear(), min.getMonth(), min.getDate() + 1) : min) };
   }
 
   // pista concreta por campo cuando falla la validación del paso 2 (4-dic)
