@@ -1136,3 +1136,5 @@ body.rs-on .save{display:none}
 .bk-wa3:active{transform:scale(.97)}
 @media (max-width:979px){.modal form.bk.st2 .pay-row,form.bk[data-one] .pay-row{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;background:#fff;border-radius:16px;box-shadow:0 0 0 6px rgba(255,255,255,.92),0 10px 24px rgba(12,40,54,.28)}
 .modal form.bk.st2 .pay-row>button.pay,form.bk[data-one] .pay-row>button.pay{position:static;box-shadow:none}}
+
+.revs .rv{cursor:pointer}
