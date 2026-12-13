@@ -29,3 +29,4 @@ jobs:
       - run: python3 tools/check_fuente.py
       - run: python3 tools/check_saona_4am.py
       - run: python3 tools/check_rev_google.py
+      - run: python3 tools/check_es_en_redirect.py
