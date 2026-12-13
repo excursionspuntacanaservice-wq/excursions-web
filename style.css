@@ -1140,3 +1140,5 @@ body.rs-on .save{display:none}
 .modal form.bk.st2 .pay-row>button.pay,form.bk[data-one] .pay-row>button.pay{position:static;box-shadow:none}}
 
 .revs .rv{cursor:pointer}
+/* 13-dic páginas de hotel: tabla de tours arriba, botón Reservar por fila */
+.art-tbl.hp-top{margin-top:.4rem}.art-tbl.hp-top td{vertical-align:top}.hp-bk{display:inline-block;margin-top:.35rem;padding:.35rem .8rem;border-radius:999px;background:var(--accent);color:#fff!important;font-weight:700;text-decoration:none;font-size:.9rem}

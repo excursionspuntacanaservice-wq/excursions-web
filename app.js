@@ -1652,6 +1652,28 @@
   // Reseñas: se leen en la página; ya no abren Google (Carlos 24-nov: sacaba al visitante del flujo de reserva).
   // 4-dic: la pagina de hotel lleva el hotel hasta el formulario de reserva. ChatGPT manda a la gente a /tours-from-<hotel>;
   // asi no tienen que volver a escribir el hotel y ven su hora de recogida al llegar al paso 2.
+  // 13-dic: páginas de hotel = aterrizaje n.º 1 de ChatGPT, pero la 1.ª pantalla solo mostraba la Saona y el scroll medio era 12–22 %.
+  // La tabla "Tours y horas de recogida" sube justo debajo del H1 (antes de la intro) y cada tour lleva directo a su reserva (#bk-side, hotel ya guardado).
+  (function () {
+    try {
+      if (!/(^|\/)(tours-from-|excursiones-desde-)/.test(location.pathname)) return;
+      var intro = document.querySelector('.intro.big'), tb = document.querySelector('.art-tbl'), h2 = tb && tb.previousElementSibling;
+      if (!intro || !tb || !h2 || h2.tagName !== 'H2' || !tb.querySelector('thead')) return;
+      var L = lg(document.documentElement.lang), BK = { es: 'Reservar', en: 'Book', fr: 'Réserver', pt: 'Reservar', de: 'Buchen', it: 'Prenota', pl: 'Rezerwuj' }[L] || 'Book';
+      intro.parentNode.insertBefore(h2, intro); intro.parentNode.insertBefore(tb, intro);
+      h2.classList.add('hp-top'); tb.classList.add('hp-top');
+      tb.querySelectorAll('tbody tr').forEach(function (tr) {
+        var a = tr.querySelector('td a[href]'); if (!a) return;
+        var slug = (a.getAttribute('href').split('/').pop() || '').replace('.html', '');
+        a.setAttribute('href', a.getAttribute('href').split('#')[0] + '#bk-side');
+        var last = tr.lastElementChild, b = document.createElement('a');
+        b.className = 'hp-bk'; b.href = a.getAttribute('href'); b.textContent = BK + ' ›';
+        last.appendChild(document.createElement('br')); last.appendChild(b);
+        [a, b].forEach(function (x) { x.addEventListener('click', function () { ev('hp_tour'); ev('hp_tour_' + slug); }); });
+      });
+      ev('hp_top_shown');
+    } catch (e) {}
+  })();
   (function () {
     var KEY = 'epc_hotel', p = location.pathname, h = '';
     try {
