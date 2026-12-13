@@ -468,6 +468,10 @@ body.lock{overflow:hidden}
 .rev-top{display:grid;grid-template-columns:auto auto;align-items:center;gap:2px 14px;margin:0;padding:16px 20px;border-radius:var(--r-lg);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-1);color:var(--ink-2);font-size:.88rem;justify-self:start}
 .rev-top b{grid-row:span 2;font:500 3rem/1 var(--display);color:var(--ink);letter-spacing:-.02em}
 .rev-top .g-stars{letter-spacing:2px;font-size:1.15rem}
+a.rev-top{text-decoration:none;cursor:pointer;transition:border-color .15s}
+a.rev-top:hover{border-color:var(--accent)}
+.rev-more{margin:16px 0 0;text-align:center;font-size:.95rem}
+.rev-more a{display:inline-block;padding:12px 4px;font-weight:600;color:var(--accent-d);text-decoration:underline;text-underline-offset:3px}
 .rev-g{display:grid;gap:14px}
 @media (min-width:760px){.rev-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
 .rv{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:var(--r-lg);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-1)}
@@ -1134,3 +1138,5 @@ body.rs-on .save{display:none}
 .bk-wa3:active{transform:scale(.97)}
 @media (max-width:979px){.modal form.bk.st2 .pay-row,form.bk[data-one] .pay-row{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;background:#fff;border-radius:16px;box-shadow:0 0 0 6px rgba(255,255,255,.92),0 10px 24px rgba(12,40,54,.28)}
 .modal form.bk.st2 .pay-row>button.pay,form.bk[data-one] .pay-row>button.pay{position:static;box-shadow:none}}
+
+.revs .rv{cursor:pointer}
