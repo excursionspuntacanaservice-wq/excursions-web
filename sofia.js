@@ -254,7 +254,7 @@
       var slug = f.dataset.slug || '', old = null; try { old = JSON.parse(get('sf_trip') || 'null'); } catch (e) {}
       if (!old || old.slug !== slug) old = {};
       var x = { tour: String(f.dataset.tourL || f.dataset.tour || old.tour || '').trim().slice(0, 60), slug: slug, page: location.pathname,
-        date: v('date') || old.date || '', adults: v('adults') || old.adults || '', children: v('children') || old.children || '', hotel: v('hotel') || old.hotel || '', t: Date.now() };
+        date: v('date') || old.date || '', adults: v('adults') || old.adults || '', children: v('children') || old.children || '', kr: (window.epcKR ? window.epcKR(f.querySelector('[name=children]')) : '') || old.kr || '', hotel: v('hotel') || old.hotel || '', t: Date.now() };
       if (!x.date && !x.hotel) return;
       set('sf_trip', JSON.stringify(x));
     }, 600);
@@ -272,11 +272,12 @@
     tour = String(tour).trim();
     var v = function (n) { var x = f ? f.querySelector('[name=' + n + ']') : null; return x && x.value ? String(x.value).trim() : ''; };
     var d = v('date'), a = v('adults'), c = v('children'), h = v('hotel'), tr = trip();
-    if (!d && !h && tr && (!f || !f.dataset.slug || f.dataset.slug === tr.slug)) { d = tr.date || ''; a = tr.adults || ''; c = tr.children || ''; h = tr.hotel || ''; tour = tr.tour || tour; }
+    var kr = f && window.epcKR ? window.epcKR(f.querySelector('[name=children]')) : '';
+    if (!d && !h && tr && (!f || !f.dataset.slug || f.dataset.slug === tr.slug)) { d = tr.date || ''; a = tr.adults || ''; c = tr.children || ''; kr = tr.kr || kr; h = tr.hotel || ''; tour = tr.tour || tour; }
     if (!d && !h) return desk() ? t.q.replace('{t}', tour) : '';   // en el móvil no dejamos texto que el cliente tenga que borrar
     if (d) { var p = d.split('-'); d = locale === 'en' ? p[1] + '/' + p[2] + '/' + p[0] : p[2] + '/' + p[1] + '/' + p[0]; }
     return t.pre.replace('{t}', tour) + (d ? t.d.replace('{d}', d) : '') + (a ? t.p.replace('{a}', a) : '') +
-      (+c > 0 ? t.c.replace('{c}', c) : '') + (h ? t.h.replace('{h}', h.slice(0, 80)) : '');
+      (+c > 0 ? t.c.replace('{c}', c) + (kr || '') : '') + (h ? t.h.replace('{h}', h.slice(0, 80)) : '');
   }
   // Registro del origen (anuncio/gclid, ChatGPT, etc.) de cada chat abierto, en la misma hoja que los clics a WhatsApp.
   // La compra la mide Google en thanks.html (success_url de Stripe); esto es para nosotros. Sin datos personales.
