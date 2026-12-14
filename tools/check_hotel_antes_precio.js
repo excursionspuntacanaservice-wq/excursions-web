@@ -10,8 +10,15 @@ const assert = require('assert');
   const f = p.locator('form.bk[data-mode=pay]').first(), h = f.locator('input[name=hotel]'), pay = f.locator('.pay');
   assert.equal(await f.locator('input[name=hotel_later]').count(), 0, 'Saona sin "aún no sé mi hotel"');
   await set(h, 'Riu Republica'); assert.match(await pay.textContent(), /\$150/);
-  await set(h, 'Dreams Macao'); assert.match(await pay.textContent(), /Macao.*WhatsApp/);
-  await set(h, 'Hard Rock Hotel'); assert.match(await pay.textContent(), /Macao.*WhatsApp/);
+  // Carlos 14-dic: Uvero Alto (y Macao) $85 desde 2 personas; Cap Cana $85 minimo 4
+  await set(h, 'Dreams Macao'); assert.match(await pay.textContent(), /\$170/);
+  await set(h, 'Hard Rock Hotel'); assert.match(await pay.textContent(), /\$170/);
+  await set(h, 'Excellence Punta Cana'); assert.match(await pay.textContent(), /\$170/);
+  await set(h, 'Royalton Splash Punta Cana'); assert.match(await pay.textContent(), /\$170/);
+  await set(h, 'Hyatt Ziva Cap Cana'); assert.match(await pay.textContent(), /4.*WhatsApp/);
+  await f.locator('[name=adults]').evaluate((el) => { el.value = 1; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); });
+  await set(h, 'Excellence Punta Cana'); assert.match(await pay.textContent(), /2.*WhatsApp/);
+  await f.locator('[name=adults]').evaluate((el) => { el.value = 2; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); });
   await set(h, 'Drink Honest'); assert.match(await pay.textContent(), /WhatsApp/);
   await p.goto('http://localhost:8765/party-boat.html');
   assert.equal(await p.locator('form.bk[data-mode=pay]').first().locator('input[name=hotel_later]').count(), 1, 'Party Boat conserva "aún no sé mi hotel"');
