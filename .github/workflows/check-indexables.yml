@@ -33,3 +33,4 @@ jobs:
       - run: node tools/check_redir_idioma_existe.js
       - run: python3 tools/check_saona_resumen_14dic.py
       - run: python3 tools/check_saona_quien_opera_idiomas_14dic.py
+      - run: python3 tools/check_sin_propinas_14dic.py
