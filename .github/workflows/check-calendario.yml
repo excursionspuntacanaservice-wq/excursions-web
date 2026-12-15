@@ -19,3 +19,5 @@ jobs:
           node-version: '20'
       - run: npm i --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
       - run: node tools/check_calendario_15dic.js
+      # 15-dic "vendemos y luego averiguamos": precio por zona y hotel desconocido se paga en la web (no va a WhatsApp)
+      - run: (python3 -m http.server 8765 >/dev/null 2>&1 &) && sleep 2 && node tools/check_hotel_antes_precio.js
