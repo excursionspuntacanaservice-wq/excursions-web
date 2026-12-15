@@ -35,3 +35,4 @@ jobs:
       - run: python3 tools/check_saona_quien_opera_idiomas_14dic.py
       - run: python3 tools/check_sin_propinas_14dic.py
       - run: python3 tools/check_cancelacion_zonas_14dic.py
+      - run: python3 tools/check_saona_manana_hotel_15dic.py
