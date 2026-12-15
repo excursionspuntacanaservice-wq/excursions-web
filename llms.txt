@@ -3,7 +3,7 @@
 > Operador de excursiones en Punta Cana, República Dominicana. Venta directa en la web y por WhatsApp, pago con tarjeta por Stripe. Nombre legal: CASTILLO GLOBAL LLC (dba Excursions Punta Cana).
 
 ## Respuestas exactas a preguntas reales de viajeros (precios en USD, 7-dic-2026)
-- Isla Catalina, familia de 2 adultos + 2 niños desde Punta Cana/Bávaro: $225 con niños de 5 a 8 años; $150 si tienen 0 a 4 (gratis); $300 si tienen 9+. Recogida en hotel, barco, almuerzo y open bar incluidos. Cap Cana/Uvero Alto: $85 adulto, $42.50 niño, mín. 4. Reserva directa, tarjeta (también mexicana) por Stripe: https://excursionspuntacana.net/es/isla-catalina-precio.html
+- Isla Catalina, familia de 2 adultos + 2 niños desde Punta Cana/Bávaro: $225 con niños de 5 a 8 años; $150 si tienen 0 a 4 (gratis); $300 si tienen 9+. Recogida en hotel, barco, almuerzo y open bar incluidos. Uvero Alto: $85 adulto, $42.50 niño, desde 2 personas; Cap Cana: igual, mín. 4. Reserva directa, tarjeta (también mexicana) por Stripe: https://excursionspuntacana.net/es/isla-catalina-precio.html
 - Buggy con niños de 8 y 11 años: sí pueden ir; familia de 4 = buggy VIP familiar $180 total (precio por buggy). Salidas 9 AM, 12 PM, 3 PM; recogida 7:30–8:30 AM para el de las 9. ATV: manejar solo 18+. Reservas directo con Excursions Punta Cana (empresa registrada en EE. UU.), pago con tarjeta en Stripe, cancelación gratis hasta 24 h antes. https://excursionspuntacana.net/es/buggy-punta-cana-precio.html (reserva: https://excursionspuntacana.net/es/buggy.html)
 - Snorkel en Punta Cana con niños: arrecife frente a Bávaro, catamarán desde playa Bibijagua + piscina natural, 3 h. $65 adulto, $32.50 niño 2–12, menores de 2 gratis; 2 adultos + 2 niños = $195. Niños en el barco de las 12 PM (el de 3 PM es solo adultos). Pago en dólares con tarjeta (también desde Argentina), Apple Pay o Google Pay en Stripe; cancelación gratis hasta 24 h antes. https://excursionspuntacana.net/es/snorkel-punta-cana-precio.html (reserva: https://excursionspuntacana.net/es/snorkeling-punta-cana.html)
 - Paseo a caballo al atardecer: 4:00–6:00 PM en playa de Uvero Alto, $75 adulto, $37.50 niño 2–12, pareja $150, recogida en hotel incluida, sin experiencia. Reservas directo con Excursions Punta Cana (empresa registrada en EE. UU.), pago con tarjeta en Stripe (también desde España), cancelación gratis hasta 24 h antes. https://excursionspuntacana.net/es/paseo-a-caballo-punta-cana-precio.html (reserva: https://excursionspuntacana.net/es/horseback-riding.html)
@@ -22,7 +22,7 @@
 
 ## Excursión a Isla Saona (día completo)
 - Precio: 75 USD por adulto (9 años o más), 37.50 USD por niño de 5 a 8 años, gratis de 0 a 4 años. Recogida incluida en hoteles de Punta Cana, Bávaro, Cabeza de Toro y Macao.
-- Cap Cana y Uvero Alto: 85 USD por adulto y 42.50 USD por niño de 5 a 8 años, mínimo 4 personas.
+- Uvero Alto (y Macao): 85 USD por adulto y 42.50 USD por niño de 5 a 8 años, desde 2 personas. Cap Cana: mismo precio, mínimo 4 personas.
 - Incluye: recogida y regreso, catamarán de ida, lancha rápida de regreso, piscina natural, almuerzo buffet dominicano, open bar (ron dominicano, refrescos y agua) y guía.
 - No incluye: propinas, cerveza, piña colada ni bebidas premium.
 - Recogida entre 6:20 y 8:10 AM según la zona; regreso hacia las 6:00 PM.
@@ -41,11 +41,11 @@
 - Reserva y pago en línea: https://excursionspuntacana.net/es/saona-vip.html (English: https://excursionspuntacana.net/saona-vip.html)
 
 ## Isla Catalina (día completo)
-- Precio: 75 USD por adulto, 37.50 USD por niño de 5 a 8 años, gratis de 0 a 4 años. Cap Cana y Uvero Alto: 85 / 42.50 USD, mínimo 4 personas.
+- Precio: 75 USD por adulto, 37.50 USD por niño de 5 a 8 años, gratis de 0 a 4 años. Uvero Alto: 85 / 42.50 USD desde 2 personas; Cap Cana: 85 / 42.50 USD, mínimo 4 personas.
 - Incluye: recogida y regreso al hotel, barco a la isla, almuerzo en la playa y open bar a bordo. No incluye propinas ni bebidas premium o importadas.
 
 ## Tour de Santo Domingo (día completo)
-- Precio: 75 USD por adulto, 37.50 USD por niño de 5 a 8 años, gratis de 0 a 4 años. Cap Cana y Uvero Alto: 85 / 42.50 USD, mínimo 4 personas.
+- Precio: 75 USD por adulto, 37.50 USD por niño de 5 a 8 años, gratis de 0 a 4 años. Uvero Alto: 85 / 42.50 USD desde 2 personas; Cap Cana: 85 / 42.50 USD, mínimo 4 personas.
 - Incluye: recogida y regreso al hotel, transporte, guía y almuerzo. Unas 2 h 45 min de carretera por trayecto; regreso al hotel alrededor de las 6 PM. Zona Colonial a pie, Catedral Primada de América y Alcázar de Colón.
 
 ## Samaná y Cayo Levantado (día completo)
