@@ -557,7 +557,9 @@
       if (String(v).trim().length < 3) return '';
       if (!no && zoneHot()) return '';
       if (/ (macao|hard rock) /.test(normH(v))) return 'macao';
-      return pickupTime(form.dataset.slug, v, 0) ? '' : 'unknown';
+      // 15-dic Carlos "vendemos y luego averiguamos": hotel que la ruta no ubica = se cobra precio Punta Cana/Bávaro y la recogida se
+      // confirma después del pago (antes iba a WhatsApp y frenaba el pago; la prueba diaria web→Stripe fallaba desde el 12-dic).
+      return '';
     }
     function zonaWaText() {
       var hi = $('[name=hotel]', form), r = $('input[value=nohotel]', form), ni = $('[name=near]', form);

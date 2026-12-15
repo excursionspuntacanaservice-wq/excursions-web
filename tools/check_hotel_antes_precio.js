@@ -1,4 +1,4 @@
-// Anti-regreso (Carlos 11-dic-2026, "hotel antes del precio"): en Saona/Catalina/Sto Dgo no se cobra $75 sin saber la zona.
+// Anti-regreso precio por zona (Carlos 11-dic y 14-dic) + 15-dic "vendemos y luego averiguamos": hotel desconocido se paga aquí.
 // Uso: python3 -m http.server 8765 (en la raíz) y node tools/check_hotel_antes_precio.js
 const { chromium } = require('playwright');
 const assert = require('assert');
@@ -19,7 +19,8 @@ const assert = require('assert');
   await f.locator('[name=adults]').evaluate((el) => { el.value = 1; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); });
   await set(h, 'Excellence Punta Cana'); assert.match(await pay.textContent(), /2.*WhatsApp/);
   await f.locator('[name=adults]').evaluate((el) => { el.value = 2; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); });
-  await set(h, 'Drink Honest'); assert.match(await pay.textContent(), /WhatsApp/);
+  // 15-dic Carlos "vendemos y luego averiguamos": hotel que la ruta no ubica = precio Punta Cana/Bávaro, se paga aquí
+  await set(h, 'Drink Honest'); assert.match(await pay.textContent(), /\$150/); assert.doesNotMatch(await pay.textContent(), /WhatsApp/);
   await p.goto('http://localhost:8765/party-boat.html');
   assert.equal(await p.locator('form.bk[data-mode=pay]').first().locator('input[name=hotel_later]').count(), 1, 'Party Boat conserva "aún no sé mi hotel"');
   await b.close(); console.log('OK hotel antes del precio');
