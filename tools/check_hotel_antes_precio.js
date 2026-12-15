@@ -19,7 +19,15 @@ const assert = require('assert');
   await f.locator('[name=adults]').evaluate((el) => { el.value = 1; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); });
   await set(h, 'Excellence Punta Cana'); assert.match(await pay.textContent(), /2.*WhatsApp/);
   await f.locator('[name=adults]').evaluate((el) => { el.value = 2; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); });
-  await set(h, 'Drink Honest'); assert.match(await pay.textContent(), /WhatsApp/);
+  // Carlos 15-dic: hotel fuera de la ruta -> ya NO se bloquea el pago: se pregunta la zona y se paga aqui.
+  // (el 15-dic la prueba diaria del pago fallo porque el boton mandaba a WhatsApp y Stripe nunca abria)
+  await set(h, 'Drink Honest');
+  assert.match(await pay.textContent(), /zona|area/i, 'hotel desconocido: el boton pide la zona');
+  assert.equal(await f.locator('.bk-zone-pick .bk-z').count(), 3, 'tres zonas: Punta Cana, Uvero Alto, Cap Cana');
+  const zona = (z) => f.locator('.bk-z[data-z="' + z + '"]').evaluate((el) => el.click());
+  await zona('75'); assert.match(await pay.textContent(), /\$150/, 'zona Punta Cana: $150 por 2 adultos');
+  await zona('85'); assert.match(await pay.textContent(), /\$170/, 'zona Uvero Alto: $170 por 2 adultos');
+  await zona('85cap'); assert.match(await pay.textContent(), /4.*WhatsApp/, 'Cap Cana con 2 personas: sigue el minimo de 4');
   await p.goto('http://localhost:8765/party-boat.html');
   assert.equal(await p.locator('form.bk[data-mode=pay]').first().locator('input[name=hotel_later]').count(), 1, 'Party Boat conserva "aún no sé mi hotel"');
   await b.close(); console.log('OK hotel antes del precio');
