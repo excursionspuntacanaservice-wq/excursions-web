@@ -44,7 +44,7 @@ async function run(browser, c, half) {
     const dpb = form.locator('.dp-btn');
     if (await dpb.count()) {
       await dpb.tap(); await p.waitForTimeout(400);
-      const days = form.locator('.dp-pop .dp-d:not([disabled])');
+      const days = form.locator('.dp-pop .dp-d:not(.dp-x)');
       const n = await days.count(); if (!n) return 'calendario sin días';
       await days.nth(Math.min(5, n - 1)).tap(); await p.waitForTimeout(400);
     } else {

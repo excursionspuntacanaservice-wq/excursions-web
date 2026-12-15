@@ -1,0 +1,21 @@
+# Anti-regreso 15-dic (Carlos: clics muertos en el calendario de Isla Catalina vistos en Clarity).
+# Toca el calendario de TODAS las páginas de tour (7 idiomas) en móvil y escritorio: abre, avisa en días no disponibles, elige.
+name: Calendario en todos los tours
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  calendario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm i --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
+      - run: node tools/check_calendario_15dic.js
