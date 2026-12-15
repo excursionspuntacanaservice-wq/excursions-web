@@ -31,6 +31,11 @@ async function one(browser, site, mobile) {
       em.value = 'info@excursionspuntacana.net'; em.dispatchEvent(new Event('input', { bubbles: true }));
       h.value = 'PRUEBA AUTOMATICA'; h.dispatchEvent(new Event('input', { bubbles: true }));
       f.querySelector('.pay').click();
+      // Carlos 15-dic: "PRUEBA AUTOMATICA" no esta en la ruta de recogida, asi que la web pregunta la zona.
+      // Elegimos Punta Cana/Bavaro y volvemos a pulsar: el pago tiene que abrir Stripe igual que para un cliente real.
+      await new Promise(r => setTimeout(r, 400));
+      const z = f.querySelector('.bk-zone-pick .bk-z[data-z="75"]');
+      if (z) { z.click(); await new Promise(r => setTimeout(r, 300)); f.querySelector('.pay').click(); }
       return 'ok';
     }, fid);
     if (ok !== 'ok') return ok;

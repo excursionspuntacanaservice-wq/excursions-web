@@ -157,6 +157,11 @@ ul,ol{margin:0;padding:0;list-style:none}
 .sb{border:0;background:var(--sand);color:var(--ink);font:600 1.3rem/1 var(--body);cursor:pointer}
 .sb:hover{background:var(--sand-2)}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.bk-zone-pick{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.bk-zone-pick .bk-zone-q{flex:1 0 100%;margin:0 0 .15rem;font-size:.93rem;font-weight:600}
+.bk-z{flex:1 1 auto;min-height:44px;padding:.6rem .8rem;border:1.5px solid var(--ln,#d7dce3);border-radius:var(--r-sm);background:#fff;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer}
+.bk-z:hover{border-color:var(--br,#0a7)}
+.bk-z[aria-pressed="true"]{border-color:var(--br,#0a7);background:#E8F5F1}
 .msg{margin:0;padding:.7rem .85rem;border-radius:var(--r-sm);background:#FDECEA;color:var(--err);font-size:.93rem;font-weight:500}
 /* assurance right under the pay button; WhatsApp chat goes last */
 .bk>.chat{order:2}
