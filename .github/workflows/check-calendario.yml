@@ -21,3 +21,5 @@ jobs:
       - run: node tools/check_calendario_15dic.js
       # 15-dic "vendemos y luego averiguamos": precio por zona y hotel desconocido se paga en la web (no va a WhatsApp)
       - run: (python3 -m http.server 8765 >/dev/null 2>&1 &) && sleep 2 && node tools/check_hotel_antes_precio.js
+      # 16-dic: tocar la portada (foto/título) de cada tour en el móvil lleva a reservar (antes clic muerto: #bk-side 0×0)
+      - run: node tools/check_hero_tap_16dic.js
