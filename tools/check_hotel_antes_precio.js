@@ -13,14 +13,23 @@ const assert = require('assert');
   // Carlos 14-dic: Uvero Alto (y Macao) $85 desde 2 personas; Cap Cana $85 minimo 4
   await set(h, 'Dreams Macao'); assert.match(await pay.textContent(), /\$170/);
   await set(h, 'Hard Rock Hotel'); assert.match(await pay.textContent(), /\$170/);
-  await set(h, 'Excellence Punta Cana'); assert.match(await pay.textContent(), /\$170/);
-  await set(h, 'Royalton Splash Punta Cana'); assert.match(await pay.textContent(), /\$170/);
+  // Carlos 16-dic 9:22 PM: Saona desde Uvero Alto +$15/persona: clásica $90 (2 = $180), VIP $135. Macao y Cap Cana siguen $85.
+  await set(h, 'Excellence Punta Cana'); assert.match(await pay.textContent(), /\$180/);
+  await set(h, 'Royalton Splash Punta Cana'); assert.match(await pay.textContent(), /\$180/);
   await set(h, 'Hyatt Ziva Cap Cana'); assert.match(await pay.textContent(), /4.*WhatsApp/);
   await f.locator('[name=adults]').evaluate((el) => { el.value = 1; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); });
   await set(h, 'Excellence Punta Cana'); assert.match(await pay.textContent(), /2.*WhatsApp/);
   await f.locator('[name=adults]').evaluate((el) => { el.value = 2; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); });
   // 15-dic Carlos "vendemos y luego averiguamos": hotel que la ruta no ubica = precio Punta Cana/Bávaro, se paga aquí
   await set(h, 'Drink Honest'); assert.match(await pay.textContent(), /\$150/); assert.doesNotMatch(await pay.textContent(), /WhatsApp/);
+  await p.goto('http://localhost:8765/saona-vip.html');
+  const fv = p.locator('form.bk[data-mode=pay]').first(), hv = fv.locator('input[name=hotel]'), payv = fv.locator('.pay');
+  await set(hv, 'Sivory Punta Cana'); assert.match(await payv.textContent(), /\$270/);
+  await set(hv, 'Barcelo Bavaro Palace'); assert.match(await payv.textContent(), /\$240/);
+  await set(hv, 'Hyatt Ziva Cap Cana'); assert.match(await payv.textContent(), /WhatsApp/);
+  await p.goto('http://localhost:8765/catalina-island.html');
+  const fc = p.locator('form.bk[data-mode=pay]').first();
+  await set(fc.locator('input[name=hotel]'), 'Excellence Punta Cana'); assert.match(await fc.locator('.pay').textContent(), /\$170/);
   await p.goto('http://localhost:8765/party-boat.html');
   assert.equal(await p.locator('form.bk[data-mode=pay]').first().locator('input[name=hotel_later]').count(), 1, 'Party Boat conserva "aún no sé mi hotel"');
   await b.close(); console.log('OK hotel antes del precio');
