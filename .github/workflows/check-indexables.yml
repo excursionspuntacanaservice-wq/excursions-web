@@ -14,6 +14,7 @@ jobs:
       - run: python3 tools/check_indexables.py
       - run: python3 tools/check_optcards.py
       - run: python3 tools/check_tblrows.py
+      - run: python3 tools/check_uvero_15_17dic.py
       - run: python3 tools/check_pickup_taps.py
       - run: python3 tools/check_i18n.py
       - run: python3 tools/check_doctype.py
