@@ -25,6 +25,14 @@ const assert = require('assert');
   await p.goto('http://localhost:8765/saona-vip.html');
   const fv = p.locator('form.bk[data-mode=pay]').first(), hv = fv.locator('input[name=hotel]'), payv = fv.locator('.pay');
   await set(hv, 'Sivory Punta Cana'); assert.match(await payv.textContent(), /\$270/);
+  // Carlos 16-dic 10:22 PM: 4 o más desde Uvero = precio normal de zona (VIP $120, clásica $85)
+  const ad4 = (fx) => fx.locator('[name=adults]').evaluate((el) => { el.value = 4; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); });
+  await ad4(fv); await set(hv, 'Sivory Punta Cana'); assert.match(await payv.textContent(), /\$480/);
+  await p.goto('http://localhost:8765/saona-island.html');
+  const f4 = p.locator('form.bk[data-mode=pay]').first(); await ad4(f4);
+  await set(f4.locator('input[name=hotel]'), 'Excellence Punta Cana'); assert.match(await f4.locator('.pay').textContent(), /\$340/);
+  await p.goto('http://localhost:8765/saona-vip.html');
+  await set(p.locator('form.bk[data-mode=pay]').first().locator('input[name=hotel]'), 'Barcelo Bavaro Palace');
   await set(hv, 'Barcelo Bavaro Palace'); assert.match(await payv.textContent(), /\$240/);
   await set(hv, 'Hyatt Ziva Cap Cana'); assert.match(await payv.textContent(), /WhatsApp/);
   await p.goto('http://localhost:8765/catalina-island.html');
