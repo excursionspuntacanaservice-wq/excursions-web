@@ -10,7 +10,7 @@ function pages() {
   for (const d of ['', ...fs.readdirSync(ROOT).filter(x => /^[a-z]{2}$/.test(x) && fs.statSync(path.join(ROOT, x)).isDirectory())])
     for (const f of fs.readdirSync(path.join(ROOT, d)).filter(f => f.endsWith('.html'))) {
       const s = fs.readFileSync(path.join(ROOT, d, f), 'utf8');
-      if (/class="th th-tour/.test(s) && s.includes('id="bk-side"')) out.push((d ? d + '/' : '') + f);
+      if (/<main id="main"><section class="th[ "]/.test(s) && s.includes('id="bk-side"')) out.push((d ? d + '/' : '') + f);
     }
   return out;
 }
@@ -26,7 +26,7 @@ function serve() {
 (async () => {
   const srv = await serve(), base = 'http://127.0.0.1:' + srv.address().port;
   const list = pages(), errs = [];
-  if (list.length < 30) errs.push('solo ' + list.length + ' páginas de tour con portada (esperado >= 30)');
+  if (list.length < 77) errs.push('solo ' + list.length + ' páginas de tour con portada (esperado >= 77: 18-dic se suman ATV, delfines, caballos, barco privado y snorkel)');
   const b = await chromium.launch();
   for (const [name, opt] of [['móvil', devices['iPhone 13']], ['escritorio', { viewport: { width: 1366, height: 900 } }]]) {
     const ctx = await b.newContext(opt);
@@ -35,7 +35,7 @@ function serve() {
     const one = async (p, u) => {
       try {
         await p.goto(base + '/' + u + (u.includes('/') ? '' : '?lang=en'), { waitUntil: 'load' }); await p.waitForTimeout(300);
-        const h = await p.evaluate(() => { const r = document.querySelector('.th-tour h1').getBoundingClientRect(); return [r.x + 12, r.y + 12]; });
+        const h = await p.evaluate(() => { const r = document.querySelector('main > section.th h1').getBoundingClientRect(); return [r.x + 12, r.y + 12]; });
         if (name === 'móvil') await p.touchscreen.tap(h[0], h[1]); else await p.mouse.click(h[0], h[1]);
         await p.waitForTimeout(900);
         const st = await p.evaluate(() => { const m = document.getElementById('bk-modal'); return { y: scrollY, sheet: !!(m && !m.hidden), path: location.pathname }; });
