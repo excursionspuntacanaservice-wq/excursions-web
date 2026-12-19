@@ -1356,7 +1356,10 @@
     if (t === q) { how = '_qk'; q.style.transition = 'box-shadow .3s'; q.style.boxShadow = '0 0 0 3px var(--sea, #0e7c86)';
       setTimeout(function () { q.style.boxShadow = ''; }, 1600); }
     try { t.scrollIntoView({ behavior: 'smooth', block: t === q ? 'center' : 'start' }); } catch (err) { t.scrollIntoView(); } ev('deadtap_' + src + how); };
-  var hero = $('.th-tour');
+  // 18-dic (Clarity 3 d: atv EN desde ChatGPT 5 clics muertos; snorkel EN 1 + quickback): ATV, delfines, caballos, barco
+  // privado y snorkel (35 páginas, 7 idiomas) tienen portada <section class="th"> sin .th-tour, así que el arreglo del
+  // 16-dic no les llegaba. Misma acción para la portada de cualquier página con reserva.
+  var hero = $('.th-tour') || (bkT ? $('main > section.th') : null);
   if (hero && bkT) {
     hero.style.cursor = 'pointer';
     hero.addEventListener('click', function (e) { if (e.target.closest('a,button,input,select,label,summary')) return; goBk('hero'); });
