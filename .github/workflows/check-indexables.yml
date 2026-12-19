@@ -43,3 +43,4 @@ jobs:
       - run: python3 tools/check_santo_domingo_tres_ojos_15dic.py
       - run: python3 tools/saona_hotel_titulo_19dic.py --check
       - run: python3 tools/airbnb_los_corales_19dic.py --check
+      - run: python3 tools/macao_85_19dic.py --check
