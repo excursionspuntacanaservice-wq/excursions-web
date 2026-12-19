@@ -1280,3 +1280,15 @@ punta-cana-wedding-guest-excursions.html
 es/excursiones-para-invitados-de-boda-punta-cana.html
 punta-cana-spring-break-excursions.html
 es/excursiones-spring-break-punta-cana.html
+saona-from-airbnb-los-corales.html
+es/isla-saona-desde-airbnb-los-corales.html
+es/isla-saona-desde-airbnb-costa-hermosa.html
+es/isla-saona-desde-airbnb-florisel.html
+es/isla-saona-desde-airbnb-los-corales-village.html
+es/isla-saona-desde-airbnb-playa-turquesa.html
+es/isla-saona-desde-airbnb-sol-tropical.html
+saona-from-airbnb-costa-hermosa.html
+saona-from-airbnb-florisel.html
+saona-from-airbnb-los-corales-village.html
+saona-from-airbnb-playa-turquesa.html
+saona-from-airbnb-sol-tropical.html
