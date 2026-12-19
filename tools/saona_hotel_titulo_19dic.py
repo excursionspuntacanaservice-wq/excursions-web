@@ -22,6 +22,7 @@ def pages():
         base = ROOT / d if d else ROOT
         for f in sorted(base.glob(pre + '*.html')):
             s = f.read_text(encoding='utf-8')
+            if 'data-hotel-exacto="1"' in s: continue  # páginas de hotel exacto: título propio (tools/saona_hotel_exacto_19dic.py)
             rows = ROW.findall(s)
             if len(rows) >= 5 and rows[0][0].strip() in ('Hotel','Hôtel','Hotel ', 'Hotél'):
                 yield d, f, s, rows
