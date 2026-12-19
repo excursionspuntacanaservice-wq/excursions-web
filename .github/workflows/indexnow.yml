@@ -1,19 +1,23 @@
-# Avisa a Bing (y a los buscadores de IndexNow) de cada página que cambia al publicar en main.
-# ChatGPT lee el índice de Bing: cuanto antes indexa Bing una página, antes puede citarla.
-# Clave IndexNow: c4702fbdb25c48a68939764c91913175.txt (raíz del sitio). Solo lectura del repo; no toca la web.
+# Avisa a Bing (IndexNow) SOLO de las páginas nuevas o con cambio real al publicar en main.
+# 19-dic: Bing Webmaster mostraba 118.000 avisos en 35 días para 1.321 páginas (14.800 en 20 h) y
+# solo 292 indexadas. IndexNow lo dice: "Submit only when content has changed. Do not resubmit
+# unchanged URLs" y "not designed for submitting every URL on your site"; cada aviso gasta cuota de rastreo.
+# REGLAS (prueba tools/check_indexnow_solo_cambios.py):
+#  - sin cron y sin "todo el sitemap" por defecto (el sitemap ya sirve para descubrir);
+#  - un cambio de plantilla (>MAX_CAMBIADAS páginas en un push) NO se avisa: solo las páginas NUEVAS;
+#  - tope MAX_URLS por push.
+# ChatGPT lee el índice de Bing. Clave IndexNow: c4702fbdb25c48a68939764c91913175.txt (raíz del sitio).
 name: IndexNow
 on:
   push:
     branches: [main]
-    paths: ['**.html', 'sitemap.xml']
-  schedule:
-    - cron: '23 11 * * 1'   # lunes 7:23 AM RD: sitemap completo
+    paths: ['**.html']
   workflow_dispatch:
     inputs:
       all:
-        description: 'Enviar TODO el sitemap (no solo lo cambiado)'
+        description: 'Enviar TODO el sitemap (solo tras una migración o rediseño real; NO de rutina)'
         type: boolean
-        default: true
+        default: false
 permissions:
   contents: read
 jobs:
@@ -27,26 +31,40 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
-          ALL: ${{ github.event_name == 'schedule' || inputs.all == true }}
+          ALL: ${{ inputs.all == true }}
+          MAX_CAMBIADAS: 150
+          MAX_URLS: 150
         run: |
           set -euo pipefail
           HOST=excursionspuntacana.net
           KEY=c4702fbdb25c48a68939764c91913175
           : > urls.txt
           if [ "${ALL:-false}" = "true" ]; then
-            # Sitemap completo: lo que Google/Bing aún no han rastreado (hoteles FR/DE/IT/PT/PL, países)
+            # Sitemap completo: solo a mano, tras migración o rediseño real
             grep -o '<loc>[^<]*</loc>' sitemap.xml | sed -e 's/<loc>//' -e 's#</loc>##' | head -n 10000 > urls.txt
           else
             if [ -z "${BEFORE:-}" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
               BEFORE=$(git rev-parse HEAD~1)
             fi
-            git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" -- '*.html' \
-              | { grep -v -E '^(404\.html|google[0-9a-f]+\.html)$' || true; } \
+            indexables() {
+              { grep -v -E '^(404\.html|google[0-9a-f]+\.html)$' || true; } \
               | while read -r f; do
                   # solo páginas indexables (sin noindex)
                   grep -qi 'name="robots"[^>]*noindex' "$f" && continue
                   p="${f%index.html}"; echo "https://$HOST/$p"
-                done | head -n 10000 > urls.txt
+                done
+            }
+            git diff --name-only --diff-filter=A "$BEFORE" "$AFTER" -- '*.html' | indexables > nuevas.txt
+            git diff --name-only --diff-filter=M "$BEFORE" "$AFTER" -- '*.html' | indexables > cambiadas.txt
+            nc=$(wc -l < cambiadas.txt)
+            echo "Nuevas: $(wc -l < nuevas.txt) · cambiadas: $nc"
+            cat nuevas.txt > urls.txt
+            if [ "$nc" -le "$MAX_CAMBIADAS" ]; then
+              cat cambiadas.txt >> urls.txt
+            else
+              echo "Cambio de plantilla ($nc páginas): no se avisan las cambiadas, solo las nuevas"
+            fi
+            head -n "$MAX_URLS" urls.txt > u2.txt && mv u2.txt urls.txt
           fi
           n=$(wc -l < urls.txt)
           echo "Páginas a avisar: $n"
@@ -56,7 +74,7 @@ jobs:
           urls=[u.strip() for u in open('urls.txt') if u.strip()]
           body=json.dumps({"host":"excursionspuntacana.net","key":"c4702fbdb25c48a68939764c91913175",
                            "keyLocation":"https://excursionspuntacana.net/c4702fbdb25c48a68939764c91913175.txt","urlList":urls}).encode()
-          for ep in ("https://api.indexnow.org/indexnow","https://www.bing.com/indexnow"):
+          for ep in ("https://api.indexnow.org/indexnow",):  # un solo aviso: api.indexnow.org ya lo pasa a Bing
               req=urllib.request.Request(ep,data=body,headers={"Content-Type":"application/json; charset=utf-8"})
               try:
                   r=urllib.request.urlopen(req,timeout=30); print(ep, r.status)

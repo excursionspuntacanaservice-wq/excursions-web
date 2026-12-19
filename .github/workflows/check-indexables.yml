@@ -46,3 +46,4 @@ jobs:
       - run: python3 tools/macao_85_19dic.py --check
       - run: python3 tools/ftr_cancun_19dic.py --check
       - run: python3 tools/saona_hotel_exacto_19dic.py --check
+      - run: python3 tools/check_indexnow_solo_cambios.py
