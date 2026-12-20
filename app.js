@@ -1380,8 +1380,17 @@
     el.style.cursor = 'pointer'; el.setAttribute('role', 'link'); el.setAttribute('tabindex', '0');
     el.addEventListener('click', goPk); el.addEventListener('keydown', function (e) { if (e.key === 'Enter') goPk(); }); });
   var revT = document.getElementById('reviews');
+  // Clarity 20-dic (saona-island.html#bk-side: clics muertos en 2 de 2 sesiones): en el celular las estrellas "5.0 en Google"
+  // están dentro de la hoja Reservar (#bk-m); el scroll se hacía en la página de atrás y la hoja seguía igual = nada pasaba.
+  // Ahora, si está dentro de la hoja abierta, se cierra la hoja y se baja a las reseñas.
   $$('.bk-rate').forEach(function (el) { if (!revT || el.closest('a,button')) return; el.style.cursor = 'pointer';
-    el.addEventListener('click', function () { try { revT.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { revT.scrollIntoView(); } ev('deadtap_stars'); }); });
+    el.setAttribute('role', 'link'); el.setAttribute('tabindex', '0');
+    var goRev = function () { var inM = !!(modal && !modal.hidden && modal.contains(el));
+      if (inM) { lastFocus = null; closeM(); }
+      var go = function () { try { revT.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { revT.scrollIntoView(); } };
+      if (inM && window.requestAnimationFrame) requestAnimationFrame(go); else go();
+      ev(inM ? 'deadtap_stars_sheet' : 'deadtap_stars'); };
+    el.addEventListener('click', goRev); el.addEventListener('keydown', function (e) { if (e.key === 'Enter') goRev(); }); });
   // Clarity 2-dic (horseback-riding desde ChatGPT: clics muertos en 2 de 7 sesiones): las tarjetas de opción con precio
   // (.opt-card: Atardecer/Macao, Funtastic/Excellence) parecen botones y no hacían nada. Ahora abren la hoja de reserva
   // (celular) o bajan al formulario (PC) y marcan esa misma opción si el formulario la tiene (mismo nombre).
