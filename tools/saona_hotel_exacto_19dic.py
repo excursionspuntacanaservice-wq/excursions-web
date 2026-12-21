@@ -34,6 +34,49 @@ HOTELS = [
     ('lopesan-costa-bavaro', 'lopesan-costa-bavaro', None),  # no hay página de cadena Lopesan
     ('melia-caribe-beach', 'melia-caribe-beach', 'melia'),
 ]
+# 21-dic: resto de hoteles con hora FIJA en la tabla y la misma hora/precio en su página de zona.
+# Fuera a propósito: Cap Cana (mínimo 4 personas), Uvero Alto (precio por nº de personas), Grand Palladium
+# (el punto de la tabla y el de su página de zona no coinciden) y los de hora "aprox. 7:05 – 8:00".
+HOTELS_21 = [
+    ('barcelo-bavaro-beach', 'barcelo-bavaro-beach', 'barcelo'),
+    ('bavaro-princess', 'bavaro-princess', 'princess'),
+    ('caribe-deluxe-princess', 'caribe-deluxe-princess', 'princess'),
+    ('punta-cana-princess', 'punta-cana-princess', 'princess'),
+    ('be-live-collection', 'be-live-collection', None),
+    ('catalonia-bavaro', 'catalonia-bavaro', 'catalonia'),
+    ('catalonia-royal-bavaro', 'catalonia-royal-bavaro', 'catalonia'),
+    ('club-med-punta-cana', 'club-med-punta-cana', None),
+    ('dreams-palm-beach', 'dreams-palm-beach', None),
+    ('four-points-punta-cana', 'four-points-punta-cana', None),
+    ('iberostar-dominicana', 'iberostar-dominicana', 'iberostar'),
+    ('iberostar-punta-cana', 'iberostar-punta-cana', 'iberostar'),
+    ('iberostar-selection-bavaro', 'iberostar-selection-bavaro', 'iberostar'),
+    ('impressive-punta-cana', 'impressive-punta-cana', 'impressive'),
+    ('lopesan-caoba-lagoon', 'lopesan-caoba-lagoon', None),
+    ('lopesan-punta-cana', 'lopesan-punta-cana', None),
+    ('lopesan-serenity-bay', 'lopesan-serenity-bay', None),
+    ('lopesan-splash-cove', 'lopesan-splash-cove', None),
+    ('majestic-elegance', 'majestic-elegance', 'majestic'),
+    ('majestic-mirage', 'majestic-mirage', 'majestic'),
+    ('natura-park', 'natura-park', None),
+    ('occidental-punta-cana', 'occidental-punta-cana', None),
+    ('ocean-blue-and-sand', 'ocean-blue-and-sand', 'ocean-blue'),
+    ('radisson-blu-punta-cana', 'radisson-blu-punta-cana', None),
+    ('riu-bambu', 'riu-bambu', 'riu'),
+    ('riu-naiboa', 'riu-naiboa', 'riu'),
+    ('riu-palace-macao', 'riu-palace-macao', 'riu'),
+    ('riu-palace-punta-cana', 'riu-palace-punta-cana', 'riu'),
+    ('royalton-punta-cana', 'royalton-punta-cana', 'royalton'),
+    ('serenade-punta-cana', 'serenade-punta-cana', None),
+    ('sunscape-coco-punta-cana', 'sunscape-coco-punta-cana', None),
+    ('the-westin-puntacana', 'the-westin-puntacana', None),
+    ('tortuga-bay', 'tortuga-bay', None),
+    ('vik-arena-blanca', 'vik-arena-blanca', None),
+    ('vista-sol-punta-cana', 'vista-sol-punta-cana', None),
+    ('whala-bavaro', 'whala-bavaro', None),
+]
+NEW21 = {h[0] for h in HOTELS_21}
+HOTELS = HOTELS + HOTELS_21
 EN_TPL, ES_TPL = 'saona-island-from-riu.html', 'es/isla-saona-desde-riu.html'
 
 APP = (R / 'app.js').read_text(encoding='utf-8')
@@ -98,7 +141,8 @@ def conf(zslug, pslug, chain):
     conf_spot_es = '' if c else ' El punto exacto te lo confirmamos por WhatsApp el día antes.'
     macao_en = ' (Macao area price)' if p == '85' else ''
     macao_es = ' (precio de la zona de Macao)' if p == '85' else ''
-    base = dict(zslug=zslug, chain=chain, name=name, t=t, c=c, p=p, k=k, en=en, es=es, key=key)
+    d21 = zslug in NEW21
+    base = dict(zslug=zslug, chain=chain, name=name, t=t, c=c, p=p, k=k, en=en, es=es, key=key, iso=('2026-12-21' if d21 else '2026-12-19'))
     E = dict(base, lang='en', out=en, tpl=EN_TPL, zone=f'tours-from-{zslug}.html',
         chainf=(f'saona-island-from-{chain}.html' if chain else None),
         title=f'Saona Island from {name}: pickup {t}{st_en}, ${p}',
@@ -122,7 +166,7 @@ def conf(zslug, pslug, chain):
              (f'Where is the pickup point at {name}?', f'At {sf_en}.' + conf_spot_en),
              (f'How much is Saona Island from {name}?', f'${p} per adult and ${k} per child aged 5 to 8; children 0 to 4 are free. It includes pickup, catamaran, speedboat, lunch and an open bar of rum, soft drinks and water.'),
              ('How do I pay and can I cancel?', 'You pay by card on a Stripe page, in US dollars. Cancellation is free up to 24 hours before, with a full refund.')],
-        upd='Price and pickup time checked against our pickup table on December 19, 2026.',
+        upd='Price and pickup time checked against our pickup table on December %s, 2026.' % ('21' if d21 else '19'),
         home='Home', saona='Saona Island', wa=f'Hi! I want to do Saona Island. My hotel is {name}')
     S = dict(base, lang='es', out=es, tpl=ES_TPL, zone=f'excursiones-desde-{zslug}.html',
         chainf=(f'isla-saona-desde-{chain}.html' if chain else None),
@@ -147,7 +191,7 @@ def conf(zslug, pslug, chain):
              (f'¿Dónde es el punto de recogida en {name}?', f'En {sf_es}.' + conf_spot_es),
              (f'¿Cuánto cuesta Isla Saona desde {name}?', f'${p} por adulto y ${k} por niño de 5 a 8 años; los niños de 0 a 4 no pagan. Incluye recogida, catamarán, lancha, almuerzo y open bar de ron, refrescos y agua.'),
              ('¿Cómo se paga y se puede cancelar?', 'Se paga con tarjeta en una página de Stripe, en dólares. La cancelación es gratis hasta 24 horas antes, con reembolso completo.')],
-        upd='Precio y hora de recogida revisados con nuestra tabla de recogidas el 19 de diciembre de 2026.',
+        upd='Precio y hora de recogida revisados con nuestra tabla de recogidas el %s de diciembre de 2026.' % ('21' if d21 else '19'),
         home='Inicio', saona='Isla Saona', wa=f'¡Hola! Quiero ir a Isla Saona. Mi hotel es {name}')
     return E, S, z
 
@@ -158,8 +202,8 @@ def trip(c, url, name, desc):
             "touristType": "Saona Island day trip",
             "provider": {"@type": "TravelAgency", "name": "Excursions Punta Cana", "legalName": "CASTILLO GLOBAL LLC", "telephone": "+18299621705", "url": D}}
 
-def offer(p, url, cat):
-    return {"@type": "Offer", "price": p, "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": url, "validFrom": "2026-12-19", "category": cat}
+def offer(p, url, cat, iso="2026-12-19"):
+    return {"@type": "Offer", "price": p, "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": url, "validFrom": iso, "category": cat}
 
 def build(c):
     s = (R / c['tpl']).read_text(encoding='utf-8')
@@ -186,7 +230,7 @@ def build(c):
         {"@type": "ListItem", "position": 2, "name": c['saona'], "item": D + pref + 'saona-island.html'},
         {"@type": "ListItem", "position": 3, "name": c['crumb'], "item": url}]}
     tr = trip(c['lang'], url, c['h1'], c['desc'])
-    tr["offers"] = offer(c['p'], url, 'per adult, hotel pickup included, free cancellation up to 24 h before')
+    tr["offers"] = offer(c['p'], url, 'per adult, hotel pickup included, free cancellation up to 24 h before', c['iso'])
     m = re.search(r'(<script type="application/ld\+json">)(.*?)(</script>)', head, re.S)
     data = json.loads(m.group(2)); g = data['@graph'] if '@graph' in data else [data]
     g = [x for x in g if x.get('@type') not in ('FAQPage', 'BreadcrumbList', 'TouristTrip', 'Article', 'AggregateRating')] + [faq, crumbs, tr]
@@ -226,12 +270,27 @@ def put_block(f, block):
     s = s[:i] + block + s[i:]
     p.write_text(s, encoding='utf-8')
 
-def sitemap(en, es):
+HUB = {'en': ('saona-island-pickup-by-hotel.html', '<h2>Hotel not on the list?</h2>', 'One page per hotel: pickup time, spot and price'),
+       'es': ('es/isla-saona-recogida-por-hotel.html', '<h2>¿Tu hotel no está en la lista?</h2>', 'Una página por hotel: hora, punto y precio')}
+def hub_block(lang, cfgs):
+    """21-dic: el hub de recogidas enlaza TODAS las páginas de hotel exacto (antes solo las enlazaban zona y cadena)."""
+    f, anchor, h2 = HUB[lang]
+    p = R / f; s = p.read_text(encoding='utf-8')
+    s = re.sub(r'<!--hxhub-->.*?<!--/hxhub-->', '', s, flags=re.S)
+    items = []
+    for x in sorted(cfgs, key=lambda x: norm(x['name'])):
+        href = x['out'] if lang == 'en' else x['out'][3:]
+        items.append(f'<a href="{href}">{esc(x["name"])}</a> · {x["t"]} · ${x["p"]}')
+    block = f'<!--hxhub--><h2>{h2}</h2><p class="hx-links">' + ' | '.join(items) + '</p><!--/hxhub-->'
+    assert s.count(anchor) == 1, (f, anchor)
+    p.write_text(s.replace(anchor, block + anchor), encoding='utf-8')
+
+def sitemap(en, es, iso='2026-12-19'):
     p = R / 'sitemap.xml'; s = p.read_text(encoding='utf-8')
     for f in (en, es):
         if f'<loc>{D}{f}</loc>' not in s:
             alt = f'<xhtml:link rel="alternate" hreflang="en" href="{D}{en}"/><xhtml:link rel="alternate" hreflang="es" href="{D}{es}"/><xhtml:link rel="alternate" hreflang="x-default" href="{D}{en}"/>'
-            s = s.replace('</urlset>', f'<url><loc>{D}{f}</loc><lastmod>2026-12-19</lastmod>{alt}</url>\n</urlset>')
+            s = s.replace('</urlset>', f'<url><loc>{D}{f}</loc><lastmod>{iso}</lastmod>{alt}</url>\n</urlset>')
     p.write_text(s, encoding='utf-8')
 
 def locks(files):
@@ -339,9 +398,11 @@ def check():
             href = c['out'] if c['lang'] == 'en' else c['out'][3:]
             for src in filter(None, (z[c['lang']]['file'], ((('' if c['lang'] == 'en' else 'es/') + c['chainf']) if c['chainf'] else None))):
                 if f'href="{href}"' not in (R / src).read_text(encoding='utf-8'): bad.append(f'{src} no enlaza {c["out"]}')
+            if f'href="{href}"' not in (R / HUB[c['lang']][0]).read_text(encoding='utf-8'): bad.append(f"{HUB[c['lang']][0]} (hub) no enlaza {c['out']}")
             # coherencia con la fila de Isla Saona de la página de zona del mismo hotel
             row = z[c['lang']]['row']
             if not row or not row[1].startswith(c['t']) or not row[2].startswith('$' + c['p']): bad.append(f"{z[c['lang']]['file']}: fila Saona {row} ≠ {c['t']} ${c['p']}")
+    if len(cfgs) < 46: bad.append('faltan hoteles exactos: %d < 46' % len(cfgs))
     bad += zone_schema(check=True)
     print('\n'.join(bad) or 'OK hotel exacto: %d páginas, títulos con hora y precio de la tabla' % (2 * len(cfgs)))
     return bad
@@ -351,7 +412,7 @@ def main():
     for x in skipped: print('FUERA (no está en la tabla o es Uvero):', x)
     files = []
     for E, S, z in cfgs:
-        build(E); build(S); sitemap(E['out'], S['out']); files += [E['out'], S['out']]
+        build(E); build(S); sitemap(E['out'], S['out'], E['iso']); files += [E['out'], S['out']]
     locks(files)
     llms([c for E, S, z in cfgs for c in (E, S)])
     # enlaces desde la página de zona del mismo hotel y desde la página de cadena
@@ -362,6 +423,7 @@ def main():
     for ch, lst in by_chain.items():
         put_block(f'saona-island-from-{ch}.html', link_block('en', [e for e, s in lst]))
         put_block(f'es/isla-saona-desde-{ch}.html', link_block('es', [s for e, s in lst]))
+    hub_block('en', [E for E, S, z in cfgs]); hub_block('es', [S for E, S, z in cfgs])
     zone_schema()
     for E, S, z in cfgs: print(E['out'], '|', E['title']); print(S['out'], '|', S['title'])
 
