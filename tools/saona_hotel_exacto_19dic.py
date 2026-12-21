@@ -75,8 +75,34 @@ HOTELS_21 = [
     ('vista-sol-punta-cana', 'vista-sol-punta-cana', None),
     ('whala-bavaro', 'whala-bavaro', None),
 ]
-NEW21 = {h[0] for h in HOTELS_21}
-HOTELS = HOTELS + HOTELS_21
+# 21-dic (2.ª tanda): Uvero Alto ($90 / niño $52.50, desde 2 personas; el $85 de 4+ no se escribe: check_uvero_15_17dic.py) y
+# Cap Cana ($85 / $42.50, mínimo 4 personas), con la hora FIJA de la tabla. Regla de PRECIOS-Y-REGLAS.md §1 y app.js
+# (UVERO, CAPC, zMin). Fuera: los de hora "aprox." (Secrets Tides, Wyndham Alltra), los que ya tienen página propia
+# con ese slug (Dreams Onyx, Secrets Cap Cana) y Royalton Splash (su página dice Bávaro $75 y el formulario lo trata
+# como Uvero: lo decide Carlos).
+HOTELS_UVCC = [
+    ('breathless-punta-cana', 'breathless-punta-cana', None),
+    ('dreams-punta-cana', 'dreams-punta-cana', None),
+    ('excellence-el-carmen', 'excellence-el-carmen', 'excellence'),
+    ('excellence-punta-cana', 'excellence-punta-cana', 'excellence'),
+    ('finest-punta-cana', 'finest-punta-cana', None),
+    ('live-aqua-punta-cana', 'live-aqua-punta-cana', None),
+    ('nickelodeon-punta-cana', 'nickelodeon-punta-cana', None),
+    ('ocean-el-faro', 'ocean-el-faro', None),
+    ('royalton-chic-punta-cana', 'royalton-chic-punta-cana', None),
+    ('sirenis-punta-cana', 'sirenis-punta-cana', None),
+    ('sivory-punta-cana', 'sivory-punta-cana', None),
+    ('zoetry-agua', 'zoetry-agua', None),
+    ('ancora-punta-cana', 'ancora-punta-cana', None),
+    ('eden-roc-cap-cana', 'eden-roc-cap-cana', None),
+    ('hyatt-zilara-cap-cana', 'hyatt-zilara-cap-cana', 'hyatt-cap-cana'),
+    ('hyatt-ziva-cap-cana', 'hyatt-ziva-cap-cana', 'hyatt-cap-cana'),
+    ('margaritaville-island-reserve-cap-cana', 'margaritaville-island-reserve-cap-cana', None),
+    ('sanctuary-cap-cana', 'sanctuary-cap-cana', None),
+    ('trs-cap-cana', 'trs-cap-cana', None),
+]
+NEW21 = {h[0] for h in HOTELS_21} | {h[0] for h in HOTELS_UVCC}
+HOTELS = HOTELS + HOTELS_21 + HOTELS_UVCC
 EN_TPL, ES_TPL = 'saona-island-from-riu.html', 'es/isla-saona-desde-riu.html'
 
 APP = (R / 'app.js').read_text(encoding='utf-8')
@@ -105,9 +131,12 @@ def pickup(hotel):
 
 def price(hotel):
     h = norm(hotel)
-    if UVERO.search(h) and not re.search(r' (macao|hard rock) ', h): return None  # Uvero: precio por nº de personas
-    if ZONE85.search(h) and not re.search(r' riu (palace )?macao ', h): return ('85', '42.50')
-    return ('75', '37.50')
+    if CAPC.search(h): return ('85', '42.50', 'cc')  # Cap Cana: mínimo 4 personas
+    if UVERO.search(h) and not re.search(r' (macao|hard rock) ', h): return ('90', '52.50', 'uv')  # Uvero: 2–3 pers. $90; 4+ $85
+    if ZONE85.search(h) and not re.search(r' riu (palace )?macao ', h): return ('85', '42.50', None)
+    return ('75', '37.50', None)
+
+CAPC = js_rx('CAPC')
 
 SA = re.compile(r'<td><a href="saona-island\.html">([^<]*)</a></td><td>([^<]*)</td><td>([^<]*)</td>')
 
@@ -132,15 +161,15 @@ def conf(zslug, pslug, chain):
     pk = pickup(name)
     pr = price(name)
     if not pk or not pr: return None
-    key, t0, c = pk; c = c or None; t = t0 + ' AM'; p, k = pr
+    key, t0, c = pk; c = c or None; t = t0 + ' AM'; p, k, var = pr
     en, es = f'saona-island-from-{pslug}.html', f'es/isla-saona-desde-{pslug}.html'
     q = urllib.parse.quote(name)
     st_en = (' ' + SPOT_T['en'][c]) if c else ''; st_es = (' ' + SPOT_T['es'][c]) if c else ''
     sf_en, sf_es = SPOT_F['en'][c], SPOT_F['es'][c]
     conf_spot_en = '' if c else ' We confirm the exact spot on WhatsApp the day before.'
     conf_spot_es = '' if c else ' El punto exacto te lo confirmamos por WhatsApp el día antes.'
-    macao_en = ' (Macao area price)' if p == '85' else ''
-    macao_es = ' (precio de la zona de Macao)' if p == '85' else ''
+    macao_en = ' (Macao area price)' if p == '85' and not var else ''
+    macao_es = ' (precio de la zona de Macao)' if p == '85' and not var else ''
     d21 = zslug in NEW21
     base = dict(zslug=zslug, chain=chain, name=name, t=t, c=c, p=p, k=k, en=en, es=es, key=key, iso=('2026-12-21' if d21 else '2026-12-19'))
     E = dict(base, lang='en', out=en, tpl=EN_TPL, zone=f'tours-from-{zslug}.html',
@@ -193,7 +222,47 @@ def conf(zslug, pslug, chain):
              ('¿Cómo se paga y se puede cancelar?', 'Se paga con tarjeta en una página de Stripe, en dólares. La cancelación es gratis hasta 24 horas antes, con reembolso completo.')],
         upd='Precio y hora de recogida revisados con nuestra tabla de recogidas el %s de diciembre de 2026.' % ('21' if d21 else '19'),
         home='Inicio', saona='Isla Saona', wa=f'¡Hola! Quiero ir a Isla Saona. Mi hotel es {name}')
+    if var: variante(E, 'en', var); variante(S, 'es', var)
     return E, S, z
+
+VAR = {
+ ('uv', 'en'): dict(adult=('$90 per adult', '$90 per adult, from 2 people'), kid=[],
+    title=', from 2 people', h1=', from 2 people', prow='$90', krow=None, mrow=('Minimum', '2 people'),
+    why=' Uvero Alto is outside the regular bus route for Saona Island, so pickup is direct at your hotel and the tour runs from 2 people.',
+    faq='$90 per adult and $52.50 per child aged 5 to 8, from 2 people; children 0 to 4 are free. It includes pickup, catamaran, speedboat, lunch and an open bar of rum, soft drinks and water.'),
+ ('uv', 'es'): dict(adult=('$90 por adulto', '$90 por adulto, desde 2 personas'), kid=[],
+    title=', desde 2 personas', h1=', desde 2 personas', prow='$90', krow=None, mrow=('Mínimo', '2 personas'),
+    why=' Uvero Alto queda fuera de la ruta normal del bus de Isla Saona, por eso la recogida es directa en tu hotel y la excursión sale desde 2 personas.',
+    faq='$90 por adulto y $52.50 por niño de 5 a 8 años, desde 2 personas; los niños de 0 a 4 no pagan. Incluye recogida, catamarán, lancha, almuerzo y open bar de ron, refrescos y agua.'),
+ ('cc', 'en'): dict(adult=('$85 per adult', '$85 per adult with a minimum of 4 people'), kid=[],
+    title=', min. 4 people', h1=', minimum 4 people', prow='$85', krow=None, mrow=('Minimum', '4 people'),
+    why=' Cap Cana is outside the regular bus route for Saona Island, so pickup is direct at your hotel and the tour runs from 4 people.',
+    faq='$85 per adult and $42.50 per child aged 5 to 8, with a minimum of 4 people; children 0 to 4 are free. It includes pickup, catamaran, speedboat, lunch and an open bar of rum, soft drinks and water.'),
+ ('cc', 'es'): dict(adult=('$85 por adulto', '$85 por adulto con un mínimo de 4 personas'), kid=[],
+    title=', mín. 4 personas', h1=', mínimo 4 personas', prow='$85', krow=None, mrow=('Mínimo', '4 personas'),
+    why=' Cap Cana queda fuera de la ruta normal del bus de Isla Saona, por eso la recogida es directa en tu hotel y la excursión sale desde 4 personas.',
+    faq='$85 por adulto y $42.50 por niño de 5 a 8 años, con un mínimo de 4 personas; los niños de 0 a 4 no pagan. Incluye recogida, catamarán, lancha, almuerzo y open bar de ron, refrescos y agua.'),
+}
+def variante(c, lang, var):
+    """Uvero Alto / Cap Cana: mismo molde, con la regla de personas de PRECIOS-Y-REGLAS.md dicha en cada sitio donde sale el precio."""
+    v = VAR[(var, lang)]; a, b = v['adult']
+    def rw(x):
+        x = x.replace(a, b)
+        for k0, k1 in v['kid']: x = x.replace(k0, k1)
+        return x
+    c['var'] = var
+    c['title'] += v['title']; c['h1'] += v['h1']
+    for f in ('desc', 'tmrw'): c[f] = rw(c[f])
+    c['intro'] = rw(c['intro']) + v['why']
+    rows = []
+    for th, td in c['rows']:
+        if td == '$' + c['p']: td = v['prow']; rows.append((th, td)); rows.append(v['mrow']); continue
+        if v['krow'] and '$' + c['k'] in td: td = v['krow']
+        rows.append((th, td))
+    c['rows'] = rows
+    fq = [(q, rw(x)) for q, x in c['faq']]
+    fq[3] = (fq[3][0], v['faq'])
+    c['faq'] = fq
 
 def esc(s): return html.escape(s, quote=True)
 
@@ -402,7 +471,7 @@ def check():
             # coherencia con la fila de Isla Saona de la página de zona del mismo hotel
             row = z[c['lang']]['row']
             if not row or not row[1].startswith(c['t']) or not row[2].startswith('$' + c['p']): bad.append(f"{z[c['lang']]['file']}: fila Saona {row} ≠ {c['t']} ${c['p']}")
-    if len(cfgs) < 46: bad.append('faltan hoteles exactos: %d < 46' % len(cfgs))
+    if len(cfgs) < 65: bad.append('faltan hoteles exactos: %d < 65' % len(cfgs))
     bad += zone_schema(check=True)
     print('\n'.join(bad) or 'OK hotel exacto: %d páginas, títulos con hora y precio de la tabla' % (2 * len(cfgs)))
     return bad
