@@ -48,4 +48,5 @@ jobs:
       - run: python3 tools/ftr_cancun_19dic.py --check
       - run: python3 tools/saona_hotel_exacto_19dic.py --check
       - run: python3 tools/chatgpt_dice_mal_21dic.py --check
+      - run: python3 tools/party_boat_grupo_55_21dic.py --check
       - run: python3 tools/check_indexnow_solo_cambios.py
