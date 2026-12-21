@@ -51,6 +51,12 @@ CX = [  # nombre, slug, zona, hotel punto, minutos, metros, hora Saona (tabla ap
   ('Apartamentos Florisel', 'florisel', 'Los Corales', 'Whala!bávaro', 10, 750, '7:50 AM', 163),
   ('Sol Tropical Residences', 'sol-tropical', 'Bávaro (Av. Alemania)', 'Vista Sol Punta Cana', 6, 400, '7:30 AM', 100),
   ('Costa Hermosa Residences', 'costa-hermosa', 'Bávaro (Av. Alemania)', 'Vista Sol Punta Cana', 7, 500, '7:30 AM', 122),
+  # 21-dic: medidas a pie en Google Maps el 21-dic 12:05–12:15 AM RD (último campo 0 = reseñas sin dato fiable; no se muestra)
+  ('Presidential Suites Punta Cana', 'presidential-suites', 'El Cortecito', 'Vista Sol Punta Cana', 4, 280, '7:30 AM', 1207),
+  ('El Cortecito', 'el-cortecito', 'calle Pedro Mir · Capitán Cook', 'Vista Sol Punta Cana', 9, 650, '7:30 AM', 0),
+  ('Ducassi Suites', 'ducassi-suites', 'Los Corales', 'Whala!bávaro', 5, 350, '7:50 AM', 0),
+  ('Stanza Mare', 'stanza-mare', 'Los Corales', 'Whala!bávaro', 7, 500, '7:50 AM', 0),
+  ('Chateau del Mar', 'chateau-del-mar', 'Los Corales / El Cortecito', 'Whala!bávaro', 11, 800, '7:50 AM', 0),
 ]
 def cx_conf(n, sl, z, hp, mi, me, t):
     en, es = f'saona-from-airbnb-{sl}.html', f'es/isla-saona-desde-airbnb-{sl}.html'
@@ -161,6 +167,10 @@ def check():
             if need not in s: bad.append(f"{c['out']} sin {need}")
         if 'noindex' in s.split('</head>')[0]: bad.append(c['out'] + ' noindex')
         if f'<loc>{D}{c["out"]}</loc>' not in (R / 'sitemap.xml').read_text(): bad.append(c['out'] + ' fuera del sitemap')
+    for f, pre in (('saona-from-airbnb.html', 'saona-from-airbnb-'), ('es/saona-desde-airbnb.html', 'isla-saona-desde-airbnb-')):
+        x = (R / f).read_text(encoding='utf-8')
+        for n, sl, z, hp, mi, me, t, r in CX:
+            if f'href="{pre}{sl}.html"' not in x: bad.append(f'{f} no enlaza el complejo {sl}')
     print('\n'.join(bad) or 'OK Airbnb: %d páginas' % (2 * len(confs))); return bad
 if __name__ == '__main__':
     if '--check' in sys.argv: sys.exit(1 if check() else 0)
@@ -171,5 +181,7 @@ if __name__ == '__main__':
         q = R / f; x = q.read_text(encoding='utf-8')
         if 'Airbnb complexes: your pickup spot' not in x and 'Complejos de Airbnb: tu punto de recogida' not in x:
             i = x.index('<h2>', x.index('class="top-cta"')); x = x[:i] + cx_list_html(lang) + x[i:]
-            q.write_text(x, encoding='utf-8')
+        else:  # la tabla de complejos se regenera entera (21-dic: 5 complejos más)
+            x = re.sub(r'<h2>(?:Airbnb complexes: your pickup spot|Complejos de Airbnb: tu punto de recogida)</h2><div class="art-tbl"><table>.*?</table></div>', lambda m: cx_list_html(lang), x, count=1, flags=re.S)
+        q.write_text(x, encoding='utf-8')
     sys.exit(1 if check() else 0)
