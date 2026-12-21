@@ -156,8 +156,26 @@ def sitemap(EN=EN, ES=ES):
             alt = f'<xhtml:link rel="alternate" hreflang="en" href="{D}{EN}"/><xhtml:link rel="alternate" hreflang="es" href="{D}{ES}"/><xhtml:link rel="alternate" hreflang="x-default" href="{D}{EN}"/>'
             s = s.replace('</urlset>', f'<url><loc>{D}{f}</loc><lastmod>2026-12-19</lastmod>{alt}</url>\n</urlset>')
     p.write_text(s)
+LLMS_H = '## Isla Saona desde Airbnb por complejo (punto, minutos a pie, hora y precio) / Saona Island from an Airbnb by complex (meeting point, walk, time and price)'
+def llms_files():
+    confs = [T] + [cx_conf(n, sl, z, hp, mi, me, t)[0] for n, sl, z, hp, mi, me, t, r in CX]
+    return [c['out'] for TT in confs for c in TT.values()]
+def llms():
+    """21-dic: llms.txt lista cada página de complejo de Airbnb con su título (lo que la IA lee para citar)."""
+    import html as _h
+    p = R / 'llms.txt'; s = p.read_text(encoding='utf-8')
+    s = re.sub(r'\n' + re.escape(LLMS_H) + r'\n(?:- .*\n)*\n?', '\n', s)
+    lines = []
+    for f in llms_files():
+        t = _h.unescape(re.search(r'<title>([^<]*)</title>', (R / f).read_text(encoding='utf-8')).group(1))
+        lines.append(f'- [{t}]({D}{f})')
+    k = s.index('## Isla Saona por hotel exacto')
+    p.write_text(s[:k] + LLMS_H + '\n' + '\n'.join(lines) + '\n\n' + s[k:], encoding='utf-8')
 def check():
     bad = []
+    ll = (R / 'llms.txt').read_text(encoding='utf-8')
+    for f in llms_files():
+        if f'({D}{f})' not in ll: bad.append(f + ' fuera de llms.txt')
     confs = [T] + [cx_conf(n, sl, z, hp, mi, me, t)[0] for n, sl, z, hp, mi, me, t, r in CX]
     for k, c in [(k, c) for TT in confs for k, c in TT.items()]:
         p = R / c['out']
@@ -184,4 +202,5 @@ if __name__ == '__main__':
         else:  # la tabla de complejos se regenera entera (21-dic: 5 complejos más)
             x = re.sub(r'<h2>(?:Airbnb complexes: your pickup spot|Complejos de Airbnb: tu punto de recogida)</h2><div class="art-tbl"><table>.*?</table></div>', lambda m: cx_list_html(lang), x, count=1, flags=re.S)
         q.write_text(x, encoding='utf-8')
+    llms()
     sys.exit(1 if check() else 0)
