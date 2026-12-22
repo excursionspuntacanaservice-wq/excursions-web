@@ -11,7 +11,8 @@ ISL = r'saona|catalina|santo.?domingo|domingo'
 MAC_PAGE = re.compile(r'(hard-rock|dreams-macao|macao-hotels|hoteles-de-macao)')
 
 def macao_page(n):
-    return MAC_PAGE.search(n) and not re.search(HORSE, n)
+    # 22-dic: Party Boat y Snorkel desde Macao = $75 / niño $37.50 (Carlos 22-dic, +$10 zona lejana); no son Saona $85.
+    return MAC_PAGE.search(n) and not re.search(HORSE, n) and not re.search(r'party-boat|snorkel', n)
 
 def fix_page(s):
     out, last = [], 0
