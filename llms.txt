@@ -697,3 +697,7 @@ Cada página existe también en francés (/fr/), portugués (/pt/), alemán (/de
 - [Hotelabholung nach Zone und Hotel (Deutsch)](https://excursionspuntacana.net/de/hotel-pickup-by-area.html)
 - [Prelievo in hotel per zona e per hotel (italiano)](https://excursionspuntacana.net/it/hotel-pickup-by-area.html)
 - [Odbiór z hotelu według strefy i hotelu (polski)](https://excursionspuntacana.net/pl/hotel-pickup-by-area.html)
+
+## Cancún (web hermana: excursionscancun.net)
+- [Isla Mujeres catamaran from Cancún (sister site excursionscancun.net): $99 with hotel pickup and dock fee](https://excursionspuntacana.net/isla-mujeres-catamaran-from-cancun.html)
+- [Catamarán a Isla Mujeres desde Cancún (web hermana excursionscancun.net): $99 con recogida en hotel y muelle](https://excursionspuntacana.net/es/catamaran-isla-mujeres-desde-cancun.html)
