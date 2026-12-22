@@ -86,7 +86,7 @@ def check(solo=None):
                 bad.append(os.path.relpath(f, ROOT) + ': "¿Vas mañana?" de Saona debe decir 4:00 AM (no 10 PM)')
     for d in LANGS:
         t = rd(R(d + 'saona-island.html'))
-        if ROW_OLD in t or t.count(ROW_NEW) < 1: bad.append(d + 'saona-island.html: fila Macao de la tabla sin $85')
+        if ROW_OLD in t or t.count(ROW_NEW[:-5]) < 1: bad.append(d + 'saona-island.html: fila Macao de la tabla sin $85')
     t = rd(R('saona-island.html'))
     if 'before you pay.</p></details><details><summary>What should I bring' in t: bad.append('saona-island.html: FAQ Airbnb vuelve a decir "before you pay"')
     if 'Macao (Hard Rock, Dreams Macao) or Uvero Alto' not in t: bad.append('saona-island.html: Offer $85 sin Macao')

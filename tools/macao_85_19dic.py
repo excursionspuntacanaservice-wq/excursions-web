@@ -22,6 +22,9 @@ def fix_page(s):
         ii = [x.end() for x in re.finditer(ISL, back)]
         if hs and (not ii or hs[-1] > ii[-1]):
             continue
+        # 22-dic: Saona desde Macao con 1–3 pers. = $75 + $60 de transporte (tools/saona_macao_22dic.py); no es Macao a $75.
+        if '$60' in s[m.end():m.end() + 90] or s[m.end():m.end() + 3] == ' (4' or s[m.end():m.end() + 3] == ' (a':
+            continue
         rep = {'$75': '$85', '$37.50': '$42.50', '"price": "75"': '"price": "85"', '"price": "37.5"': '"price": "42.5"'}[m.group(0)]
         out.append(s[last:m.start()]); out.append(rep); last = m.end()
     out.append(s[last:]); return ''.join(out)

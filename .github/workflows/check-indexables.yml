@@ -45,6 +45,8 @@ jobs:
       - run: python3 tools/saona_hotel_titulo_19dic.py --check
       - run: python3 tools/airbnb_los_corales_19dic.py --check
       - run: python3 tools/macao_85_19dic.py --check
+      # 22-dic Carlos: Saona desde Macao 1–3 pers. = $75 + $60 de transporte por reserva; 4+ $85
+      - run: python3 tools/saona_macao_22dic.py --check
       - run: python3 tools/ftr_cancun_19dic.py --check
       - run: python3 tools/saona_hotel_exacto_19dic.py --check
       - run: python3 tools/chatgpt_dice_mal_21dic.py --check

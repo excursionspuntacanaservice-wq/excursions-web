@@ -6,6 +6,8 @@ Cambia <title> y og:title usando los datos de la propia tabla de la página (no 
 añade un TouristTrip con Offer (mismo precio que la página) al JSON-LD. Idempotente.
 """
 import json, re, sys, pathlib, html
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import saona_macao_22dic as SM
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LANGS = {
   '':   ('saona-island-from-', 'Saona Island Tour with Pickup at {h}: {t}, {p} per adult', 'Saona Island day trip with hotel pickup at {h}', 'en'),
@@ -35,6 +37,8 @@ def main(check=False):
         if not m0: continue
         p = m0.group(0)
         title = tt.format(h=h, t=t, p=p)
+        # 22-dic: Saona desde Macao con 1–3 personas = $75 + $60 de transporte por reserva (tools/saona_macao_22dic.py)
+        if '$60' in html.unescape(rows[4][1]): title += ' ' + SM.L[lang]['TR']
         rel = f.relative_to(ROOT).as_posix(); url = 'https://excursionspuntacana.net/' + rel
         et = html.escape(title, quote=True)
         if check:
