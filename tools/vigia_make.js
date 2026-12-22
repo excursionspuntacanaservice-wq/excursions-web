@@ -4,6 +4,9 @@
 // Secretos de GitHub: MAKE_TOKEN (token de Make, permisos scenarios:read y scenarios:write), ALERT_HOOK, ALERT_KEY.
 const API = 'https://us2.make.com/api/v2';
 const WATCH = [
+  // 22-dic: los que cobran HOY (app.js HOOK y sofia-bot config.js); los viejos siguen activos para volver atrás.
+  [7556085, 'PC · web → pago Stripe v7 (en vivo)'],
+  [7556340, 'PC · Sofía guarda reserva v4 (en vivo)'],
   [6697046, 'PC · web → pago Stripe'],
   [5147014, 'PC · Sofía guarda reserva'],
   [6564286, 'PC · pago confirmado → ticket'],
