@@ -11,7 +11,8 @@ ISL = r'saona|catalina|santo.?domingo|domingo'
 MAC_PAGE = re.compile(r'(hard-rock|dreams-macao|macao-hotels|hoteles-de-macao)')
 
 def macao_page(n):
-    return MAC_PAGE.search(n) and not re.search(HORSE, n)
+    # 22-dic: Party Boat y Snorkel desde Macao = $75 / niño $37.50 (Carlos 22-dic, +$10 zona lejana); no son Saona $85.
+    return MAC_PAGE.search(n) and not re.search(HORSE, n) and not re.search(r'party-boat|snorkel', n)
 
 def fix_page(s):
     out, last = [], 0
@@ -20,6 +21,9 @@ def fix_page(s):
         hs = [x.end() for x in re.finditer(HORSE, back)]
         ii = [x.end() for x in re.finditer(ISL, back)]
         if hs and (not ii or hs[-1] > ii[-1]):
+            continue
+        # 22-dic: Saona desde Macao con 1–3 pers. = $75 + $60 de transporte (tools/saona_macao_22dic.py); no es Macao a $75.
+        if '$60' in s[m.end():m.end() + 90] or s[m.end():m.end() + 3] == ' (4' or s[m.end():m.end() + 3] == ' (a':
             continue
         rep = {'$75': '$85', '$37.50': '$42.50', '"price": "75"': '"price": "85"', '"price": "37.5"': '"price": "42.5"'}[m.group(0)]
         out.append(s[last:m.start()]); out.append(rep); last = m.end()

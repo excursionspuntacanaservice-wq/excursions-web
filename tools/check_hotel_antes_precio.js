@@ -11,8 +11,9 @@ const assert = require('assert');
   assert.equal(await f.locator('input[name=hotel_later]').count(), 0, 'Saona sin "aún no sé mi hotel"');
   await set(h, 'Riu Republica'); assert.match(await pay.textContent(), /\$150/);
   // Carlos 14-dic: Uvero Alto (y Macao) $85 desde 2 personas; Cap Cana $85 minimo 4
-  await set(h, 'Dreams Macao'); assert.match(await pay.textContent(), /\$170/);
-  await set(h, 'Hard Rock Hotel'); assert.match(await pay.textContent(), /\$170/);
+  // Carlos 22-dic: Saona desde Macao con 1–3 personas = $75 + $60 de transporte por reserva (2 = $210); 4+ $85
+  await set(h, 'Dreams Macao'); assert.match(await pay.textContent(), /\$210/);
+  await set(h, 'Hard Rock Hotel'); assert.match(await pay.textContent(), /\$210/);
   // Carlos 16-dic 9:22 PM: Saona desde Uvero Alto +$15/persona: clásica $90 (2 = $180), VIP $135. Macao y Cap Cana siguen $85.
   await set(h, 'Excellence Punta Cana'); assert.match(await pay.textContent(), /\$180/);
   await set(h, 'Royalton Splash Punta Cana'); assert.match(await pay.textContent(), /\$180/);

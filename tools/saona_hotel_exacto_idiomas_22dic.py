@@ -249,13 +249,13 @@ def build(c):
     tail, n2 = re.subn(r'(https://wa\.me/18299621705\?text=)[^"]*', lambda m: m.group(1) + urllib.parse.quote(d['wa']), tail, count=1)
     out = head + '</head>' + pre + main + tail
     assert TPL not in out.split('<main')[0], c['out']
-    return out
+    return H.SM.apply(c['out'], out)
 
 HUBF = 'hotel-pickup-by-area.html'
 def hub(lang, cs):
     p = R / lang / HUBF; s = p.read_text(encoding='utf-8')
     s = re.sub(r'<!--hxhub-->.*?<!--/hxhub-->', '', s, flags=re.S)
-    items = [f'<a href="saona-island-from-{x["pslug"]}.html">{esc(x["name"])}</a> · {x["t"]} · ${x["p"]}' for x in sorted(cs, key=lambda x: H.norm(x['name']))]
+    items = [f'<a href="saona-island-from-{x["pslug"]}.html">{esc(x["name"])}</a> · {x["t"]} · ' + H.SM.lbl(x['out'], x['p'], lang) for x in sorted(cs, key=lambda x: H.norm(x['name']))]
     block = f'<!--hxhub--><h2>{T[lang]["hub"]}</h2><p class="hx-links">' + ' | '.join(items) + '</p><!--/hxhub-->'
     hs = list(re.finditer(r'<h2>[^<]*</h2>', s)); a = hs[-1].start()
     return s[:a] + block + s[a:]
@@ -277,7 +277,7 @@ def check():
         E = c['E']
         if not c['z']['row']: bad.append(f"{c['z']['file']}: sin fila de Isla Saona"); continue
         if digits(c['t']) != digits(E['t']): bad.append(f"{c['out']}: hora {c['t']} ≠ {E['t']} (tabla)")
-        if not c['z']['row'][2].startswith('$' + E['p']): bad.append(f"{c['out']}: precio {c['z']['row'][2]} ≠ ${E['p']}")
+        if not (c['z']['row'][2].startswith('$' + E['p']) or (H.SM.is_mc(c['out']) and H.SM.mc_row_ok(c['z']['row'][2]))): bad.append(f"{c['out']}: precio {c['z']['row'][2]} ≠ ${E['p']}")
         if bool(c['spot']) != bool(E['c']): bad.append(f"{c['out']}: punto '{c['spot']}' vs tabla {E['c']}")
         p = R / c['out']
         if not p.exists(): bad.append(f"{c['out']}: falta"); continue

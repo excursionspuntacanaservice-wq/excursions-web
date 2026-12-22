@@ -17,6 +17,8 @@ Datos (nada inventado):
 Sin reseñas ni AggregateRating. Idempotente. Uso: python3 tools/saona_hotel_exacto_19dic.py [--check]
 """
 import html, json, re, sys, pathlib, urllib.parse
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import saona_macao_22dic as SM  # 22-dic: Saona desde Macao 1–3 pers. = $75 + $60 de transporte
 R = pathlib.Path(__file__).resolve().parent.parent
 D = 'https://excursionspuntacana.net/'
 MARK = 'data-hotel-exacto="1"'
@@ -223,6 +225,7 @@ def conf(zslug, pslug, chain):
         upd='Precio y hora de recogida revisados con nuestra tabla de recogidas el %s de diciembre de 2026.' % ('21' if d21 else '19'),
         home='Inicio', saona='Isla Saona', wa=f'¡Hola! Quiero ir a Isla Saona. Mi hotel es {name}')
     if var: variante(E, 'en', var); variante(S, 'es', var)
+    if SM.is_mc(E['out']): E['title'] = SM.fix_prices(E['title'], SM.L['en'], True); S['title'] = SM.fix_prices(S['title'], SM.L['es'], True)
     return E, S, z
 
 VAR = {
@@ -320,6 +323,7 @@ def build(c):
     out = head + '</head>' + pre + main + tail
     left = [x for x in (EN_TPL, ES_TPL[3:]) if x in out.split('<main')[0]]
     assert not left, (c['out'], left)
+    out = SM.apply(c['out'], out)
     (R / c['out']).write_text(out, encoding='utf-8')
 
 def link_block(c, other_cfgs):
@@ -328,7 +332,7 @@ def link_block(c, other_cfgs):
     for x in other_cfgs:
         href = x['out'] if x['lang'] == 'en' else x['out'][3:]
         st = (' · ' + SPOT_T[x['lang']][x['c']]) if x['c'] else ''
-        items.append(f'<a href="{href}">{esc(x["name"])}</a> · {x["t"]}{st} · ${x["p"]}')
+        items.append(f'<a href="{href}">{esc(x["name"])}</a> · {x["t"]}{st} · ' + SM.lbl(x['out'], x['p'], x['lang']))
     lab = 'Saona Island with pickup at your exact hotel: ' if c == 'en' else 'Isla Saona con recogida en tu hotel exacto: '
     return '<!--hx--><p class="hx-links"><b>' + lab + '</b>' + ' | '.join(items) + '</p><!--/hx-->'
 
@@ -337,7 +341,7 @@ def put_block(f, block):
     s = re.sub(r'<!--hx-->.*?<!--/hx-->', '', s, flags=re.S)
     i = s.index('</p>', s.index('class="top-cta"')) + 4
     s = s[:i] + block + s[i:]
-    p.write_text(s, encoding='utf-8')
+    p.write_text(SM.apply(f, s), encoding='utf-8')
 
 HUB = {'en': ('saona-island-pickup-by-hotel.html', '<h2>Hotel not on the list?</h2>', 'One page per hotel: pickup time, spot and price'),
        'es': ('es/isla-saona-recogida-por-hotel.html', '<h2>¿Tu hotel no está en la lista?</h2>', 'Una página por hotel: hora, punto y precio')}
@@ -349,7 +353,7 @@ def hub_block(lang, cfgs):
     items = []
     for x in sorted(cfgs, key=lambda x: norm(x['name'])):
         href = x['out'] if lang == 'en' else x['out'][3:]
-        items.append(f'<a href="{href}">{esc(x["name"])}</a> · {x["t"]} · ${x["p"]}')
+        items.append(f'<a href="{href}">{esc(x["name"])}</a> · {x["t"]} · ' + SM.lbl(x['out'], x['p'], x['lang']))
     block = f'<!--hxhub--><h2>{h2}</h2><p class="hx-links">' + ' | '.join(items) + '</p><!--/hxhub-->'
     assert s.count(anchor) == 1, (f, anchor)
     p.write_text(s.replace(anchor, block + anchor), encoding='utf-8')
@@ -470,7 +474,7 @@ def check():
             if f'href="{href}"' not in (R / HUB[c['lang']][0]).read_text(encoding='utf-8'): bad.append(f"{HUB[c['lang']][0]} (hub) no enlaza {c['out']}")
             # coherencia con la fila de Isla Saona de la página de zona del mismo hotel
             row = z[c['lang']]['row']
-            if not row or not row[1].startswith(c['t']) or not row[2].startswith('$' + c['p']): bad.append(f"{z[c['lang']]['file']}: fila Saona {row} ≠ {c['t']} ${c['p']}")
+            if not row or not row[1].startswith(c['t']) or not (row[2].startswith('$' + c['p']) or (SM.is_mc(c['out']) and SM.mc_row_ok(row[2]))): bad.append(f"{z[c['lang']]['file']}: fila Saona {row} ≠ {c['t']} ${c['p']}")
     if len(cfgs) < 65: bad.append('faltan hoteles exactos: %d < 65' % len(cfgs))
     bad += zone_schema(check=True)
     print('\n'.join(bad) or 'OK hotel exacto: %d páginas, títulos con hora y precio de la tabla' % (2 * len(cfgs)))

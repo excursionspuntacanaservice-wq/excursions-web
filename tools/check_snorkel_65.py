@@ -9,9 +9,10 @@ for f in glob.glob('*.html') + glob.glob('*/*.html'):
     if re.search(r'(^|/)(snorkel|snorkeling)-(punta-cana|from|desde|punta-cana-price|punta-cana-precio)', f) and 'guide' not in f and 'guia' not in f:
         if re.search(r'"price": *"75"', t): bad.append(f + ' schema')
         d = re.search(r'<meta name="description" content="([^"]*)"', t)
-        if d and re.search(r'\$\s?75\b|\b75\s?(\$|USD)', d.group(1)): bad.append(f + ' meta')
+        zona = re.search(r'(uvero|cap-cana|macao)', f)  # Carlos 22-dic: desde estas zonas el snorkel es $75 (check_pb_snorkel_uvero_22dic.js)
+        if d and not zona and re.search(r'\$\s?75\b|\b75\s?(\$|USD)', d.group(1)): bad.append(f + ' meta')
 l = open('llms.txt', encoding='utf-8').read()
 if 'Precio: 65 USD por adulto (13 años o más), 32.50 USD' not in l: bad.append('llms.txt')
-if 'rbcw32kecauwadsej1d4fj8nucw7jvnt' not in open('app.js', encoding='utf-8').read(): bad.append('app.js HOOK (checkout v5 Make 7511650)')
+if 'rtdexeugtloig86qvpv9ltkcgf2tkkn3' not in open('app.js', encoding='utf-8').read(): bad.append('app.js HOOK (checkout v7 Make 7556085)')
 if bad: print('FALLA', bad[:20]); sys.exit(1)
 print('OK snorkel $65')

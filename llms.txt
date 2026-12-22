@@ -22,7 +22,7 @@
 
 ## Excursión a Isla Saona (día completo)
 - Precio: 75 USD por adulto (9 años o más), 37.50 USD por niño de 5 a 8 años, gratis de 0 a 4 años. Recogida incluida en hoteles de Punta Cana, Bávaro, Cabeza de Toro y Macao.
-- Uvero Alto: 90 USD por adulto y 52.50 USD por niño de 5 a 8 años para 2 o 3 personas (incluye el transporte desde la zona); 4 personas o más: 85 / 42.50 USD. Macao: 85 / 42.50 USD desde 2 personas. Cap Cana: 85 / 42.50 USD, mínimo 4 personas.
+- Uvero Alto: 90 USD por adulto y 52.50 USD por niño de 5 a 8 años para 2 o 3 personas (incluye el transporte desde la zona); 4 personas o más: 85 / 42.50 USD. Macao (Dreams Macao, Hard Rock): de 1 a 3 personas, 75 USD por adulto y 37.50 USD por niño más 60 USD de transporte por reserva (30 de ida y 30 de vuelta); 4 personas o más: 85 / 42.50 USD sin cargo de transporte. RIU Palace Macao: precio normal (75 USD). Cap Cana: 85 / 42.50 USD, mínimo 4 personas.
 - Incluye: recogida y regreso, catamarán de ida, lancha rápida de regreso, piscina natural, almuerzo buffet dominicano, open bar (ron dominicano, refrescos y agua) y guía.
 - No incluye: propinas, cerveza, piña colada ni bebidas premium.
 - Recogida entre 6:20 y 8:10 AM según la zona; regreso hacia las 6:00 PM.
@@ -60,19 +60,19 @@
 - Página: https://excursionspuntacana.net/es/tour-samana-precio.html (English: https://excursionspuntacana.net/samana-tour-price.html)
 
 ## Snorkel en catamarán (3 horas, costa de Bávaro)
-- Precio: 65 USD por adulto (13 años o más), 32.50 USD por niño de 2 a 12 años, gratis menores de 2.
+- Precio: 65 USD por adulto (13 años o más), 32.50 USD por niño de 2 a 12 años, gratis menores de 2. Desde hoteles de Uvero Alto, Cap Cana y Macao (Hard Rock, Dreams Macao): 75 USD por adulto y 37.50 USD por niño, con el transporte desde esa zona incluido.
 - Dos barcos: 12:00 PM familiar (con niños) y 3:00 PM solo adultos 18+.
 - Incluye: recogida y regreso al hotel, equipo de snorkel, open bar (cerveza, ron, refrescos y agua), fruta tropical y snacks, tripulación bilingüe. No incluye: propinas, toallas ni paquete de fotos.
 - Página: https://excursionspuntacana.net/es/snorkel-punta-cana-precio.html
 
 ## Party Boat hip hop (solo mayores de 18)
-- Precio: 65 USD por persona. Solo adultos 18+ por el open bar; con niños se recomienda el snorkel de las 12:00 PM.
+- Precio: 65 USD por persona. Solo adultos 18+ por el open bar; con niños se recomienda el snorkel de las 12:00 PM. Desde hoteles de Uvero Alto, Cap Cana y Macao (Hard Rock, Dreams Macao): 75 USD por persona, con el transporte desde esa zona incluido.
 - Salidas 11:30 AM (solo lunes, miércoles y viernes) y 2:30 PM (todos los días) por la costa de Bávaro; recogida entre 9:45 y 11:10 AM o entre 12:45 y 2:10 PM según el hotel.
 - Incluye: recogida y regreso al hotel, open bar con bebidas nacionales, música hip hop a bordo y parada para nadar. No incluye: propinas ni bebidas premium o importadas.
 - Ideal para despedidas de soltero/a, girls trips y cumpleaños: https://excursionspuntacana.net/party-boat.html
 
 ## Paseo a caballo
-- Precio: 65 USD por adulto (13 años o más), 32.50 USD por niño de 2 a 12 años, gratis menores de 2.
+- Precio: 65 USD por adulto (13 años o más), 32.50 USD por niño de 2 a 12 años, gratis menores de 2. Desde hoteles de Uvero Alto, Cap Cana y Macao (Hard Rock, Dreams Macao): 75 USD por adulto y 37.50 USD por niño, con el transporte desde esa zona incluido.
 - Dos opciones: atardecer en la playa de Uvero Alto (4:00 a 6:00 PM) o campo y playa Macao (unas 2 horas).
 - Incluye: recogida y regreso al hotel, caballo, casco y guía. No incluye propinas.
 - Página: https://excursionspuntacana.net/es/paseo-a-caballo-punta-cana-precio.html
@@ -332,6 +332,7 @@ Cada página existe también en francés (/fr/), portugués (/pt/), alemán (/de
 - [Saona Island Tour from Chateau del Mar (Airbnb), Bávaro: Pickup 7:50 AM at Whala!bávaro, $75](https://excursionspuntacana.net/saona-from-airbnb-chateau-del-mar.html)
 - [Isla Saona desde Chateau del Mar (Airbnb), Bávaro: recogida 7:50 AM en Whala!bávaro, $75](https://excursionspuntacana.net/es/isla-saona-desde-airbnb-chateau-del-mar.html)
 
+
 ## Isla Saona por hotel exacto (hora, punto y precio) / Saona Island by exact hotel (pickup time, spot and price)
 - [Saona Island from Riu Republica: pickup 7:20 AM lobby, $75](https://excursionspuntacana.net/saona-island-from-riu-republica.html)
 - [Isla Saona desde Riu Republica: recogida 7:20 AM en el lobby, $75](https://excursionspuntacana.net/es/isla-saona-desde-riu-republica.html)
@@ -339,10 +340,10 @@ Cada página existe también en francés (/fr/), portugués (/pt/), alemán (/de
 - [Isla Saona desde Riu Palace Bávaro: recogida 7:25 AM en el lobby, $75](https://excursionspuntacana.net/es/isla-saona-desde-riu-palace-bavaro.html)
 - [Saona Island from Barceló Bávaro Palace: pickup 8:00 AM lobby, $75](https://excursionspuntacana.net/saona-island-from-barcelo-bavaro-palace.html)
 - [Isla Saona desde Barceló Bávaro Palace: recogida 8:00 AM en el lobby, $75](https://excursionspuntacana.net/es/isla-saona-desde-barcelo-bavaro-palace.html)
-- [Saona Island from Hard Rock Punta Cana: pickup 6:45 AM, $85](https://excursionspuntacana.net/saona-island-from-hard-rock-punta-cana.html)
-- [Isla Saona desde Hard Rock Punta Cana: recogida 6:45 AM, $85](https://excursionspuntacana.net/es/isla-saona-desde-hard-rock-punta-cana.html)
-- [Saona Island from Dreams Macao: pickup 6:50 AM, $85](https://excursionspuntacana.net/saona-island-from-dreams-macao.html)
-- [Isla Saona desde Dreams Macao: recogida 6:50 AM, $85](https://excursionspuntacana.net/es/isla-saona-desde-dreams-macao.html)
+- [Saona Island from Hard Rock Punta Cana: pickup 6:45 AM, $75 + $60 transport (4+ people: $85)](https://excursionspuntacana.net/saona-island-from-hard-rock-punta-cana.html)
+- [Isla Saona desde Hard Rock Punta Cana: recogida 6:45 AM, $75 + $60 de transporte (4 o más personas: $85)](https://excursionspuntacana.net/es/isla-saona-desde-hard-rock-punta-cana.html)
+- [Saona Island from Dreams Macao: pickup 6:50 AM, $75 + $60 transport (4+ people: $85)](https://excursionspuntacana.net/saona-island-from-dreams-macao.html)
+- [Isla Saona desde Dreams Macao: recogida 6:50 AM, $75 + $60 de transporte (4 o más personas: $85)](https://excursionspuntacana.net/es/isla-saona-desde-dreams-macao.html)
 - [Saona Island from Majestic Colonial: pickup 7:05 AM, $75](https://excursionspuntacana.net/saona-island-from-majestic-colonial.html)
 - [Isla Saona desde Majestic Colonial: recogida 7:05 AM, $75](https://excursionspuntacana.net/es/isla-saona-desde-majestic-colonial.html)
 - [Saona Island from Occidental Caribe: pickup 7:15 AM at the main gate, $75](https://excursionspuntacana.net/saona-island-from-occidental-caribe-bavaro.html)
