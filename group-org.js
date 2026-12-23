@@ -8,7 +8,7 @@
   if (/^2027-02-1[78]$/.test(d || '')) $('#gp-share').href = 'group-party-boat-feb.html?d=' + d;
   $('#gp-share').textContent = 'https://excursionspuntacana.net/' + $('#gp-share').getAttribute('href');
   var DL = Date.parse('2026-12-24T03:59:00Z'), cdEl = $('#gp-cd');
-  var tick = function () { var ms = DL - Date.now(); if (ms <= 0) { cdEl.textContent = 'deadline passed'; return; }
+  var tick = function () { var ms = DL - Date.now(); if (ms <= 0) { cdEl.textContent = 'deadline reached · late bookings are still open while there is room'; return; }
     var dd = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4); cdEl.textContent = (dd ? dd + ' day' + (dd > 1 ? 's ' : ' ') : '') + h + ' h ' + m + ' min left'; };
   tick(); setInterval(tick, 30000);
   var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };

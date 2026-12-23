@@ -6,7 +6,7 @@
   var $ = function (s) { return document.querySelector(s); };
   /* Plazo real del grupo (Carlos 9-dic): 2 semanas para que todos paguen y coordinar las 3 recogidas. */
   var DL = Date.parse('2026-12-24T03:59:00Z'), cdEl = $('#gp-cd');
-  var tick = function () { if (!cdEl) return; var ms = DL - Date.now(); if (ms <= 0) { cdEl.textContent = 'the deadline has passed. Message us on WhatsApp to check if there is still room.'; return; }
+  var tick = function () { if (!cdEl) return; var ms = DL - Date.now(); if (ms <= 0) { cdEl.textContent = 'Sarah\'s deadline has passed, but late bookings are still open while there is room on the boat. You can still book your spot below.'; return; }
     var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4); cdEl.textContent = (d ? d + ' day' + (d > 1 ? 's ' : ' ') : '') + h + ' h ' + m + ' min left'; };
   tick(); setInterval(tick, 30000);
   var f = $('#gp-form'); if (!f) return;
