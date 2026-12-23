@@ -28,7 +28,13 @@ LOTE = ['riu-republica', 'riu-palace-bavaro', 'barcelo-bavaro-palace', 'hard-roc
         'barcelo-bavaro-beach', 'impressive-punta-cana', 'riu-palace-punta-cana', 'occidental-punta-cana',
         'sunscape-coco-punta-cana', 'lopesan-serenity-bay', 'iberostar-dominicana', 'bavaro-princess',
         'catalonia-bavaro', 'riu-bambu', 'riu-palace-macao', 'ocean-blue-and-sand', 'majestic-elegance',
-        'royalton-punta-cana', 'vista-sol-punta-cana']
+        'royalton-punta-cana', 'vista-sol-punta-cana',
+        # 22-dic noche: 20 hoteles más de precio estándar (100 páginas; tope 150 por push). Falta lopesan-punta-cana: no tiene página de zona en estos idiomas
+        'caribe-deluxe-princess', 'punta-cana-princess', 'be-live-collection', 'catalonia-royal-bavaro',
+        'club-med-punta-cana', 'dreams-palm-beach', 'four-points-punta-cana', 'iberostar-punta-cana',
+        'iberostar-selection-bavaro', 'lopesan-caoba-lagoon', 'lopesan-splash-cove',
+        'majestic-mirage', 'natura-park', 'radisson-blu-punta-cana', 'riu-naiboa', 'serenade-punta-cana',
+        'the-westin-puntacana', 'tortuga-bay', 'vik-arena-blanca', 'whala-bavaro']
 
 # {n} hotel, {a} zona, {t} hora, {p} adulto, {k} niño, {sp} " (punto)", {spb} " (punto: <b>…</b>)", {mac} nota Macao, {cf} "punto exacto por WhatsApp"
 T = {
