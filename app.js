@@ -1461,6 +1461,21 @@
     tr.style.cursor = 'pointer';
     tr.addEventListener('click', function (e) { if (e.target.closest('a,button,summary')) return; ev('deadtap_tblrow'); window.location.href = dest; }); });
 
+  // Clarity 23-dic (saona-island-from-bavaro-princess, ChatGPT): clics muertos en 2 de 4 sesiones. En las 355 páginas
+  // "Saona desde tu hotel" (7 idiomas) la tabla Hotel · Recogida · Hora · Precio no tenía ningún enlace: tocar "7:30 AM" o
+  // "lobby" no hacía nada. Ahora cada fila lleva al mismo destino que el botón de arriba (reserva con el hotel ya puesto).
+  // Prueba: tools/check_tabla_hotel_23dic.js. Medir 30-dic: evento deadtap_hoteltbl y clics muertos en esas páginas.
+  (function () {
+    var art = $('article[data-hotel-exacto]'), cta = $('.top-cta a.btn[href]');
+    if (!art || !cta) return;
+    var dest = cta.getAttribute('href') || '';
+    if (!/^[a-z0-9\/._%-]+\.html(\?[^#]*)?(#[a-z0-9_-]+)?$/i.test(dest)) return;
+    $$('.art-tbl', art).forEach(function (tb) {
+      if ($('a[href],button,input,select', tb)) return;
+      $$('tr', tb).forEach(function (tr) {
+        tr.style.cursor = 'pointer';
+        tr.addEventListener('click', function () { ev('deadtap_hoteltbl'); window.location.href = dest; }); }); }); })();
+
   // pagó: Sofia deja de recordarle la reserva a medias
   if (/thanks\.html$/.test(location.pathname)) { try { localStorage.setItem('sf_paid', String(Date.now())); } catch (err) {} }
   // página de gracias: "¿Cómo nos encontraste?" (un toque, una vez). Va a Clarity y a la pestaña "Clics WhatsApp" del Sheet (boton = "encuesta: ...").
