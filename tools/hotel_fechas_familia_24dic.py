@@ -29,7 +29,7 @@ T.update({
     'pl': dict(line='Wycieczka na wyspę Saona odbywa się codziennie <b>oprócz 25 grudnia 2026 i 1 stycznia 2027</b>. Nie trzeba wcześniej pytać: kalendarz pokazuje tylko dni, w które płyniemy, a bilet przychodzi e-mailem i na WhatsApp zaraz po płatności.',
                faq=' Wycieczka na wyspę Saona nie odbywa się 25 grudnia 2026 ani 1 stycznia 2027.'),
 })
-IDIOMAS = ['fr', 'de']
+IDIOMAS = ['fr', 'de', 'pt', 'it', 'pl']
 # ChatGPT mandaba a preguntar por WhatsApp "si hay cupo" antes de pagar (24-dic). Party Boat y Catalina: se paga en línea sin consultar.
 NOASK = {
     'party-boat.html': 'No need to ask first: the calendar only shows the dates we run. Pick your date, pay online until 10:00 PM the night before, and your ticket arrives by email and WhatsApp right after you pay.',
