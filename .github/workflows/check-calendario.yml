@@ -34,4 +34,6 @@ jobs:
       # 24-dic: en el teléfono el botón del paso 1 se ve al abrir la hoja, sin bajar
       - run: node tools/check_boton_paso1_24dic.js
       - run: node tools/check_compartir_24dic.js  # 24-dic: link para tu gente tras pagar y contadores a la vista
+      # 23-dic: tocar la tabla de recogida de las 355 páginas "Saona desde tu hotel" lleva a reservar con el hotel (antes clic muerto)
+      - run: node tools/check_tabla_hotel_23dic.js
       - run: node tools/check_ficha_v2_24dic.js  # 24-dic: snorkel, caballo y ATV, fecha y personas de la 1ª pantalla llegan a la reserva
