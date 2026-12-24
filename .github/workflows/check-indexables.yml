@@ -58,4 +58,5 @@ jobs:
       - run: python3 tools/enlaces_hoteles_portada_23dic.py --check
       # 23-dic: precio por zona (snorkel/party boat $75, Saona Uvero $90) en las páginas de hotel = lo que cobra el checkout
       - run: python3 tools/precio_hoteles_lejanos_23dic.py --check
+      - run: python3 tools/uvero_saona_90_tablas_23dic.py --check  # 23-dic: Saona desde Uvero $90 (2–3 pers.) en todas las filas
       - run: python3 tools/check_indexnow_solo_cambios.py
