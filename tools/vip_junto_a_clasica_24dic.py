@@ -20,8 +20,8 @@ SECOND = {
     'es/thanks.html': '<li data-2t="1"><a href="party-boat.html">Party boat hip hop</a> (solo adultos 18+): catamarán, open bar y baño en el mar, $65 por adulto.</li>'
                       '<li data-2t="1"><a href="snorkeling-punta-cana.html">Snorkel</a>: arrecife y piscina natural en 3 horas, $65 por adulto, $32.50 niños de 2 a 12 (barco familiar a las 12 PM).</li>',
 }
-FAR = {'thanks.html': ' From Uvero Alto, Cap Cana and Macao these two are $75 per adult and $37.50 per child.',
-       'es/thanks.html': ' Desde Uvero Alto, Cap Cana y Macao estos dos cuestan $75 por adulto y $37.50 por niño.'}
+FAR = {'thanks.html': ' From Uvero Alto, Cap Cana and Macao the party boat and snorkeling are $75 per adult; snorkeling, $37.50 kids.',
+       'es/thanks.html': ' Desde Uvero Alto, Cap Cana y Macao el party boat y el snorkel cuestan $75 por adulto; snorkel niños, $37.50.'}
 OLD = re.compile(r'<!--vipalt-->.*?<!--/vipalt-->', re.S)
 HOTEL = re.compile(r'href="saona-island\.html\?hotel=([^"#&]+)[^"]*#bk-side"')
 
@@ -36,7 +36,7 @@ def page(s, lang):
     return s[:i] + block + s[i:], 1
 
 def thanks(s, f):
-    s = re.sub(r'<li data-2t="1">.*?</li>', '', s).replace(f'<p data-2t="1">{FAR[f].strip()}</p>', '')
+    s = re.sub(r'<li data-2t="1">.*?</li>|<p data-2t="1">.*?</p>', '', s)
     k = s.index('<ul><li><a href="catalina-island.html">') + 4
     s = s[:k] + SECOND[f] + s[k:]
     e = s.index('</ul>', k) + 5
