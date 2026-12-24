@@ -11,7 +11,10 @@ from urllib.parse import quote
 R = pathlib.Path(__file__).resolve().parent.parent
 D = 'https://excursionspuntacana.net/'
 HOTELS = ['lopesan-serenity-bay', 'lopesan-costa-bavaro', 'barcelo-bavaro-palace', 'majestic-colonial', 'riu-republica', 'riu-palace-bavaro', 'occidental-caribe',
-          'occidental-punta-cana', 'royalton-bavaro', 'catalonia-bavaro', 'hard-rock-punta-cana', 'dreams-macao', 'excellence-punta-cana']
+          'occidental-punta-cana', 'royalton-bavaro', 'catalonia-bavaro', 'hard-rock-punta-cana', 'dreams-macao', 'excellence-punta-cana',
+          # 2ª tanda (24-dic, tarde)
+          'barcelo-bavaro-beach', 'bahia-principe', 'dreams-royal-beach', 'grand-palladium', 'iberostar-dominicana', 'iberostar-punta-cana', 'iberostar-selection-bavaro', 'impressive-punta-cana', 'majestic-elegance',
+          'majestic-mirage', 'melia-caribe-beach', 'riu-bambu', 'riu-palace-macao', 'riu-palace-punta-cana', 'royalton-punta-cana', 'royalton-splash-punta-cana', 'serenade-punta-cana', 'live-aqua-punta-cana']
 ZONAS = ['bavaro', 'cabeza-de-toro', 'uvero-alto', 'macao']
 LEJOS = {'uvero-alto', 'macao'}
 TOUR = {'snk': {'slug': 'snorkeling-punta-cana.html', 'zona': {'en': 'snorkeling-from-{}-hotels.html', 'es': 'es/snorkel-desde-hoteles-de-{}.html'}, 'out': {'en': 'snorkeling-from-{}.html', 'es': 'es/snorkel-desde-{}.html'}},
@@ -83,6 +86,8 @@ def texts(t, l, h, z, hs, pt, slug):
             n3='Un día completo en una isla más tranquila, frente a La Romana, con agua clara y calmada y un arrecife cerca de la orilla. Vas en barco con open bar a bordo y almuerzas en la playa. Lleva traje de baño, toalla y protector solar.',
             faq=[(f'¿A qué hora recogen en {h} para Isla Catalina?', f'A eso de las {a}. La hora exacta se confirma el día antes por WhatsApp.'), (f'¿Cuánto cuesta Isla Catalina desde {h}?', f'{P} por adulto, {K} por niño de 5 a 8 años y gratis de 0 a 4. Incluye recogida, barco, almuerzo y open bar.'),
                  ('¿Catalina o Saona?', 'Catalina es más tranquila y tiene un arrecife cerca de la orilla: elígela por el agua calmada y el snorkel. Saona tiene la piscina natural con estrellas de mar y una playa más larga.'), man, can])
+    if len(com['title']) > 70: com['title'] = com['title'].replace('Family snorkeling', 'Snorkeling')
+    if len(com['desc']) > 170: com['desc'] = com['desc'].replace(' Free cancellation 24 h.', '').replace(' Cancelas gratis 24 h.', '')
     ed = ('kids 2–12' if en else 'niños de 2 a 12') if t == 'snk' else ('kids 5–8' if en else 'niños de 5 a 8')
     com.update(gh=('Group', 'Total') if en else ('Grupo', 'Total'), gr=[('2 adults' if en else '2 adultos', dos), (f'2 adults + 2 {ed}' if en else f'2 adultos + 2 {ed}', fam), ('4 adults' if en else '4 adultos', usd(4 * p))])
     com.update(fh='Ready to go?' if en else '¿Listo para salir?', fp='Pick your date and pay by card. Free cancellation up to 24 hours before.' if en else 'Elige tu fecha y paga con tarjeta. Cancelas gratis hasta 24 horas antes.', wa='Ask on WhatsApp' if en else 'Preguntar por WhatsApp')
