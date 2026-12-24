@@ -33,3 +33,4 @@ jobs:
       - run: (python3 -m http.server 8765 >/dev/null 2>&1 &) ; sleep 2; node tools/check_salidas_y_buggy_23dic.js
       # 24-dic: en el teléfono el botón del paso 1 se ve al abrir la hoja, sin bajar
       - run: node tools/check_boton_paso1_24dic.js
+      - run: node tools/check_compartir_24dic.js  # 24-dic: link para tu gente tras pagar y contadores a la vista
