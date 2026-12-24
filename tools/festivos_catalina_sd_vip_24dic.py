@@ -5,10 +5,10 @@ Uso: python3 tools/festivos_catalina_sd_vip_24dic.py [--check]"""
 import pathlib, re, sys
 R = pathlib.Path(__file__).resolve().parent.parent
 N = {  # nombre con artículo, como sujeto
-    'en': ('The Catalina Island tour', 'The Santo Domingo tour', 'Saona VIP'), 'es': ('La excursión a Isla Catalina', 'El tour de Santo Domingo', 'La Saona VIP'),
-    'fr': ('L’excursion à l’île Catalina', 'La visite de Saint-Domingue'), 'pt': ('O passeio à Ilha Catalina', 'O passeio a Santo Domingo'),
-    'de': ('Der Ausflug zur Insel Catalina', 'Der Ausflug nach Santo Domingo'), 'it': ('L’escursione all’isola Catalina', 'Il tour di Santo Domingo'),
-    'pl': ('Wycieczka na wyspę Catalina', 'Wycieczka do Santo Domingo')}
+    'en': ('The Catalina Island tour', 'The Santo Domingo tour', 'Saona VIP', 'The buggy tour', 'The ATV tour'), 'es': ('La excursión a Isla Catalina', 'El tour de Santo Domingo', 'La Saona VIP', 'El tour en buggy', 'El tour en ATV'),
+    'fr': ('L’excursion à l’île Catalina', 'La visite de Saint-Domingue', '', 'L’excursion en buggy', 'L’excursion en quad'), 'pt': ('O passeio à Ilha Catalina', 'O passeio a Santo Domingo', '', 'O passeio de buggy', 'O passeio de quadriciclo'),
+    'de': ('Der Ausflug zur Insel Catalina', 'Der Ausflug nach Santo Domingo', '', 'Die Buggy-Tour', 'Die Quad-Tour'), 'it': ('L’escursione all’isola Catalina', 'Il tour di Santo Domingo', '', 'Il tour in buggy', 'Il tour in quad'),
+    'pl': ('Wycieczka na wyspę Catalina', 'Wycieczka do Santo Domingo', '', 'Wycieczka buggy', 'Wycieczka quadem')}
 T = {'en': '{} <b>does not run on December 25, 2026 or January 1, 2027</b>. The calendar only shows the dates we run.',
      'es': '{} <b>no sale el 25 de diciembre de 2026 ni el 1 de enero de 2027</b>. El calendario solo muestra los días que salimos.',
      'fr': '{} <b>n’a pas lieu le 25 décembre 2026 ni le 1er janvier 2027</b>. Le calendrier ne montre que les jours où nous partons.',
@@ -17,6 +17,7 @@ T = {'en': '{} <b>does not run on December 25, 2026 or January 1, 2027</b>. The 
      'it': '{} <b>non si effettua il 25 dicembre 2026 né il 1º gennaio 2027</b>. Il calendario mostra solo i giorni in cui partiamo.',
      'pl': '{} <b>nie odbywa się 25 grudnia 2026 ani 1 stycznia 2027</b>. Kalendarz pokazuje tylko dni, w które jeździmy.'}
 CAT = re.compile(r'^(catalina-island|isla-catalina)(\.html$|-)'); SD = re.compile(r'^santo-domingo(\.html$|-)'); VIP = re.compile(r'^saona-vip\.html$')
+BUG = re.compile(r'^(dune-)?buggy(\.html$|-(from|desde|punta-cana-pr))'); ATV = re.compile(r'^atv\.html$')  # Carlos 24-dic: buggy y ATV tampoco
 
 
 def page(s, txt):
@@ -32,7 +33,7 @@ def files():
     for l in T:
         for p in sorted((R if l == 'en' else R / l).glob('*.html')):
             if re.search(r'(-dates|-fechas)\.html$', p.name): continue  # páginas de fechas: ya lo dicen día por día
-            i = 0 if CAT.match(p.name) else 1 if SD.match(p.name) else 2 if VIP.match(p.name) else None
+            i = 0 if CAT.match(p.name) else 1 if SD.match(p.name) else 2 if VIP.match(p.name) else 3 if BUG.match(p.name) else 4 if ATV.match(p.name) else None
             if i is None: continue
             s = p.read_text(encoding='utf-8')
             if 'http-equiv="refresh"' not in s: yield p, s, T[l].format(N[l][i])
@@ -48,4 +49,4 @@ if __name__ == '__main__':
             else: p.write_text(t, encoding='utf-8')
     if n < 70: bad.append(f'solo {n} páginas')
     if bad: sys.exit('\n'.join(bad[:20]) + f'\nFALLA ({len(bad)})')
-    print(f'OK Catalina, Santo Domingo y VIP: {n} páginas dicen los dos días sin salida' + ('' if chk else f', cambiadas {ch}'))
+    print(f'OK Catalina, Santo Domingo, VIP, buggy y ATV: {n} páginas dicen los dos días sin salida' + ('' if chk else f', cambiadas {ch}'))
