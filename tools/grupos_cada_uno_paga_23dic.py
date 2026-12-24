@@ -78,6 +78,7 @@ def build():
            + '</tbody></table></div><p>Dates from each university calendar, checked on December 23, 2026. Other schools: check your own calendar.</p>')
     s = s.replace('<h2>How it works for your group</h2>', tbl + '<h2>How it works for your group</h2>', 1)
     s = s.replace('<h2>More for groups</h2><ul class="art-links">', '<h2>More for groups</h2><ul class="art-links"><li><a href="%s">Spring break party boat for college groups</a></li>' % SRC, 1)
+    s = s.replace(' Tips are not included.', '')  # regla 14-dic: no mencionar propinas
     return s.replace('Prices checked on December 9, 2026.', 'Prices checked on December 23, 2026.')
 
 LINK = '<li><a href="%s">Reading week 2027 party boat for student groups</a></li>' % NEW
