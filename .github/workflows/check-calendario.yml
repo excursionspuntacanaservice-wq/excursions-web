@@ -27,3 +27,5 @@ jobs:
       - run: node tools/check_estrellas_hoja_20dic.js
       # 23-dic: páginas de hotel en el móvil: "Mañana / Pasado mañana / Otra fecha" dentro de la primera pantalla (antes a 820–1.030 px)
       - run: node tools/check_fechas_primera_pantalla_23dic.js
+      # 23-dic: paso 2 con el hotel antes que el correo y la hora de recogida al escribirlo
+      - run: (python3 -m http.server 8765 >/dev/null 2>&1 &) ; sleep 2; node tools/check_paso2_hotel_23dic.js
