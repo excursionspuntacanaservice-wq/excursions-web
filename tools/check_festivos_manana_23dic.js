@@ -41,7 +41,7 @@ const PAGES = ['saona-island-from-riu-republica.html', 'es/isla-saona-desde-riu-
     if (q.includes(day) !== ok) errs.push(`${now} ${u}: ${day} ${ok ? 'no se ofrece' : 'se ofrece'} (${q.join(', ')})`);
     await ctx.close();
   }));
-  if (!require('fs').readFileSync('app.js', 'utf8').includes("var HOOK = 'https://hook.us2.make.com/v91cuepjjq7p036qk5wfel3ow2j3secn'")) errs.push('app.js no usa el checkout v8 (Saona mismo día 12–4 AM)');
+  if (!require('fs').readFileSync('app.js', 'utf8').includes("var HOOK = 'https://hook.us2.make.com/cioa7xnectrh97vv7st76lsujgdks511'")) errs.push('app.js no usa el checkout v9 (Saona mismo día 12–4 AM)');
   await b.close(); if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
   console.log('OK Saona 25-dic y 1-ene: fechas y "mañana" correctos');
 })();
