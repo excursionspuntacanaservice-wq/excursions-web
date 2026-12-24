@@ -47,8 +47,9 @@
   // Proveedor de Saona 12-dic-2026: la Saona no sale el 25 de diciembre ni el 1 de enero.
   function saonaOff(d) { return (d.getMonth() === 11 && d.getDate() === 25) || (d.getMonth() === 0 && d.getDate() === 1); }
   // Días en que un tour no sale: Saona clásica y caballo 25-dic y 1-ene (Carlos 23-dic); Party Boat 1-ene.
+  // 24-dic: Catalina y Santo Domingo, esos dos días cerrados por precaución (sin confirmar si salen; ningún texto dice que no salen).
   // t = data-tour + data-slug o el href de la página. Los demás tours: sin dato, no se bloquean. Prueba: tools/check_festivos_manana_23dic.js
-  function noSale(t, d) { t = String(t || ''); return saonaOff(d) && (isSaona(t) || /horse|caballo/i.test(t) || (/party.?boat/i.test(t) && d.getMonth() === 0)); }
+  function noSale(t, d) { t = String(t || ''); return saonaOff(d) && (isSaona(t) || /horse|caballo/i.test(t) || /catalina|santo.?domingo/i.test(t) || (/party.?boat/i.test(t) && d.getMonth() === 0)); }
   function tourOf(el) { var x = el && el.closest ? el.closest('[data-tour]') : null; if (!x) x = document.querySelector('form.bk[data-tour]'); /* tarjeta rápida .qk del móvil: sin data-tour propio → el tour de la página */ return x ? (x.getAttribute('data-tour') || '') + ' ' + (x.getAttribute('data-slug') || '') : ''; }
   function firstDay(t) { var rd = new Date(Date.now() - 4 * 3600 * 1000), h = rd.getUTCHours();
     return new Date(rd.getUTCFullYear(), rd.getUTCMonth(), rd.getUTCDate() + (isSaona(t) ? (h < SAONA_H ? 0 : 1) : (h >= CUTOFF_H ? 2 : 1))); }
