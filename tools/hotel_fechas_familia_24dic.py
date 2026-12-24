@@ -16,6 +16,20 @@ T = {
                kids='<tr><th scope="row">Niños</th>', fam='<tr data-fam="1"><th scope="row">Ejemplo de familia</th><td>2 adultos + niños de 6 y 10 años: $262.50 en total</td></tr>',
                desk='<p data-desk="1">¿Te dieron un precio en el tour desk del hotel? <a href="isla-saona-tour-desk-hotel-o-directo.html">Compara qué incluye cada uno</a>.</p>'),
 }
+# Otros idiomas: solo los días sin salida (línea y primera respuesta). Se activan por tandas en IDIOMAS para no pasar de 150 páginas cambiadas por publicación (IndexNow).
+T.update({
+    'fr': dict(line='L’île Saona part tous les jours <b>sauf le 25 décembre 2026 et le 1er janvier 2027</b>. Pas besoin de demander avant : le calendrier ne montre que les jours où nous partons, et le billet arrive par e-mail et WhatsApp juste après le paiement.',
+               faq=' L’île Saona ne part pas le 25 décembre 2026 ni le 1er janvier 2027.'),
+    'de': dict(line='Die Insel Saona fährt täglich <b>außer am 25. Dezember 2026 und am 1. Januar 2027</b>. Vorher fragen ist nicht nötig: Der Kalender zeigt nur Tage, an denen wir fahren, und das Ticket kommt direkt nach der Zahlung per E-Mail und WhatsApp.',
+               faq=' Am 25. Dezember 2026 und am 1. Januar 2027 findet der Saona-Ausflug nicht statt.'),
+    'pt': dict(line='A Ilha Saona sai todos os dias <b>exceto em 25 de dezembro de 2026 e 1º de janeiro de 2027</b>. Não precisa perguntar antes: o calendário só mostra os dias em que saímos, e o ingresso chega por e-mail e WhatsApp logo após o pagamento.',
+               faq=' A Ilha Saona não sai em 25 de dezembro de 2026 nem em 1º de janeiro de 2027.'),
+    'it': dict(line='L’isola Saona parte tutti i giorni <b>tranne il 25 dicembre 2026 e il 1º gennaio 2027</b>. Non serve chiedere prima: il calendario mostra solo i giorni in cui partiamo e il biglietto arriva via e-mail e WhatsApp subito dopo il pagamento.',
+               faq=' L’isola Saona non parte il 25 dicembre 2026 né il 1º gennaio 2027.'),
+    'pl': dict(line='Wycieczka na wyspę Saona odbywa się codziennie <b>oprócz 25 grudnia 2026 i 1 stycznia 2027</b>. Nie trzeba wcześniej pytać: kalendarz pokazuje tylko dni, w które płyniemy, a bilet przychodzi e-mailem i na WhatsApp zaraz po płatności.',
+               faq=' Wycieczka na wyspę Saona nie odbywa się 25 grudnia 2026 ani 1 stycznia 2027.'),
+})
+IDIOMAS = ['fr', 'de']
 # ChatGPT mandaba a preguntar por WhatsApp "si hay cupo" antes de pagar (24-dic). Party Boat y Catalina: se paga en línea sin consultar.
 NOASK = {
     'party-boat.html': 'No need to ask first: the calendar only shows the dates we run. Pick your date, pay online until 10:00 PM the night before, and your ticket arrives by email and WhatsApp right after you pay.',
@@ -42,6 +56,7 @@ def page(s, lang):
     a = json.dumps(q, ensure_ascii=False)[1:-1]
     assert m.group(2).count(a) == 1, 'respuesta del schema no única'
     s = s[:m.start(2)] + m.group(2).replace(a, a + t['faq']) + s[m.end(2):]
+    if 'desk' not in t: return s
     # 3) familia
     if NORMAL.search(s):
         k = s.index('</tr>', s.index(t['kids'])) + 5
@@ -58,7 +73,7 @@ def noask(s, txt):
 
 
 def files():
-    for lang, d in (('en', R), ('es', R / 'es')):
+    for lang, d in [('en', R), ('es', R / 'es')] + [(l, R / l) for l in IDIOMAS]:
         for p in sorted(d.glob('*.html')):
             s = p.read_text(encoding='utf-8')
             if 'data-hotel-exacto="1"' in s: yield lang, p, s
@@ -79,6 +94,6 @@ if __name__ == '__main__':
             else: p.write_text(t, encoding='utf-8')
     ll = (R / 'llms.txt').read_text(encoding='utf-8')
     if '- No need to ask for availability first' not in ll or '- No hace falta preguntar antes si hay cupo' not in ll: bad.append('llms.txt: falta "no hace falta preguntar antes"')
-    if n < 130: bad.append(f'solo {n} páginas de hotel exacto')
+    if n < 142 + 45 * len(IDIOMAS): bad.append(f'solo {n} páginas de hotel exacto')
     if bad: sys.exit('\n'.join(bad[:20]) + f'\nFALLA ({len(bad)})')
     print(f'OK fechas sin salida en {n} páginas de hotel' + ('' if chk else f', cambiadas {ch}'))
