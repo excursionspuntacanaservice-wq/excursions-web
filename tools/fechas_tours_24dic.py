@@ -4,7 +4,7 @@
 Dato: el calendario lo pinta app.js y un robot no ve ninguna fecha; ChatGPT recomendó rivales más caros solo porque su fecha estaba escrita (23-dic).
 Los días salen de la misma regla que el calendario (noSale de app.js, Samaná sin domingos, barco de 11:30 lun/mié/vie); lo compara tools/check_fechas_tours_24dic.js.
 Lista larga (hasta HASTA) en vez de cambio diario: no gasta avisos a Bing y sigue siendo cierta; app.js esconde los días que ya pasaron.
-1-ene en snorkel, buggy/ATV y Samaná: sin confirmación escrita, la página pide consultarlo.
+Buggy/ATV: ni 25-dic ni 1-ene (Carlos 24-dic). 1-ene en snorkel y Samaná: sin confirmación escrita, la página pide consultarlo.
 Medir 7-ene: citas de ChatGPT en preguntas con fecha (base 0).
 Renovar: subir HASTA y correr sin argumentos. Uso: python3 tools/fechas_tours_24dic.py [--check]"""
 import datetime as dt, html, json, pathlib, re, sys
@@ -33,7 +33,7 @@ T = {
  'horseback-riding': dict(f=('horseback-riding-punta-cana-dates.html', 'es/paseo-a-caballo-punta-cana-fechas.html'), n=('Horseback riding', 'Paseo a caballo'), p=('$75 per adult', '$75 por adulto'), k=('$37.50 for kids 2–12', '$37.50 niños de 2 a 12 años'),
     s={'en': 'Morning, afternoon and sunset (4:00–6:00 PM) rides', 'es': 'Mañana, tarde y atardecer (4:00–6:00 PM)'}, no='25,1'),
  'buggy': dict(f=('buggy-atv-punta-cana-dates.html', 'es/buggy-atv-punta-cana-fechas.html'), n=('Dune buggy and ATV', 'Buggy y ATV'), p=('$80 single · $90 double, per vehicle', '$80 individual · $90 doble, por vehículo'), k=('family buggy $135 for 3 or $180 for 4', 'buggy familiar $135 para 3 o $180 para 4'),
-    s={'en': '9:00 AM, 12:00 PM and 3:00 PM', 'es': '9:00 AM, 12:00 PM y 3:00 PM'}, no='', duda=1),
+    s={'en': '9:00 AM, 12:00 PM and 3:00 PM', 'es': '9:00 AM, 12:00 PM y 3:00 PM'}, no='25,1'),
  'samana': dict(f=('samana-tour-dates.html', 'es/tour-samana-fechas.html'), n=('Samaná and Cayo Levantado', 'Samaná y Cayo Levantado'), p=('$110 per adult', '$110 por adulto'), k=('$55 for kids 5–8', '$55 niños de 5 a 8 años'), s={'en': 'Early morning pickup', 'es': 'Recogida temprano'}, no='', duda=1, dom=1, wa=1),
 }
 ZONA = {'en': 'Hotels in Uvero Alto, Macao and Cap Cana have their own price; you see your exact total before paying.', 'es': 'Los hoteles de Uvero Alto, Macao y Cap Cana tienen su propio precio; ves tu total exacto antes de pagar.'}
@@ -74,6 +74,7 @@ def texto(slug, l):
     faq = [(f'Which days {"do" if pl else "does"} {n} run?' if en else f'¿Qué días {"salen" if pl else "sale"} {n}?', r + (f' It costs {p} with hotel pickup.' if en else f' Cuesta {p}, con recogida en el hotel.'))]
     if t.get('duda'): d1 = 'We have not confirmed January 1, 2027 yet. Message us on WhatsApp before booking that day.' if en else 'El 1 de enero de 2027 todavía no está confirmado. Escríbenos por WhatsApp antes de reservar ese día.'
     else: d1 = (f'No. {n} does not run on January 1, 2027. It runs on December 31, 2026 and again from January 2, 2027.' if en else f'No. {n} no sale el 1 de enero de 2027. Sale el 31 de diciembre de 2026 y otra vez desde el 2 de enero de 2027.')
+    if pl: d1 = d1.replace('does not run', 'do not run').replace('It runs on', 'They run on').replace('no sale el', 'no salen el').replace('Sale el', 'Salen el')
     if slug == 'santo-domingo': faq.append(('What does the tour visit?', 'Los Tres Ojos is the first stop (you see it, no swimming), then the Colonial Zone. On Mondays it is the panoramic version.') if en else ('¿Qué se visita?', 'Los Tres Ojos es la primera parada (se ve, sin baño) y después la Zona Colonial. Los lunes es la versión panorámica.'))
     faq.append((f'{"Do" if pl else "Does"} {n} run on January 1?' if en else f'¿{n} {"salen" if pl else "sale"} el 1 de enero?', d1))
     if t.get('wa'): faq.append(('How do I book a date?', 'Message us on WhatsApp with your date, hotel and number of people. You pay by card on Stripe before the tour.') if en else ('¿Cómo reservo una fecha?', 'Escríbenos por WhatsApp con la fecha, el hotel y cuántos van. Pagas con tarjeta en Stripe antes del tour.'))

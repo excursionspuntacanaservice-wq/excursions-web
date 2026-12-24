@@ -9,6 +9,8 @@ import html, importlib.util, json, pathlib, re, sys
 from urllib.parse import quote
 R = pathlib.Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location('rb', R / 'tools/recogidas_buggy_24dic.py'); rb = importlib.util.module_from_spec(spec); spec.loader.exec_module(rb)
+spec = importlib.util.spec_from_file_location('fe', R / 'tools/festivos_catalina_sd_vip_24dic.py'); fe = importlib.util.module_from_spec(spec); spec.loader.exec_module(fe)
+FT, FN = fe.T, fe.N  # frase "no sale 25-dic ni 1-ene"
 D = 'https://excursionspuntacana.net/'
 HOTELS = ['riu-republica', 'riu-palace-bavaro', 'riu-palace-punta-cana', 'riu-palace-macao', 'riu-bambu', 'barcelo-bavaro-palace', 'barcelo-bavaro-beach', 'lopesan-costa-bavaro',
           'majestic-colonial', 'majestic-elegance', 'majestic-mirage', 'royalton-bavaro', 'royalton-punta-cana', 'royalton-splash-punta-cana', 'occidental-caribe', 'occidental-punta-cana',
@@ -101,6 +103,7 @@ def page(slug, l, nom):
     sec = lambda t, b: f'<h2>{e(t)}</h2>{b}'
     main = (f'<main id="main"><article class="art"><div class="wrap narrow"><nav class="art-crumb" aria-label="Breadcrumb"><a href="index.html">{x["home"]}</a><span aria-hidden="true">/</span><a href="buggy.html">Buggy</a><span aria-hidden="true">/</span><span>{e(h)}</span></nav>'
         f'<p class="kick">{e(x["kick"])}</p><h1>{e(x["h1"])}</h1><p class="intro big">{x["intro"]}</p><p class="top-cta"><a class="btn btn-sea btn-lg" href="{bk("buggy")}">{e(x["cta"])}</a></p>'
+        f'<p class="fest" data-fest="24">{FT[l].format(FN[l][3])}</p>'
         + sec(x['t1'], table(x['th'], x['tr']) + f'<p>{e(x["n1"])}</p>') + sec(x['t2'], table(x['gh'], x['gr']) + f'<p>{e(x["n2"])}</p>') + sec(x['t3'], f'<p>{e(x["n3"])}</p>')
         + sec(x['t4'], f'<p>{e(x["n4"])} <a href="{bk("atv")}">{e(x["cta2"])}</a></p>')
         + sec(x['fq'], '<div class="faq">' + ''.join(f'<details><summary>{e(q)}</summary><p>{e(r)}</p></details>' for q, r in x['faq']) + '</div>')
