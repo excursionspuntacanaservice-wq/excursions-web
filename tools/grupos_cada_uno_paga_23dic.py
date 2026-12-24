@@ -48,6 +48,8 @@ D = 'Reading week in Punta Cana with friends? Party boat for student groups: $65
 FAQ_NEW = [
   ('When is reading week 2027 in Canada?', 'Most universities in Ontario are off February 15 to 19, 2027 (Waterloo lists February 13 to 21). McGill is off March 1 to 5 and Concordia March 1 to 7. Check your own school calendar before you book.'),
   ('Do I have to collect the money from my friends?', 'No. For groups of 30 or more we set up a private page for your group. You share one link, each person pays their own spot by card and gets their own ticket, and you see who has booked.'),
+  ('Does the organizer get anything?', 'Yes. For every 20 people in your group who pay, one spot is free for the organizer. It applies to group bookings with a private group page.'),
+  ('Do you pick up student groups at Riu Republica, Occidental Caribe and Occidental Punta Cana?', 'Yes, and also at Barcelo Bavaro Palace, Majestic Colonial and the other Bavaro and Punta Cana resorts. If your group is split, each resort gets its own pickup. The pickup point and time are confirmed before the trip.'),
   ('We do not know yet how many we are. Can we start now?', 'Yes. Send us your dates, your resorts and a rough number. People can book on the group page as they decide, while there is space on the boat.')]
 def build():
     s = (R / SRC).read_text(encoding='utf-8')
