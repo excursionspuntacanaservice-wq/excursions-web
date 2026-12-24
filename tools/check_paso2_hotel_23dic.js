@@ -1,5 +1,5 @@
 // Anti-regreso 23-dic: en el paso 2 de la reserva el hotel va antes que el correo, la caja verde dice que al escribir el hotel sale la
-// hora de recogida, y al escribirlo la hora aparece (antes: 47 de 57 personas se fueron del paso 2 sin tocar nada).
+// hora de recogida, y al escribirlo la hora aparece (el caballo al atardecer no tiene hora fija: sin aviso) (antes: 47 de 57 personas se fueron del paso 2 sin tocar nada).
 // Uso: python3 -m http.server 8765 (en la raíz) y node tools/check_paso2_hotel_23dic.js
 const { chromium, devices } = require('playwright');
 const PAGES = ['', 'es/', 'fr/', 'pt/', 'de/', 'it/', 'pl/'].map(l => l + 'saona-island.html').concat(['party-boat.html', 'es/horseback-riding.html', 'buggy.html', 'catalina-island.html']);
@@ -22,7 +22,7 @@ const PAGES = ['', 'es/', 'fr/', 'pt/', 'de/', 'it/', 'pl/'].map(l => l + 'saona
       if (!s) { errs.push(t + ': sin formulario de dos pasos'); continue; }
       if (!s.st2) errs.push(t + ': no llega al paso 2');
       if (!s.order) errs.push(t + ': el correo va antes que el hotel');
-      if (!s.tip) errs.push(t + ': falta "escribe tu hotel y ves tu hora"');
+      if (!s.tip && !/horseback/.test(u)) errs.push(t + ': falta "escribe tu hotel y ves tu hora"');
       if (/saona|party/.test(u) && !/\d{1,2}[:h ]*\d{2}/.test(s.time)) errs.push(t + ': no sale la hora de recogida al poner el hotel: "' + s.time + '"');
       if (/^(fr|pt|de|it|pl)\//.test(u) && /Type your hotel/.test(s.tip)) errs.push(t + ': aviso sin traducir');
       await p.close();
