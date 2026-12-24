@@ -27,7 +27,7 @@ H = [
  ('Meliá Caribe Beach', '7:45', '', ['melia caribe']),
  ('Paradisus Palma Real', '7:50', '', ['palma real']),
  ('ZEL Punta Cana', '7:50', '', ['zel punta cana', 'melia zel', 'zel']),
- ('Paradisus Grand Cana', '7:55', '', ['paradisus grand cana', 'paradisus gran cana', 'falcon']),
+ ('Paradisus Grand Cana', '7:55', '', ['paradisus grand cana', 'paradisus gran cana']),
  ('Lopesan', '8:05', 'M', ['lopesan']),
  ('Barceló Bávaro Beach', '8:15', '', ['barcelo bavaro beach', 'barcelo beach']),
  ('Barceló Bávaro Palace', '8:20', 'M', ['barcelo bavaro palace', 'barcelo palace']),
