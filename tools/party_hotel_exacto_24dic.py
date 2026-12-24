@@ -24,7 +24,7 @@ def rows(l):
 def texts(l, h, a, b, slug):
     if l == 'en': return dict(
         title=f'Party boat from {h}: pickup and price',
-        desc=f'Party boat with pickup at {h}: $65 per person, from $55 for groups of 30 or more. Pickup {a} or {b}. 18+. Free cancellation up to 24 hours before.',
+        desc=f'Party boat with pickup at {h}: $65 per person, from $55 for groups of 30+. Pickup {a} or {b}. 18+. Free cancellation up to 24 h before.',
         crumb=h, kick='Party boat · hotel pickup', h1=f'Party boat from {h}: pickup time and group price', cta='Book the party boat · $65', grp='Group price on WhatsApp',
         msg=f'Hi! Party boat group from {h}: people / date: ',
         intro=f'The hip hop party boat picks you up at <b>{h}</b> at about <b>{b}</b> for the 2:30 PM boat, or <b>{a}</b> for the 11:30 AM boat. It costs <b>$65 per person</b>, and <b>from $55 per person for groups of 30 or more</b>. Open bar of local drinks, music and a swim stop. <b>18+ only</b>. Free cancellation up to 24 hours before.',
@@ -38,10 +38,10 @@ def texts(l, h, a, b, slug):
              ('Can we cancel?', 'Yes, free cancellation up to 24 hours before, with a full refund.')],
         fq='Frequently asked questions', more='More information',
         links=[('punta-cana-reading-week-party-boat.html', 'Reading week 2027 party boat'), ('punta-cana-spring-break-party-boat.html', 'Spring break party boat'), ('punta-cana-party-boat-large-groups.html', 'Party boat for large groups'), (ZONE[l].format(slug), f'All tours from {h}'), ('party-boat-from-bavaro-hotels.html', 'Party boat pickup time at every Bávaro hotel')],
-        upd='Prices and times checked on December 24, 2026.', home='Home')
+        upd='Prices and times checked on December 24, 2026.', home='Home', fh='Ready for the party boat?', fp='Pick your date and pay by card. For 30 or more, ask for your group price.')
     return dict(
         title=f'Party boat desde {h}: recogida y precio',
-        desc=f'Party boat con recogida en {h}: $65 por persona, desde $55 en grupos de 30 o más. Recogida {a} o {b}. Solo 18+. Cancelas gratis hasta 24 h antes.',
+        desc=f'Party boat con recogida en {h}: $65 por persona, desde $55 en grupos de 30+. Recogida {a} o {b}. 18+. Cancelas gratis hasta 24 h antes.',
         crumb=h, kick='Party boat · recogida en el hotel', h1=f'Party boat desde {h}: hora de recogida y precio de grupo', cta='Reservar party boat · $65', grp='Precio de grupo por WhatsApp',
         msg=f'¡Hola! Grupo para el party boat desde {h}: personas / fecha: ',
         intro=f'El party boat te recoge en <b>{h}</b> a eso de la <b>{b}</b> para el barco de las 2:30 PM, o a las <b>{a}</b> para el de las 11:30 AM. Cuesta <b>$65 por persona</b>, y <b>desde $55 por persona en grupos de 30 o más</b>. Open bar de bebidas locales, música y parada para bañarse. <b>Solo mayores de 18</b>. Cancelas gratis hasta 24 horas antes.',
@@ -55,7 +55,7 @@ def texts(l, h, a, b, slug):
              ('¿Podemos cancelar?', 'Sí, cancelación gratis hasta 24 horas antes, con reembolso completo.')],
         fq='Preguntas frecuentes', more='Más información',
         links=[('spring-break-party-boat-punta-cana.html', 'Party boat de spring break'), ('party-boat-grupos-grandes-punta-cana.html', 'Party boat para grupos grandes'), (ZONE[l].format(slug), f'Todas las excursiones desde {h}'), ('party-boat-desde-hoteles-de-bavaro.html', 'Hora de recogida del party boat en cada hotel de Bávaro')],
-        upd='Precios y horas revisados el 24 de diciembre de 2026.', home='Inicio')
+        upd='Precios y horas revisados el 24 de diciembre de 2026.', home='Inicio', fh='¿Listo para el party boat?', fp='Elige tu fecha y paga con tarjeta. Si son 30 o más, pide el precio de tu grupo.')
 
 def table(th, tr):
     return '<div class="art-tbl"><table><thead><tr>' + ''.join(f'<th scope="col">{e(x)}</th>' for x in th) + '</tr></thead><tbody>' + ''.join('<tr><th scope="row">' + e(r[0]) + '</th>' + ''.join(f'<td>{e(x)}</td>' for x in r[1:]) + '</tr>' for r in tr) + '</tbody></table></div>'
@@ -84,7 +84,8 @@ def page(l, slug, data):
         f'<p class="kick">{e(t["kick"])}</p><h1>{e(t["h1"])}</h1><p class="intro big">{t["intro"]}</p><p class="top-cta">{btn}</p>'
         f'<h2>{e(t["t1"])}</h2>{table(t["th"], t["tr"])}<p>{t["n1"]}</p><h2>{e(t["t2"])}</h2>{table(t["gh"], t["gr"])}<p>{t["n2"]}</p><h2>{e(t["t3"])}</h2><p>{t["n3"]}</p>'
         f'<h2>{e(t["fq"])}</h2><div class="faq">' + ''.join(f'<details><summary>{e(q)}</summary><p>{e(x)}</p></details>' for q, x in t['faq']) + '</div>'
-        f'<p class="top-cta">{btn}</p><h2>{e(t["more"])}</h2><ul class="art-links">' + ''.join(f'<li><a href="{f}">{e(x)}</a></li>' for f, x in t['links']) + f'</ul><p class="art-upd">{e(t["upd"])}</p></div></article></main>')
+        f'<h2>{e(t["more"])}</h2><ul class="art-links">' + ''.join(f'<li><a href="{f}">{e(x)}</a></li>' for f, x in t['links']) + f'</ul><p class="art-upd">{e(t["upd"])}</p></div></article>'
+        f'<section class="final"><div class="wrap final-in"><div><h2>{e(t["fh"])}</h2><p>{e(t["fp"])}</p></div><div class="final-b"><a class="btn btn-sea btn-lg hero-cta" href="{book}">{e(t["cta"])}</a><a class="btn btn-wa btn-lg" href="{wa}" target="_blank" rel="noopener"><span>{e(t["grp"])}</span></a></div></div></section></main>')
     return out, head + '</head>' + pre + main + post, t
 
 A, Z = '<!--ph24-->', '<!--/ph24-->'
@@ -113,7 +114,7 @@ def want():
     s = read('llms.txt')
     if LLH in s: s = s[:s.index(LLH)] + s[s.index(LLE) + len(LLE):]
     ll = LLH + ''.join(f'- Party boat for a group of 40 from {data["en"][x][0]}: from 55 USD per person for 30 or more (65 USD per person for smaller groups), 18+, open bar of local drinks and hotel pickup included; pickup about {data["en"][x][2]} for the 2:30 PM boat. Each person can pay their own spot on a private group page: {D}{OUT["en"].format(x)}\n' for x in HOTELS) + LLE
-    n = '## Excursión a Isla Saona (día completo)'
+    n = '## Fechas festivas 2026–27'
     if s.count(n) != 1: sys.exit('MAL: llms.txt sin ancla')
     w['llms.txt'] = s.replace(n, ll + n)
     m = read('sitemap.xml')

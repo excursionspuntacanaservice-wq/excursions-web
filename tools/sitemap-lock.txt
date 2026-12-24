@@ -1653,3 +1653,13 @@ saona-island-hotel-tour-desk-or-direct.html
 es/isla-saona-tour-desk-hotel-o-directo.html
 fr/ile-saona-hotel-ou-reservation-directe.html
 punta-cana-reading-week-party-boat.html
+party-boat-from-riu-republica.html
+party-boat-from-occidental-caribe.html
+party-boat-from-occidental-punta-cana.html
+party-boat-from-barcelo-bavaro-palace.html
+party-boat-from-majestic-colonial.html
+es/party-boat-desde-riu-republica.html
+es/party-boat-desde-occidental-caribe.html
+es/party-boat-desde-occidental-punta-cana.html
+es/party-boat-desde-barcelo-bavaro-palace.html
+es/party-boat-desde-majestic-colonial.html
