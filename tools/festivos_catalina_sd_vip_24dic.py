@@ -31,6 +31,7 @@ def page(s, txt):
 def files():
     for l in T:
         for p in sorted((R if l == 'en' else R / l).glob('*.html')):
+            if re.search(r'(-dates|-fechas)\.html$', p.name): continue  # páginas de fechas: ya lo dicen día por día
             i = 0 if CAT.match(p.name) else 1 if SD.match(p.name) else 2 if VIP.match(p.name) else None
             if i is None: continue
             s = p.read_text(encoding='utf-8')

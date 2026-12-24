@@ -250,6 +250,9 @@ def main():
             m = re.search(r'id="pickup".*?<tbody>(.*?)</tbody>', s, re.S)
             n = s[:m.start(1)] + tabla(l) + s[m.end(1):]
             n = rangos(n, l)
+            # texto sobre la tabla: el mismo de Party Boat (Cap Cana ya tiene hora)
+            intro = re.search(r'id="pickup".*?<p class="intro">(.*?)</p>', lee(d + 'party-boat.html'), re.S).group(1)
+            n = re.sub(r'(id="pickup".*?<p class="intro">).*?(?=</p>)', lambda m: m.group(1) + intro, n, count=1, flags=re.S)
             pon(f, s, n)
         pat = 'es/buggy-desde-hoteles-de-*.html' if l == 'es' else d + 'dune-buggy-from-*-hotels.html'
         for f in sorted(glob.glob(pat)):

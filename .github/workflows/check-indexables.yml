@@ -74,3 +74,4 @@ jobs:
       - run: python3 tools/ficha_v2_24dic.py --check  # 24-dic: snorkel, caballo y ATV con precio y fecha arriba; precio de zona de snorkel y Party Boat
       - run: python3 tools/snorkel_catalina_hotel_24dic.py --check  # 24-dic: snorkel y Catalina por hotel exacto (13 hoteles, EN y ES), hora de las tablas y precio de zona
       - run: python3 tools/recogidas_buggy_24dic.py --check && node tools/check_recogidas_buggy_24dic.js  # 24-dic: hora de recogida de buggy y ATV por hotel, una sola tabla en toda la web
+      - run: python3 tools/fechas_tours_24dic.py --check && node tools/check_fechas_tours_24dic.js  # 24-dic: fechas de cada tour escritas en HTML, iguales al calendario
