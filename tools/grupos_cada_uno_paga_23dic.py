@@ -28,6 +28,13 @@ REP = {'en': [
      'Sí. Con 30 o más hacemos una página privada con el precio de tu grupo: cada persona elige su hotel, paga lo suyo con tarjeta y recibe su propio ticket, y el organizador ve quién ya reservó. En grupos más pequeños, cada uno puede reservar en línea a $65.'),
     ('No hay depósito ni efectivo. Una persona paga el total con tarjeta en la página segura de Stripe (Apple Pay y Google Pay funcionan) y los tickets llegan por correo y WhatsApp.', DEP['es']),
     ('No hay depósito ni efectivo. Un organizador paga el total con tarjeta en la página segura de Stripe (Apple Pay y Google Pay funcionan), o cada persona reserva su lugar en línea al precio público. Los tickets llegan por correo y WhatsApp.', DEP['es'])]}
+# Primera pantalla: la frase que cierra va arriba, junto al precio de grupo.
+TOP = {'en': [('Groups of <b>30 or more</b> get a <b>special group price</b>', 'Groups of <b>30 or more</b> get a <b>special group price</b> and a private page where <b>each person pays their own spot</b>'),
+              ('guests there is a <b>special group price</b>', 'guests there is a <b>special group price</b> and a private page where <b>each guest pays their own spot</b>')],
+       'es': [('Los grupos de <b>30 o más</b> tienen <b>precio especial</b>', 'Los grupos de <b>30 o más</b> tienen <b>precio especial</b>, una página privada donde <b>cada persona paga lo suyo</b>,'),
+              ('Los grupos de <b>30 o más</b> tienen <b>precio especial de grupo</b> en cualquier tour', 'Los grupos de <b>30 o más</b> tienen <b>precio especial de grupo</b> en cualquier tour y una página privada donde <b>cada persona paga lo suyo</b>'),
+              ('invitados hay <b>precio especial de grupo</b>', 'invitados hay <b>precio especial de grupo</b>, una página privada donde <b>cada invitado paga lo suyo</b>')]}
+TOPNEED = {'en': 'pays their own spot</b>', 'es': 'paga lo suyo</b>'}
 def esc(t): return json.dumps(t)[1:-1]
 def sub(s, a, b):
     s = s.replace(a, b)
@@ -80,10 +87,13 @@ def run(check):
                 p = R / f; s = p.read_text(encoding='utf-8')
                 if not check:
                     for a, b in REP[lang]: s = sub(s, a, b)
+                    if TOPNEED[lang] not in s.split('top-cta')[0]:
+                        for a, b in TOP[lang]: s = s.replace(a, b, 1)
                     if lang == 'en' and NEW not in s:
                         s = s.replace('<ul class="art-links">', '<ul class="art-links">' + LINK, 1)
                     p.write_text(s, encoding='utf-8')
                 if LI[lang] not in s: bad.append(f + ' no dice que cada uno paga lo suyo')
+                if TOPNEED[lang] not in s.split('top-cta')[0]: bad.append(f + ' no lo dice en la primera pantalla')
                 if DEP[lang] not in s: bad.append(f + ' FAQ de depósito vieja')
                 for a, b in REP[lang]:
                     if a in s or esc(a) in s: bad.append(f + ' aún dice: ' + a[:70])
