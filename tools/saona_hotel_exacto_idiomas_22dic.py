@@ -211,7 +211,7 @@ def alts(pslug):
     a = [('en', en), ('es', es)] + [(l, f'{l}/saona-island-from-{pslug}.html') for l in ('fr', 'pt', 'de', 'it', 'pl')] + [('x-default', en)]
     return a
 
-def build(c):
+def _build(c):
     L, d = texts(c)
     s = (R / c['lang'] / TPL).read_text(encoding='utf-8')
     head, body = s.split('</head>', 1)
@@ -274,7 +274,13 @@ def sitemap_new(cs):
         add += f'<url><loc>{D}{c["out"]}</loc><lastmod>{ISO}</lastmod>{alt}</url>\n'
     return s.replace('</urlset>', add + '</urlset>') if add else s
 
+import hotel_fechas_familia_24dic as FECHAS
 PROHIBIDO = re.compile(r'toujours de la place|immer Platz|sempre tem vaga|sempre posto|zawsze są miejsca|\$69\b|derni[eè]res places|letzte Pl[aä]tze|[uú]ltimas vagas|ultimi posti|ostatnie miejsca', re.I)
+
+def build(c):
+    """La página más la línea de días sin salida (24-dic), para que regenerar no la borre."""
+    s = _build(c)
+    return FECHAS.page(s, c['lang']) if c['lang'] in FECHAS.IDIOMAS else s
 
 def check():
     bad = []; cs = cfgs()
@@ -288,7 +294,7 @@ def check():
         p = R / c['out']
         if not p.exists(): bad.append(f"{c['out']}: falta"); continue
         s = p.read_text(encoding='utf-8')
-        if s != build(c): bad.append(f"{c['out']}: no coincide con el generador (regenerar)")
+        if s != _build(c): bad.append(f"{c['out']}: no coincide con el generador (regenerar)")
         ti = html.unescape(re.search(r'<title>([^<]*)</title>', s).group(1))
         for need in (c['name'], c['t'], '$' + E['p']):
             if need not in ti: bad.append(f"{c['out']}: título sin {need}")
