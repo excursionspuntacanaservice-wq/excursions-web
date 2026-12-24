@@ -4,7 +4,7 @@
 Dato: el calendario lo pinta app.js y un robot no ve ninguna fecha; ChatGPT recomendó rivales más caros solo porque su fecha estaba escrita (23-dic).
 Los días salen de la misma regla que el calendario (noSale de app.js, Samaná sin domingos, barco de 11:30 lun/mié/vie); lo compara tools/check_fechas_tours_24dic.js.
 Lista larga (hasta HASTA) en vez de cambio diario: no gasta avisos a Bing y sigue siendo cierta; app.js esconde los días que ya pasaron.
-Buggy/ATV: ni 25-dic ni 1-ene (Carlos 24-dic). 1-ene en snorkel y Samaná: sin confirmación escrita, la página pide consultarlo.
+Buggy/ATV: ni 25-dic ni 1-ene (Carlos 24-dic). Snorkel y Samaná: cerrados también esos dos días de forma provisional (24-dic).
 Medir 7-ene: citas de ChatGPT en preguntas con fecha (base 0).
 Renovar: subir HASTA y correr sin argumentos. Uso: python3 tools/fechas_tours_24dic.py [--check]"""
 import datetime as dt, html, json, pathlib, re, sys
@@ -29,12 +29,12 @@ T = {
  'santo-domingo': dict(f=('santo-domingo-tour-dates.html', 'es/tour-santo-domingo-fechas.html'), n=('Santo Domingo city tour', 'Tour de Santo Domingo'), p=('$75 per adult', '$75 por adulto'), k=('$37.50 for kids 5–8, free for ages 0–4', '$37.50 niños de 5 a 8 años, gratis de 0 a 4'), s=ISLA, no='25,1', lunes=(' · panoramic version', ' · versión panorámica')),
  'party-boat': dict(f=('party-boat-dates.html', 'es/party-boat-fechas.html'), n=('Party Boat', 'Party Boat'), p=('$65 per person', '$65 por persona'), k=('adults 18+ only', 'solo mayores de 18'), s={'en': '2:30 PM boat', 'es': 'Barco de las 2:30 PM'}, lmv=('11:30 AM and 2:30 PM boats', 'Barcos de 11:30 AM y 2:30 PM'), no='1'),
  'snorkeling-punta-cana': dict(f=('snorkeling-punta-cana-dates.html', 'es/snorkel-punta-cana-fechas.html'), n=('Catamaran snorkeling', 'Snorkel en catamarán'), p=('$65 per adult', '$65 por adulto'), k=('$32.50 for kids 2–12', '$32.50 niños de 2 a 12 años'),
-    s={'en': '12:00 PM family boat · 3:00 PM adults-only boat', 'es': 'Barco familiar 12:00 PM · solo adultos 3:00 PM'}, no='', duda=1),
+    s={'en': '12:00 PM family boat · 3:00 PM adults-only boat', 'es': 'Barco familiar 12:00 PM · solo adultos 3:00 PM'}, no='25,1'),
  'horseback-riding': dict(f=('horseback-riding-punta-cana-dates.html', 'es/paseo-a-caballo-punta-cana-fechas.html'), n=('Horseback riding', 'Paseo a caballo'), p=('$75 per adult', '$75 por adulto'), k=('$37.50 for kids 2–12', '$37.50 niños de 2 a 12 años'),
     s={'en': 'Morning, afternoon and sunset (4:00–6:00 PM) rides', 'es': 'Mañana, tarde y atardecer (4:00–6:00 PM)'}, no='25,1'),
  'buggy': dict(f=('buggy-atv-punta-cana-dates.html', 'es/buggy-atv-punta-cana-fechas.html'), n=('Dune buggy and ATV', 'Buggy y ATV'), p=('$80 single · $90 double, per vehicle', '$80 individual · $90 doble, por vehículo'), k=('family buggy $135 for 3 or $180 for 4', 'buggy familiar $135 para 3 o $180 para 4'),
     s={'en': '9:00 AM, 12:00 PM and 3:00 PM', 'es': '9:00 AM, 12:00 PM y 3:00 PM'}, no='25,1'),
- 'samana': dict(f=('samana-tour-dates.html', 'es/tour-samana-fechas.html'), n=('Samaná and Cayo Levantado', 'Samaná y Cayo Levantado'), p=('$110 per adult', '$110 por adulto'), k=('$55 for kids 5–8', '$55 niños de 5 a 8 años'), s={'en': 'Early morning pickup', 'es': 'Recogida temprano'}, no='', duda=1, dom=1, wa=1),
+ 'samana': dict(f=('samana-tour-dates.html', 'es/tour-samana-fechas.html'), n=('Samaná and Cayo Levantado', 'Samaná y Cayo Levantado'), p=('$110 per adult', '$110 por adulto'), k=('$55 for kids 5–8', '$55 niños de 5 a 8 años'), s={'en': 'Early morning pickup', 'es': 'Recogida temprano'}, no='25,1', dom=1, wa=1),
 }
 ZONA = {'en': 'Hotels in Uvero Alto, Macao and Cap Cana have their own price; you see your exact total before paying.', 'es': 'Los hoteles de Uvero Alto, Macao y Cap Cana tienen su propio precio; ves tu total exacto antes de pagar.'}
 
@@ -66,7 +66,7 @@ def lista_no(t, l):
 def texto(slug, l):
     t, i, en = T[slug], l == 'es', l == 'en'
     n, p, k = t['n'][i], t['p'][i], t['k'][i]; c = t.get('c', CORTE)[l]; no = lista_no(t, l)
-    if t.get('dom'): sale = 'every day except Sunday' if en else 'todos los días menos el domingo'
+    if t.get('dom'): sale = 'every day except Sunday' + (', ' + no.replace(' and ', ' and ') if no else '') if en else 'todos los días menos el domingo' + (', el ' + no.replace(' ni el ', ' y el ') if no else '')
     else: sale = ('every day' if en else 'todos los días') + ((' except ' if en else ' menos el ') + no.replace(' ni el ', ' y el ') if no else '')
     if t.get('lmv'): sale += '; the 11:30 AM boat only on Monday, Wednesday and Friday' if en else '; el barco de las 11:30 AM solo lunes, miércoles y viernes'
     pl = slug == 'buggy'
