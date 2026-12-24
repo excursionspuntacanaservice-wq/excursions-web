@@ -20,7 +20,7 @@ jobs:
       - run: npm i --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
       - run: node tools/check_calendario_15dic.js
       # 15-dic "vendemos y luego averiguamos": precio por zona y hotel desconocido se paga en la web (no va a WhatsApp)
-      - run: (python3 -m http.server 8765 >/dev/null 2>&1 &) && sleep 2 && node tools/check_hotel_antes_precio.js && node tools/check_pb_snorkel_uvero_22dic.js && node tools/check_saona_macao_22dic.js
+      - run: (python3 -m http.server 8765 >/dev/null 2>&1 &) && sleep 2 && node tools/check_hotel_antes_precio.js && node tools/check_pb_snorkel_uvero_22dic.js && node tools/check_saona_macao_22dic.js && node tools/check_festivos_manana_23dic.js
       # 16-dic: tocar la portada (foto/título) de cada tour en el móvil lleva a reservar (antes clic muerto: #bk-side 0×0)
       - run: node tools/check_hero_tap_16dic.js
       # 20-dic: tocar las estrellas "5.0 en Google" dentro de la hoja Reservar (celular) cierra la hoja y muestra las reseñas (antes clic muerto)
