@@ -294,7 +294,7 @@ def check():
         p = R / c['out']
         if not p.exists(): bad.append(f"{c['out']}: falta"); continue
         s = p.read_text(encoding='utf-8')
-        if s != _build(c): bad.append(f"{c['out']}: no coincide con el generador (regenerar)")
+        if s != build(c): bad.append(f"{c['out']}: no coincide con el generador (regenerar)")
         ti = html.unescape(re.search(r'<title>([^<]*)</title>', s).group(1))
         for need in (c['name'], c['t'], '$' + E['p']):
             if need not in ti: bad.append(f"{c['out']}: título sin {need}")
