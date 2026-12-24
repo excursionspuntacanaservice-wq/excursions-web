@@ -1782,7 +1782,7 @@
       if (qd && /^\d{4}-\d{2}-\d{2}$/.test(qd)) {
         var sent = false, put = function () { var n = 0; ['.qk', '#bk-m', '#bk-side'].forEach(function (sel) { var r = $(sel), b = r && $('.dp-qb[data-d="' + qd + '"]', r); if (b && b.getAttribute('aria-pressed') !== 'true') { b.click(); n++; } });
           if (!n) $$('form.bk').forEach(function (fm) { var di = $('[name=date]', fm); if (fm._dp && di && !di.value && qd >= tomorrow(tourOf(fm))) { fm._dp.pick(qd); if (di.value) n++; } });
-          if (n && !sent) { sent = true; ev(/[?&]utm_source=share(&|$)/.test(location.search) ? 'share_arrive' : 'dq_arrive'); } };
+          if (n && !sent) { sent = true; if (/[?&]utm_source=share(&|$)/.test(location.search)) ev('share_arrive'); else ev('dq_arrive'); } };
         // dos pasadas: al cargar y después de que se abra la hoja de reserva por el #bk-side de la URL
         setTimeout(put, 120); window.addEventListener('load', function () { setTimeout(put, 700); });
       }
