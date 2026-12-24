@@ -22,6 +22,22 @@ const PAGES = ['saona-island-from-riu-republica.html', 'es/isla-saona-desde-riu-
     }
     await ctx.close();
   }));
+  // Calendario de cada tour: caballo 25-dic y 1-ene, Party Boat 1-ene y Saona bloqueados; snorkel (sin dato) no. Y de 12 a 4 AM RD la Saona
+  // ofrece el mismo día y el checkout es el que lo acepta (v8, Make 7576430): 20-dic un cliente probó 5 veces y v7 lo rechazó.
+  await Promise.all([['horseback-riding.html', '2026-12-24T14:00:00Z', '2026-12-25', false], ['horseback-riding.html', '2026-12-31T14:00:00Z', '2027-01-01', false], ['horseback-riding.html', '2026-12-28T14:00:00Z', '2026-12-29', true],
+    ['party-boat.html', '2026-12-31T14:00:00Z', '2027-01-01', false], ['party-boat.html', '2026-12-24T14:00:00Z', '2026-12-25', true], ['snorkeling-punta-cana.html', '2026-12-24T14:00:00Z', '2026-12-25', true],
+    ['saona-island.html', '2026-12-24T14:00:00Z', '2026-12-25', false], ['saona-island.html', '2026-12-28T05:00:00Z', '2026-12-28', true], ['saona-island.html', '2026-12-28T09:00:00Z', '2026-12-28', false], ['es/saona-island.html', '2026-12-28T05:00:00Z', '2026-12-28', true]].map(async ([u, now, day, ok]) => {
+    const ctx = await b.newContext({ ...devices['iPhone 13'], locale: 'en-US' });
+    await ctx.route(x => x.hostname !== 'localhost', r => r.abort());
+    await ctx.addInitScript(`{const D=Date,o=${Date.parse(now)}-D.now();window.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+o)}static now(){return D.now()+o}}}`);
+    const p = await ctx.newPage(), r = await p.goto('http://localhost:8765/' + u); if (r.status() !== 200) errs.push(u + ' ' + r.status());
+    await p.waitForTimeout(400);
+    const q = await p.evaluate(() => [...document.querySelectorAll('.dp-qb')].map(x => x.dataset.d));
+    if (!q.length) errs.push(`${u}: sin atajos de fecha`);
+    if (q.includes(day) !== ok) errs.push(`${now} ${u}: ${day} ${ok ? 'no se ofrece' : 'se ofrece'} (${q.join(', ')})`);
+    await ctx.close();
+  }));
+  if (!require('fs').readFileSync('app.js', 'utf8').includes("var HOOK = 'https://hook.us2.make.com/v91cuepjjq7p036qk5wfel3ow2j3secn'")) errs.push('app.js no usa el checkout v8 (Saona mismo día 12–4 AM)');
   await b.close(); if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
   console.log('OK Saona 25-dic y 1-ene: fechas y "mañana" correctos');
 })();
