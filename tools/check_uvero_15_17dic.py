@@ -9,7 +9,7 @@ for f in glob.glob('**/*.html', recursive=True):
     b = os.path.basename(f)
     if 'saona' in b and HOT.search(b) and 'vip' not in b and re.search(r'\$85(?![\d.,])', open(f, encoding='utf-8').read()): bad.append(f + ': Saona desde Uvero con $85')
 a = open('app.js', encoding='utf-8').read()
-if 'rtdexeugtloig86qvpv9ltkcgf2tkkn3' not in a: bad.append('app.js no apunta al checkout v7 (Make 7556085 = v6 7514136 + Party Boat/Snorkel $75 en zona lejana, incluye todo v4-v6)')
+if 'v91cuepjjq7p036qk5wfel3ow2j3secn' not in a: bad.append('app.js no apunta al checkout v8 (Make 7576430 = v7 7556085 = v6 7514136 + Party Boat/Snorkel $75 en zona lejana, incluye todo v4-v6)')
 if '* (vip ? 135 : 90)' not in a: bad.append('app.js sin precio Uvero 90/135')
 if bad: print('\n'.join(bad)); sys.exit(1)
 print('OK Uvero Alto Saona $90 / VIP $135')
