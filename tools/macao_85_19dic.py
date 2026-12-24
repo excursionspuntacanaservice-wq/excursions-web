@@ -22,6 +22,10 @@ def fix_page(s):
         ii = [x.end() for x in re.finditer(ISL, back)]
         if hs and (not ii or hs[-1] > ii[-1]):
             continue
+        # 23-dic: en la tabla de tours, la fila de snorkel y la de Party Boat desde Macao son $75 (tools/precio_hoteles_lejanos_23dic.py).
+        tr = s.rfind('<tr>', 0, m.start())
+        if tr > s.rfind('</tr>', 0, m.start()) and re.search(r'href="[^"]*(snorkel|party-boat)', s[tr:m.start()]):
+            continue
         # 22-dic: Saona desde Macao con 1–3 pers. = $75 + $60 de transporte (tools/saona_macao_22dic.py); no es Macao a $75.
         if '$60' in s[m.end():m.end() + 90] or s[m.end():m.end() + 3] == ' (4' or s[m.end():m.end() + 3] == ' (a':
             continue
