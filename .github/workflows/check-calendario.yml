@@ -29,3 +29,5 @@ jobs:
       - run: node tools/check_fechas_primera_pantalla_23dic.js
       # 23-dic: paso 2 con el hotel antes que el correo y la hora de recogida al escribirlo
       - run: (python3 -m http.server 8765 >/dev/null 2>&1 &) ; sleep 2; node tools/check_paso2_hotel_23dic.js
+      # 23-dic: buggy/ATV a 320-390 px, salidas imposibles apagadas (Party Boat 11:30, snorkel 3 PM con niños), hoja a 320 px
+      - run: (python3 -m http.server 8765 >/dev/null 2>&1 &) ; sleep 2; node tools/check_salidas_y_buggy_23dic.js
