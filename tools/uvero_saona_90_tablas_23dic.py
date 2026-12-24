@@ -3,14 +3,15 @@
 
 La tabla "Hotel · Recogida Saona · Precio" de las páginas de zona y de cadena decía "$85 desde 2 personas" en 14 de
 15 hoteles, y las páginas de dónde reservar, por país, con niños y Saona o Catalina decían "$85, desde 2 en Uvero".
-Mira TODAS las filas, no solo la primera. No toca saona-island ni las páginas de precio (medición hasta el 28-dic).
+Mira TODAS las filas, no solo la primera. En saona-island y las páginas de precio cambia SOLO la cifra (23-dic noche:
+un precio que no coincide con el cobro pesa más que la medición): adulto $90 y niño $52.50 con 2–3 personas.
 Uso: python3 tools/uvero_saona_90_tablas_23dic.py [--check]
 """
 import pathlib, re, sys
 R = pathlib.Path(__file__).resolve().parent.parent
 CHECK = '--check' in sys.argv
 LANGS = ['en', 'es', 'fr', 'de', 'pt', 'it', 'pl']
-FROZEN = re.compile(r'^(saona-island|saona-island-price|isla-saona-precio)\.html$')
+MAIN = re.compile(r'^(saona-island|saona-island-price|isla-saona-precio)\.html$')
 
 # "desde 2 [en Macao y] Uvero Alto" -> con el $90 dicho
 TWO = {
@@ -44,6 +45,33 @@ TABLE = re.compile(r'<table.*?</table>', re.S)
 TR = re.compile(r'<tr.*?</tr>', re.S)
 FROM2 = re.compile(r'\$85(?=[^<]*· (?:from|desde|dès|à partir de|ab|a partir de|da|od) 2\b)')
 
+# saona-island y páginas de precio: solo la cifra
+NOTE = {  # nombre de la oferta de $85 / $42.50 en los datos para buscadores
+    'en': '(from 4 people; Uvero Alto with 2 or 3 people: {})',
+    'es': '(desde 4 personas; Uvero Alto con 2 o 3 personas: {})',
+    'fr': '(dès 4 personnes ; Uvero Alto à 2 ou 3 personnes : {})',
+    'de': '(ab 4 Personen; Uvero Alto bei 2 oder 3 Personen: {})',
+    'pt': '(a partir de 4 pessoas; Uvero Alto com 2 ou 3 pessoas: {})',
+    'it': '(da 4 persone; Uvero Alto con 2 o 3 persone: {})',
+    'pl': '(od 4 osób; Uvero Alto przy 2 lub 3 osobach: {})',
+}
+OFFER = re.compile(r'("name": "[^"]*Uvero Alto) \([^"]*\)(", "price": "(85|42\.50)")')
+UV_ROW = re.compile(r'(<th scope="row">Uvero Alto[^<]*</th><td>\$90[^<]*</td><td>)\$42\.50')
+CC_ROW = re.compile(r'(<th scope="row">Cap Cana[^<]*</th><td>\$85[^<]*</td><td>)\$52\.50')
+
+def fix_rows(s, lang):
+    s = UV_ROW.sub(r'\1$52.50', s)
+    s = CC_ROW.sub(r'\1$42.50', s)
+    return OFFER.sub(lambda m: m.group(1) + ' ' + NOTE[lang].format('$90' if m.group(3) == '85' else '$52.50') + m.group(2), s)
+
+def fix_main(s, lang):
+    s = s.replace('Uvero Alto ($85, ', 'Uvero Alto ($90, ')
+    s = re.sub(r'(\$85 \(Uvero Alto: \$90\)[^<"$]*\$42\.50)(?! \(Uvero)', r'\1 (Uvero Alto: $52.50)', s)
+    s = s.replace('Cap Cana y Uvero Alto: $85, mínimo', 'Cap Cana y Uvero Alto: $85 (Uvero Alto: $90), mínimo')
+    s = s.replace('Cap Cana et Uvero Alto : 85 $ adulte / 42,50 $ enfant', 'Cap Cana et Uvero Alto : 85 $ (Uvero Alto : 90 $) adulte / 42,50 $ (Uvero Alto : 52,50 $) enfant')
+    s = s.replace('Cap Cana e Uvero Alto: US$ 85 adulto / US$ 42,50 criança', 'Cap Cana e Uvero Alto: US$ 85 (Uvero Alto: US$ 90) adulto / US$ 42,50 (Uvero Alto: US$ 52,50) criança')
+    return fix_rows(s, lang)
+
 def hotel_table(t):
     """Tabla de hoteles cuyo precio es el de Saona (la cabecera nombra Saona)."""
     head = TR.search(t)
@@ -54,13 +82,14 @@ def fix(s, lang, name):
     if re.search(r'saona|where-to-book|donde-reservar', name):
         for d in (TWO, BOTH, KIDS):
             if lang in d: s = re.sub(d[lang][0], d[lang][1], s)
-    return s
+    return fix_rows(s, lang) if 'saona' in name and 'catalina' not in name else s
 
 bad, n, rows = [], 0, 0
 for lang in LANGS:
     for p in sorted((R if lang == 'en' else R / lang).glob('*.html')):
-        if FROZEN.match(p.name): continue
-        s = p.read_text(encoding='utf-8'); t = fix(s, lang, p.name)
+        main = MAIN.match(p.name)
+        s = p.read_text(encoding='utf-8'); t = fix_main(s, lang) if main else fix(s, lang, p.name)
+        if main and CHECK and ('$90' not in t or t.count('Uvero Alto (') < 2): bad.append(p.relative_to(R).as_posix() + ': falta el $90 de Uvero Alto')
         for tb in TABLE.findall(t):
             if hotel_table(tb): rows += len(re.findall(r'\$90[^<]*· ', tb))
         if t == s: continue
