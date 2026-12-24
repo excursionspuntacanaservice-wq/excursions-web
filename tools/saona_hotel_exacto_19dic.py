@@ -103,8 +103,18 @@ HOTELS_UVCC = [
     ('sanctuary-cap-cana', 'sanctuary-cap-cana', None),
     ('trs-cap-cana', 'trs-cap-cana', None),
 ]
+# 24-dic: hoteles del complejo Bahia Principe. Comparten página de zona y fila de la tabla (misma hora y mismo punto), pero el cliente busca el nombre de SU hotel.
+MISMO_COMPLEJO = {
+    'bahia-principe-grand-bavaro': 'Bahia Principe Grand Bavaro',
+    'bahia-principe-grand-punta-cana': 'Bahia Principe Grand Punta Cana',
+    'bahia-principe-fantasia': 'Bahia Principe Fantasia Punta Cana',
+    'bahia-principe-luxury-ambar': 'Bahia Principe Luxury Ambar',
+    'bahia-principe-luxury-esmeralda': 'Bahia Principe Luxury Esmeralda',
+    'bahia-principe-grand-aquamarine': 'Bahia Principe Grand Aquamarine',
+}
+HOTELS_24 = [('bahia-principe', p, 'bahia-principe') for p in MISMO_COMPLEJO]
 NEW21 = {h[0] for h in HOTELS_21} | {h[0] for h in HOTELS_UVCC}
-HOTELS = HOTELS + HOTELS_21 + HOTELS_UVCC
+HOTELS = HOTELS + HOTELS_21 + HOTELS_UVCC + HOTELS_24
 EN_TPL, ES_TPL = 'saona-island-from-riu.html', 'es/isla-saona-desde-riu.html'
 
 APP = (R / 'app.js').read_text(encoding='utf-8')
@@ -159,7 +169,7 @@ SPOT_F = {'en': {'L': 'the hotel lobby', 'B': 'the hotel barrier gate (main entr
 
 def conf(zslug, pslug, chain):
     z = zone_info(zslug)
-    name, area_en, area_es = z['en']['name'], z['en']['area'], z['es']['area']
+    name, area_en, area_es = MISMO_COMPLEJO.get(pslug, z['en']['name']), z['en']['area'], z['es']['area']
     pk = pickup(name)
     pr = price(name)
     if not pk or not pr: return None
@@ -172,8 +182,8 @@ def conf(zslug, pslug, chain):
     conf_spot_es = '' if c else ' El punto exacto te lo confirmamos por WhatsApp el día antes.'
     macao_en = ' (Macao area price)' if p == '85' and not var else ''
     macao_es = ' (precio de la zona de Macao)' if p == '85' and not var else ''
-    d21 = zslug in NEW21
-    base = dict(zslug=zslug, chain=chain, name=name, t=t, c=c, p=p, k=k, en=en, es=es, key=key, iso=('2026-12-21' if d21 else '2026-12-19'))
+    d24 = pslug in MISMO_COMPLEJO; d21 = zslug in NEW21; dia = '24' if d24 else '21' if d21 else '19'
+    base = dict(zslug=zslug, chain=chain, name=name, t=t, c=c, p=p, k=k, en=en, es=es, key=key, iso='2026-12-' + dia)
     E = dict(base, lang='en', out=en, tpl=EN_TPL, zone=f'tours-from-{zslug}.html',
         chainf=(f'saona-island-from-{chain}.html' if chain else None),
         title=f'Saona Island from {name}: pickup {t}{st_en}, ${p}',
@@ -197,7 +207,7 @@ def conf(zslug, pslug, chain):
              (f'Where is the pickup point at {name}?', f'At {sf_en}.' + conf_spot_en),
              (f'How much is Saona Island from {name}?', f'${p} per adult and ${k} per child aged 5 to 8; children 0 to 4 are free. It includes pickup, catamaran, speedboat, lunch and an open bar of rum, soft drinks and water.'),
              ('How do I pay and can I cancel?', 'You pay by card on a Stripe page, in US dollars. Cancellation is free up to 24 hours before, with a full refund.')],
-        upd='Price and pickup time checked against our pickup table on December %s, 2026.' % ('21' if d21 else '19'),
+        upd='Price and pickup time checked against our pickup table on December %s, 2026.' % dia,
         home='Home', saona='Saona Island', wa=f'Hi! I want to do Saona Island. My hotel is {name}')
     S = dict(base, lang='es', out=es, tpl=ES_TPL, zone=f'excursiones-desde-{zslug}.html',
         chainf=(f'isla-saona-desde-{chain}.html' if chain else None),
@@ -222,7 +232,7 @@ def conf(zslug, pslug, chain):
              (f'¿Dónde es el punto de recogida en {name}?', f'En {sf_es}.' + conf_spot_es),
              (f'¿Cuánto cuesta Isla Saona desde {name}?', f'${p} por adulto y ${k} por niño de 5 a 8 años; los niños de 0 a 4 no pagan. Incluye recogida, catamarán, lancha, almuerzo y open bar de ron, refrescos y agua.'),
              ('¿Cómo se paga y se puede cancelar?', 'Se paga con tarjeta en una página de Stripe, en dólares. La cancelación es gratis hasta 24 horas antes, con reembolso completo.')],
-        upd='Precio y hora de recogida revisados con nuestra tabla de recogidas el %s de diciembre de 2026.' % ('21' if d21 else '19'),
+        upd='Precio y hora de recogida revisados con nuestra tabla de recogidas el %s de diciembre de 2026.' % dia,
         home='Inicio', saona='Isla Saona', wa=f'¡Hola! Quiero ir a Isla Saona. Mi hotel es {name}')
     if var: variante(E, 'en', var); variante(S, 'es', var)
     if SM.is_mc(E['out']): E['title'] = SM.fix_prices(E['title'], SM.L['en'], True); S['title'] = SM.fix_prices(S['title'], SM.L['es'], True)
@@ -485,14 +495,18 @@ def main():
     for x in skipped: print('FUERA (no está en la tabla o es Uvero):', x)
     files = []
     for E, S, z in cfgs:
-        build(E); build(S); sitemap(E['out'], S['out'], E['iso']); files += [E['out'], S['out']]
+        # --nuevos: no rehace las que ya existen (otros generadores les añadieron la VIP, las fechas y la familia)
+        if '--nuevos' not in sys.argv or not (R / E['out']).exists(): build(E); build(S)
+        sitemap(E['out'], S['out'], E['iso']); files += [E['out'], S['out']]
     locks(files)
     llms([c for E, S, z in cfgs for c in (E, S)])
     # enlaces desde la página de zona del mismo hotel y desde la página de cadena
-    by_chain = {}
+    by_chain, by_zone = {}, {}
     for E, S, z in cfgs:
-        put_block(z['en']['file'], link_block('en', [E])); put_block(z['es']['file'], link_block('es', [S]))
+        by_zone.setdefault((z['en']['file'], z['es']['file']), []).append((E, S))
         if E['chain']: by_chain.setdefault(E['chain'], []).append((E, S))
+    for (fe, fs), lst in by_zone.items():
+        put_block(fe, link_block('en', [e for e, s in lst])); put_block(fs, link_block('es', [s for e, s in lst]))
     for ch, lst in by_chain.items():
         put_block(f'saona-island-from-{ch}.html', link_block('en', [e for e, s in lst]))
         put_block(f'es/isla-saona-desde-{ch}.html', link_block('es', [s for e, s in lst]))
