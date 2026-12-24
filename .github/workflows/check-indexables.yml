@@ -51,6 +51,8 @@ jobs:
       - run: python3 tools/saona_hotel_exacto_19dic.py --check
       - run: python3 tools/chatgpt_dice_mal_21dic.py --check
       - run: python3 tools/party_boat_grupo_55_21dic.py --check
+      - run: python3 tools/grupos_cada_uno_paga_23dic.py --check
+      - run: python3 tools/grupo_generico_24dic.py --check
       - run: python3 tools/saona_hotel_exacto_idiomas_22dic.py --check
       - run: python3 tools/cancun_en_pc_22dic.py --check
       # 23-dic: fechas festivas y tour desk vs directo
@@ -58,6 +60,7 @@ jobs:
       - run: python3 tools/enlaces_hoteles_portada_23dic.py --check
       # 23-dic: precio por zona (snorkel/party boat $75, Saona Uvero $90) en las páginas de hotel = lo que cobra el checkout
       - run: python3 tools/precio_hoteles_lejanos_23dic.py --check
+      - run: python3 tools/party_hotel_exacto_24dic.py --check  # 24-dic: Party Boat por hotel exacto
       - run: python3 tools/uvero_saona_90_tablas_23dic.py --check  # 23-dic: Saona desde Uvero $90 (2–3 pers.) en todas las filas
       # 24-dic: Saona VIP junto a la clásica en hoteles de $75 y Party Boat/snorkel primero en la página de gracias
       - run: python3 tools/vip_junto_a_clasica_24dic.py --check
