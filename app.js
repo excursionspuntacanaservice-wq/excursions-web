@@ -1793,6 +1793,8 @@
       var ps = $$('p.tmrw'); ps.forEach(function (p) { p.textContent = msg; p.style.fontWeight = '700'; });
       var h = $('main h1'); if (!ps.length && h && /(saona-tomorrow|isla-saona-manana|excursions-tomorrow|excursiones-punta-cana-manana)/.test(location.pathname)) { var p = document.createElement('p'); p.className = 'tmrw'; p.textContent = msg; p.style.fontWeight = '700'; h.parentNode.insertBefore(p, h.nextSibling); }
     })();
+    // 24-dic: páginas de fechas (tools/fechas_tours_24dic.py): se esconden los días que ya no se pueden reservar
+    $$('tr[data-d]').forEach(function (r) { var k = $('a[href*="date="]', r); if (r.getAttribute('data-d') < iso(firstDay(k ? k.getAttribute('href') : ''))) r.hidden = true; });
     // 4) llegada con ?date= (desde la página de hotel): la fecha ya elegida y la reserva a la vista
     try {
       var qd = new URLSearchParams(location.search).get('date');

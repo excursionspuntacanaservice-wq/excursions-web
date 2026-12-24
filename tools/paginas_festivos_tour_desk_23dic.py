@@ -180,7 +180,7 @@ def main(check):
     for f, s in want().items():
         p = R / f; cur = p.read_text(encoding='utf-8') if p.exists() else ''
         if check and f.endswith('.html') and f in {x for t in P for x in t['fam'].values()}:  # el cascarón (menú, pie) puede cambiar: se compara solo el contenido
-            g = lambda x: re.sub(r'<!--hoteles30-->.*?<!--/hoteles30-->', '', x.split('<main', 1)[-1].split('</main>')[0], flags=re.S); same = bool(cur) and g(cur) == g(s) and 'noindex' not in cur.split('</head>')[0]
+            g = lambda x: re.sub(r'<!--(hoteles30|fx24)-->.*?<!--/\1-->', '', x.split('<main', 1)[-1].split('</main>')[0], flags=re.S); same = bool(cur) and g(cur) == g(s) and 'noindex' not in cur.split('</head>')[0]
         else: same = cur == s
         if same: continue
         if check: bad.append(f)
