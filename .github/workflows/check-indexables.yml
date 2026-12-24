@@ -75,3 +75,5 @@ jobs:
       - run: python3 tools/snorkel_catalina_hotel_24dic.py --check  # 24-dic: snorkel y Catalina por hotel exacto (13 hoteles, EN y ES), hora de las tablas y precio de zona
       - run: python3 tools/recogidas_buggy_24dic.py --check && node tools/check_recogidas_buggy_24dic.js  # 24-dic: hora de recogida de buggy y ATV por hotel, una sola tabla en toda la web
       - run: python3 tools/fechas_tours_24dic.py --check && node tools/check_fechas_tours_24dic.js  # 24-dic: fechas de cada tour escritas en HTML, iguales al calendario
+      - run: python3 tools/portada_fechas_24dic.py --check  # 24-dic: la portada enlaza Año Nuevo y las fechas de cada tour
+      - run: python3 tools/buggy_atv_hotel_24dic.py --check  # 24-dic: buggy y ATV por hotel exacto (30 hoteles, EN y ES), hora de la tabla vigente
