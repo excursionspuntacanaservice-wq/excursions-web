@@ -54,5 +54,5 @@ jobs:
       - run: python3 tools/saona_hotel_exacto_idiomas_22dic.py --check
       - run: python3 tools/cancun_en_pc_22dic.py --check
       # 23-dic: precio por zona (snorkel/party boat $75, Saona Uvero $90) en las páginas de hotel = lo que cobra el checkout
-      - run: python3 tools/precio_hoteles_lejanos_23dic.py --check en es
+      - run: python3 tools/precio_hoteles_lejanos_23dic.py --check
       - run: python3 tools/check_indexnow_solo_cambios.py
