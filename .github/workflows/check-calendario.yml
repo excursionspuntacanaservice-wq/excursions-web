@@ -25,3 +25,5 @@ jobs:
       - run: node tools/check_hero_tap_16dic.js
       # 20-dic: tocar las estrellas "5.0 en Google" dentro de la hoja Reservar (celular) cierra la hoja y muestra las reseñas (antes clic muerto)
       - run: node tools/check_estrellas_hoja_20dic.js
+      # 23-dic: páginas de hotel en el móvil: "Mañana / Pasado mañana / Otra fecha" dentro de la primera pantalla (antes a 820–1.030 px)
+      - run: node tools/check_fechas_primera_pantalla_23dic.js

@@ -1705,6 +1705,12 @@
       var o = document.createElement('a'); o.className = 'dq-b dq-o'; o.href = href; o.textContent = X(L, 'Otra fecha', 'Other date');
       o.addEventListener('click', function () { ev('dq_hotel_other'); }); r.appendChild(o);
       w.appendChild(r); a.parentNode.parentNode.insertBefore(w, a.parentNode);
+      // 23-dic: en el móvil, si las fechas quedan fuera de la primera pantalla (páginas "Saona desde tu hotel": a 820–1.030 px con
+      // 664 visibles), suben justo debajo del título (que ya dice hotel, hora y precio). Texto y botón de siempre no se mueven.
+      // Las páginas de zona (tours-from-/excursiones-desde-) no: ahí sube la tabla de tours con su botón Reservar (hp-top).
+      // Prueba: tools/check_fechas_primera_pantalla_23dic.js. Medir 30-dic: dq_hotel + dq_hotel_other por visita a esas páginas.
+      var h1 = $('main h1');
+      if (h1 && mob() && h1.parentNode === w.parentNode && !/(tours-from|excursiones-desde)-/.test(location.pathname) && w.getBoundingClientRect().bottom + window.pageYOffset > window.innerHeight - 40) { h1.parentNode.insertBefore(w, h1.nextSibling); w.className += ' dq-up'; w.style.marginBottom = '16px'; }
     });
     // 4) llegada con ?date= (desde la página de hotel): la fecha ya elegida y la reserva a la vista
     try {
