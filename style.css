@@ -1152,3 +1152,9 @@ form.bk .row2:has(> .dp){grid-template-columns:1fr}
 /* 24-dic: en el teléfono el botón del paso 1 quedaba bajo el pliegue de la hoja (Clarity 17–23 dic) */
 @media (max-width:979px){.modal form.bk:not(.st2) .bk-next{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 0 0 6px rgba(255,255,255,.92),0 10px 24px rgba(12,40,54,.28)}}
 .vip-alt{margin-top:16px}
+
+/* 24-dic: "¿Vienen más contigo?" en la página de gracias */
+.share-b{margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper)}
+.share-b h2{margin:0 0 6px;font-size:1.35rem}
+.share-b p{margin:0 0 14px}
+.share-r{display:flex;flex-wrap:wrap;gap:10px}

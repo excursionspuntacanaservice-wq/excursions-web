@@ -1152,6 +1152,10 @@
       fm.classList.toggle('st2', step === 2);
       if (fm._syncSun) fm._syncSun();
       note.textContent = step === 1 ? T.step1 : T.step2;
+      // 24-dic: en el teléfono la línea de zonas (3 renglones en francés) empujaba adultos y niños debajo del botón fijo: en el paso 1 va
+      // después de los contadores y en el paso 2 vuelve arriba. Prueba: tools/check_compartir_24dic.js
+      var zl = $('.bk-zone', fm), r2 = $('.row2', fm), tp = $('.bk-top', fm);
+      if (zl && r2 && tp && fm.closest && fm.closest('.modal')) { if (step === 1) r2.parentNode.insertBefore(zl, r2.nextSibling); else { var pr = $('.bk-price', tp); tp.insertBefore(zl, pr ? pr.nextSibling : tp.firstChild); } }
       if (step === 1) label();
     };
     nxt.addEventListener('click', function () {
@@ -1226,6 +1230,36 @@
     } catch (e) {}
   }
   $$('form.bk[data-mode="pay"]').forEach(twoStep);
+  // 24-dic: "suma a tu gente". Tras pagar, un botón manda el link del mismo tour con fecha y hotel ya puestos; cada quien paga lo suyo.
+  // El link lleva utm_source=share, así la venta queda marcada en la fuente. Medir 7-ene: share_booking, share_copy, share_arrive y ventas con "share".
+  (function () {
+    if (!/(thanks|gracias)\.html$/.test(location.pathname)) return;
+    var main = $('main .wrap'), o = getRs(), K = 'epc_share';
+    try {
+      if (o && o.p && o.d && Date.now() - o.t < 864e5) { o = { p: o.p, d: o.d, tour: o.tour, hotel: o.hotel || sessionStorage.getItem('epc_hotel') || '', t: o.t }; localStorage.setItem(K, JSON.stringify(o)); }
+      else o = JSON.parse(localStorage.getItem(K) || 'null');
+    } catch (e) { return; }
+    if (!main || !o || !/^\/[\w\/.-]*$/.test(o.p) || !/^\d{4}-\d{2}-\d{2}$/.test(o.d) || Date.now() - o.t > 2 * 864e5) return;
+    var L = document.documentElement.lang || 'en', d = o.d.split('-'), ht = /\d{2,}/.test(o.hotel || '') ? '' : (o.hotel || '').slice(0, 60); // con número de casa no: es una dirección
+    var dt = new Intl.DateTimeFormat(lg(L) === 'es' ? 'es-DO' : 'en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(+d[0], +d[1] - 1, +d[2]));
+    var url = location.origin + o.p + '?date=' + o.d + (ht ? '&hotel=' + encodeURIComponent(ht) : '') + '&utm_source=share#bk-side';
+    var txt = X(L, 'Reservé {t} para el {d}. Si vienes, reserva aquí tu lugar con la misma fecha', 'I booked {t} for {d}. If you are coming, book your spot here for the same date').replace('{t}', o.tour || X(L, 'el tour', 'the tour')).replace('{d}', dt) + (ht ? X(L, ' y el mismo hotel', ' and the same hotel') : '') + ': ' + url;
+    var w = document.createElement('section'); w.className = 'share-b';
+    w.innerHTML = '<h2></h2><p></p><div class="share-r"><button type="button" class="btn btn-sea"></button><button type="button" class="btn btn-ghost"></button></div>';
+    $('h2', w).textContent = X(L, '¿Vienen más contigo?', 'Is anyone else coming with you?');
+    $('p', w).textContent = (ht ? X(L, 'Mándales este link: ya lleva el tour, la fecha y tu hotel.', 'Send them this link: the tour, the date and your hotel are already filled in.') : X(L, 'Mándales este link: ya lleva el tour y la fecha.', 'Send them this link: the tour and the date are already filled in.')) + X(L, ' Cada quien paga lo suyo.', ' Everyone pays for their own spot.');
+    var bs = $$('button', w); bs[0].textContent = X(L, 'Mandar el link', 'Send the link'); bs[1].textContent = X(L, 'Copiar link', 'Copy link');
+    bs[0].addEventListener('click', function () {
+      ev('share_booking');
+      if (navigator.share) navigator.share({ text: txt }).catch(function () {}); else window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+    });
+    bs[1].addEventListener('click', function () {
+      ev('share_copy'); var ok = function () { bs[1].textContent = X(L, 'Copiado', 'Copied'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, function () { window.prompt('', url); }); else window.prompt('', url);
+    });
+    var fd = $('[data-found]', main); if (fd) main.insertBefore(w, fd); else main.appendChild(w);
+    ev('share_shown');
+  })();
   (function () {
     var o = getRs(); if (!o) return;
     var paid = 0; try { paid = +localStorage.getItem('sf_paid') || 0; } catch (e) {}
@@ -1747,7 +1781,8 @@
       var qd = new URLSearchParams(location.search).get('date');
       if (qd && /^\d{4}-\d{2}-\d{2}$/.test(qd)) {
         var sent = false, put = function () { var n = 0; ['.qk', '#bk-m', '#bk-side'].forEach(function (sel) { var r = $(sel), b = r && $('.dp-qb[data-d="' + qd + '"]', r); if (b && b.getAttribute('aria-pressed') !== 'true') { b.click(); n++; } });
-          if (n && !sent) { sent = true; ev('dq_arrive'); } };
+          if (!n) $$('form.bk').forEach(function (fm) { var di = $('[name=date]', fm); if (fm._dp && di && !di.value && qd >= tomorrow(tourOf(fm))) { fm._dp.pick(qd); if (di.value) n++; } });
+          if (n && !sent) { sent = true; ev(/[?&]utm_source=share(&|$)/.test(location.search) ? 'share_arrive' : 'dq_arrive'); } };
         // dos pasadas: al cargar y después de que se abra la hoja de reserva por el #bk-side de la URL
         setTimeout(put, 120); window.addEventListener('load', function () { setTimeout(put, 700); });
       }
