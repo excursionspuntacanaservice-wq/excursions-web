@@ -36,7 +36,10 @@ if __name__ == '__main__':
         p = R / f; s = p.read_text(encoding='utf-8'); n, t = tabla(lang)
         if n < 28: bad.append(f'{f}: solo {n} hoteles con hora')
         x = re.sub(r'<!--hoteles30-->.*?<!--/hoteles30-->', '', s, flags=re.S)
-        k = max(x.rfind(q, 0, x.index('<div class="faq">')) for q in ('<h2>',)); x = x[:k] + t + x[k:]
+        m = re.search(r'<h2 class="lp-h2">(?:Pickup at your hotel|Recogida en tu hotel)', x)
+        # "Saona mañana": al final de su sección de recogida; "tour desk": antes de las preguntas
+        k = x.index('</div></section>', m.end()) if m else x.rindex('<h2>', 0, x.index('<div class="faq">'))
+        x = x[:k] + (t.replace('<h2>', '<h3>').replace('</h2>', '</h3>') if m else t) + x[k:]
         if x != s:
             if chk: bad.append(f + ': tabla de hoteles ausente o desactualizada')
             else: p.write_text(x, encoding='utf-8')
