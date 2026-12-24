@@ -47,7 +47,7 @@
   // Proveedor de Saona 12-dic-2026: la Saona no sale el 25 de diciembre ni el 1 de enero.
   function saonaOff(d) { return (d.getMonth() === 11 && d.getDate() === 25) || (d.getMonth() === 0 && d.getDate() === 1); }
   // Días en que un tour no sale: Saona clásica y caballo 25-dic y 1-ene (Carlos 23-dic); Party Boat 1-ene.
-  // 24-dic: Catalina, Santo Domingo y Saona VIP, esos dos días cerrados por precaución (sin confirmar si salen; ningún texto dice que no salen).
+  // 24-dic: Catalina, Santo Domingo y Saona VIP, tampoco salen esos dos días (confirmado 24-dic; el texto lo pone tools/festivos_catalina_sd_vip_24dic.py).
   // t = data-tour + data-slug o el href de la página. Los demás tours: sin dato, no se bloquean. Prueba: tools/check_festivos_manana_23dic.js
   function noSale(t, d) { t = String(t || ''); return saonaOff(d) && (isSaona(t) || /horse|caballo/i.test(t) || /catalina|santo.?domingo|saona.*vip|vip.*saona/i.test(t) || (/party.?boat/i.test(t) && d.getMonth() === 0)); }
   function tourOf(el) { var x = el && el.closest ? el.closest('[data-tour]') : null; if (!x) x = document.querySelector('form.bk[data-tour]'); /* tarjeta rápida .qk del móvil: sin data-tour propio → el tour de la página */ return x ? (x.getAttribute('data-tour') || '') + ' ' + (x.getAttribute('data-slug') || '') : ''; }
@@ -1755,8 +1755,8 @@
     });
     // 3) páginas de hotel: el botón principal lleva la fecha a la página del tour (?date=) con un toque
     $$('.top-cta a.btn-sea[href*="#bk-side"]').forEach(function (a) {
-      var href = a.getAttribute('href') || ''; if (/samana|dolphin|delfin|private-boat|barco-privado/.test(href)) return;
-      var L = PL, d0 = firstDay(href), loc = { es: 'es-DO', fr: 'fr-FR', pt: 'pt-BR', de: 'de-DE', it: 'it-IT', pl: 'pl-PL' }[L] || 'en-US';
+      var href = a.getAttribute('href') || '', tk = href.charAt(0) === '#' ? location.pathname : href; /* 24-dic: en la página del propio tour el enlace es solo "#bk-side" y no se sabía qué tour era: ofrecía el 25-dic */ if (/samana|dolphin|delfin|private-boat|barco-privado/.test(tk)) return;
+      var L = PL, d0 = firstDay(tk), loc = { es: 'es-DO', fr: 'fr-FR', pt: 'pt-BR', de: 'de-DE', it: 'it-IT', pl: 'pl-PL' }[L] || 'en-US';
       var fQ = new Intl.DateTimeFormat(loc, { weekday: 'short', day: 'numeric', month: 'short' });
       var lab = function (d) { var o = {}; fQ.formatToParts(d).forEach(function (x) { o[x.type] = String(x.value).replace(/\.$/, ''); }); return L === 'en' ? o.weekday + ', ' + o.month + ' ' + o.day : o.weekday + ' ' + o.day + ' ' + o.month; };
       var qn = [X(L, 'Mañana', 'Tomorrow'), X(L, 'Pasado mañana', 'Day after')];
@@ -1764,7 +1764,7 @@
       var h = document.createElement('p'); h.className = 'dq-h'; h.textContent = a.textContent.trim() + ' · ' + X(L, '¿Cuándo vas?', 'When are you going?'); w.appendChild(h);
       var r = document.createElement('div'); r.className = 'dq-r';
       // 23-dic: el 24 y el 31-dic ofrecía "25-dic / 1-ene" en la Saona, que no sale (el calendario lo bloquea y el toque quedaba sin fecha)
-      var ds = []; for (var i = 0; ds.length < 2 && i < 5; i++) { var di = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + i); if (!noSale(href, di)) ds.push(di); }
+      var ds = []; for (var i = 0; ds.length < 2 && i < 5; i++) { var di = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + i); if (!noSale(tk, di)) ds.push(di); }
       ds.forEach(function (d) {
         var nm = relName(L, d);
         var b = document.createElement('a'); b.className = 'dq-b'; b.href = href.replace('#', (href.indexOf('?') > -1 ? '&' : '?') + 'date=' + iso(d) + '#');

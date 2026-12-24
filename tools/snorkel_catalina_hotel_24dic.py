@@ -164,7 +164,7 @@ def want():
     return w, T
 
 def main(check):
-    bad = []; w, T = want(); body = lambda x: x.split('<main', 1)[-1].split('</main>')[0]
+    bad = []; w, T = want(); body = lambda x: re.sub(r'<p class="fest" data-fest="24">.*?</p>', '', x.split('<main', 1)[-1].split('</main>')[0])  # la línea de festivos la pone festivos_catalina_sd_vip_24dic.py
     for f, s in w.items():
         p = R / f; cur = p.read_text(encoding='utf-8') if p.exists() else ''
         if check and f not in T and f.endswith('.html'): ok = A in cur  # otra herramienta puede tocar el resto de la página

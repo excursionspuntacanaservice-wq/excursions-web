@@ -34,6 +34,8 @@ const PAGES = ['saona-island-from-riu-republica.html', 'es/isla-saona-desde-riu-
     const p = await ctx.newPage(), r = await p.goto('http://localhost:8765/' + u); if (r.status() !== 200) errs.push(u + ' ' + r.status());
     await p.waitForTimeout(400);
     const q = await p.evaluate(() => [...document.querySelectorAll('.dp-qb')].map(x => x.dataset.d));
+    // 24-dic: ninguna otra fila de fechas de la página (dq) puede enlazar un día en que el tour no sale
+    if (!ok && await p.locator(`a[href*="date=${day}"]`).count()) errs.push(`${now} ${u}: un botón de fecha lleva a ${day}`);
     if (!q.length) errs.push(`${u}: sin atajos de fecha`);
     if (q.includes(day) !== ok) errs.push(`${now} ${u}: ${day} ${ok ? 'no se ofrece' : 'se ofrece'} (${q.join(', ')})`);
     await ctx.close();
