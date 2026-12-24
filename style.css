@@ -1132,7 +1132,7 @@ body.rs-on .save{display:none}
 .th-tour.th-v2:not(.th-x):has(img[src*="partyboat"])::after{background:linear-gradient(180deg,rgba(6,20,31,.6),rgba(6,20,31,.6) 30%,rgba(6,20,31,.62) 60%,rgba(6,20,31,.66) 80%,rgba(6,20,31,.82))}
 .tb-tour .tb-main>.trust-row+.intro{margin-top:var(--s6)}
 /* 24-dic: igual en snorkel y ATV (caras y ropa clara detrás del título) */
-.th-tour.th-v2:not(.th-x):has(img[src*="img/snorkel-"])::after,.th-tour.th-v2:not(.th-x):has(img[src*="img/atv-"])::after{background:linear-gradient(180deg,rgba(6,20,31,.5),rgba(6,20,31,.42) 30%,rgba(6,20,31,.45) 60%,rgba(6,20,31,.6) 80%,rgba(6,20,31,.78))}
+.th-tour.th-v2:not(.th-x):has(img[src*="img/snorkel-"])::after,.th-tour.th-v2:not(.th-x):has(img[src*="img/atv-"])::after,.th-tour.th-v2:not(.th-x):has(img[src*="img/dlf_hero"])::after{background:linear-gradient(180deg,rgba(6,20,31,.5),rgba(6,20,31,.42) 30%,rgba(6,20,31,.45) 60%,rgba(6,20,31,.6) 80%,rgba(6,20,31,.78))}
 /* 10-dic: paso 2 con WhatsApp al lado de Pagar (barra fija en móvil). Medir 17-dic: wa_step2b */
 .pay-row{display:flex;gap:8px;align-items:stretch}
 .pay-row>button.pay{flex:1 1 auto;min-width:0;margin:0}

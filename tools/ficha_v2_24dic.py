@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Snorkel, caballo y ATV con la primera pantalla de Saona / Party Boat (24-dic, 7 idiomas).
+"""Snorkel, caballo, ATV y delfines con la primera pantalla de Saona / Party Boat (24-dic, 7 idiomas).
 
 Antes: foto a pantalla completa, sin precio, sin fecha y sin opiniones hasta bajar. Ahora: precio, niños, recogida,
-cancelación, fecha + personas con total (snorkel) o fechas + botón (caballo, ATV), 3 fotos y reseñas de Google.
+cancelación, fecha + personas con total (snorkel) o botón de fecha (caballo, ATV, delfines), 3 fotos y reseñas de Google.
 No toca <title>, <h1>, <h2> existentes ni descripciones (medición #315 hasta el 28-dic).
 Además: snorkel y Party Boat dicen que desde Uvero Alto, Cap Cana y Macao cuestan $75 (lo que ya cobra el checkout).
 
@@ -65,9 +65,20 @@ ATV = dict(
     it=('Fango · grotta · campagna', 'Ciao! Vorrei prenotare il tour in quad', 'Scegli data e quad', 'Guidi il tuo quad'),
     pl=('Błoto · jaskinia · wieś', 'Dzień dobry! Chcę zarezerwować quada', 'Wybierz datę i quada', 'Prowadzisz własnego quada'),
 )
+DLF = dict(  # lema, WhatsApp, botón, línea de pago (EN/ES pagan en línea; los demás idiomas confirman por WhatsApp, data-mode="chat"), 3 datos
+    en=('One dolphin · turquoise water', "Hi! I'd like to swim with dolphins", 'Choose your date', 'Book online for dates more than 4 days away; for sooner, ask on WhatsApp', [('50 minutes with one dolphin', 'You book Funtastic and get the Explorer program'), ('Swimming is optional', 'You decide on the spot, same experience'), ('Minimum height 1 m', 'Kids go with an adult in the water')]),
+    es=('Un delfín · agua turquesa', '¡Hola! Quiero nadar con delfines', 'Elige tu fecha', 'Reserva en línea para fechas a más de 4 días; para antes, pregunta por WhatsApp', [('50 minutos con un delfín', 'Reservas Funtastic y recibes el programa Explorer'), ('Nadar es opcional', 'Decides en el momento, mismo trato'), ('Estatura mínima 1 m', 'Los niños van con un adulto en el agua')]),
+    fr=('Un dauphin · eau turquoise', 'Bonjour ! Je voudrais nager avec les dauphins', 'Choisir la date', 'Nous confirmons la disponibilité sur WhatsApp et vous envoyons le lien de paiement sécurisé', [('50 minutes avec un dauphin', 'Vous réservez Funtastic et recevez le programme Explorer'), ('Nager est facultatif', 'Vous décidez sur place, même expérience'), ('Taille minimale 1 m', 'Les enfants vont dans l’eau avec un adulte')]),
+    pt=('Um golfinho · água turquesa', 'Olá! Quero nadar com golfinhos', 'Escolher data', 'Confirmamos a disponibilidade no WhatsApp e enviamos o link de pagamento seguro', [('50 minutos com um golfinho', 'Você reserva o Funtastic e recebe o programa Explorer'), ('Nadar é opcional', 'Você decide na hora, mesma experiência'), ('Altura mínima 1 m', 'Crianças entram na água com um adulto')]),
+    de=('Ein Delfin · türkises Wasser', 'Hallo! Ich möchte mit Delfinen schwimmen', 'Datum wählen', 'Wir bestätigen die Verfügbarkeit auf WhatsApp und schicken Ihnen den sicheren Zahlungslink', [('50 Minuten mit einem Delfin', 'Sie buchen Funtastic und erhalten das Explorer-Programm'), ('Schwimmen ist optional', 'Sie entscheiden vor Ort, gleiches Programm'), ('Mindestgröße 1 m', 'Kinder gehen mit einem Erwachsenen ins Wasser')]),
+    it=('Un delfino · acqua turchese', 'Ciao! Vorrei nuotare con i delfini', 'Scegli la data', 'Confermiamo la disponibilità su WhatsApp e ti mandiamo il link di pagamento sicuro', [('50 minuti con un delfino', 'Prenoti Funtastic e ricevi il programma Explorer'), ('Nuotare è facoltativo', 'Decidi sul posto, stessa esperienza'), ('Altezza minima 1 m', 'I bambini entrano in acqua con un adulto')]),
+    pl=('Jeden delfin · turkusowa woda', 'Dzień dobry! Chcę pływać z delfinami', 'Wybierz datę', 'Potwierdzamy dostępność na WhatsApp i wysyłamy link do bezpiecznej płatności', [('50 minut z jednym delfinem', 'Rezerwujesz Funtastic i dostajesz program Explorer'), ('Pływanie jest opcjonalne', 'Decydujesz na miejscu, to samo doświadczenie'), ('Minimalny wzrost 1 m', 'Dzieci wchodzą do wody z dorosłym')]),
+)
+PERSONA = dict(en='per person', es='por persona', fr='par personne', pt='por pessoa', de='pro Person', it='a persona', pl='za osobę')
 FOTOS = {'snorkeling-punta-cana': ['snk_barco_turquesa', 'snk_catamaran_aereo', 'snk_familia_hombros'],
          'horseback-riding': ['hr_macao', 'hr_macao_ride', 'hr_macao_couple'],
-         'atv': ['ab_group', 'ab_cave', 'ab_tasting']}
+         'atv': ['ab_group', 'ab_cave', 'ab_tasting'],
+         'dolphin-explorer': ['dlf_kiss', 'dlf_swim', 'dlf_belly']}
 
 def one(rx, s, what):
     m = re.search(rx, s, re.S)
@@ -103,6 +114,13 @@ def oferta(l, slug, s):
         base = re.sub(r'(class="qk-t">[^<]*?)150', r'\g<1>130', base)
         base = re.sub(r'(qk-desk" href="#bk-side">[^<]*?)75', r'\g<1>65', base)
         items = pares(p, ['olas', 'vaso', 'barco']) + [(IC['pin'], rec, ZONA[l][2])]
+    elif slug == 'dolphin-explorer':
+        lema, msg, boton, pago, p = DLF[l]
+        base = re.sub(r'<div class="offer-top">.*?</div></div>', lambda m: '<div class="offer-top"><div class="offer-p"><b>$120</b><span>' + PERSONA[l] + '</span></div></div>', base, count=1)
+        base = re.sub(r'<p class="offer-sum">.*?</ul>', '', base, count=1, flags=re.S)
+        base = re.sub(r'<p class="v2-trust">.*?</p>', lambda m: '<p class="v2-trust">' + pago + '</p>', base, count=1)
+        base = re.sub(r'<p class="v2-tom">.*?</p>', '', base, count=1)  # "¿Vas mañana?" no aplica: a 4 días o menos se consulta
+        items = pares(p, ['olas', 'persona', 'sol']) + [(IC['pin'], rec, 'Punta Cana, Bávaro, Cap Cana, Uvero Alto')]
     elif slug == 'horseback-riding':
         lema, msg, boton, p = HOR[l]
         por = one(r'<div class="offer-p"><b>[^<]*</b><span>([^<]*)', cat, 'por adulto').group(1)
@@ -150,7 +168,7 @@ def build(l, slug, s):
 
 if __name__ == '__main__':
     mal = []
-    for slug in ['snorkeling-punta-cana', 'horseback-riding', 'atv', 'party-boat']:
+    for slug in ['snorkeling-punta-cana', 'horseback-riding', 'atv', 'dolphin-explorer', 'party-boat']:
         for l in LANGS:
             p = path(l, slug); s = rd(p)
             if '--check' in sys.argv:
@@ -167,4 +185,4 @@ if __name__ == '__main__':
     if '--check' in sys.argv:
         if ':has(img[src*="img/snorkel-"])::after' not in rd('style.css'): mal.append(('style.css', 'título legible sobre la foto de snorkel'))
         if mal: print('FALLA ficha v2', mal[:10]); sys.exit(1)
-        print('OK ficha v2: snorkel, caballo, ATV y precio de zona en 7 idiomas')
+        print('OK ficha v2: snorkel, caballo, ATV, delfines y precio de zona en 7 idiomas')
