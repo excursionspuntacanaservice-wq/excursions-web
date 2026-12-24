@@ -65,3 +65,6 @@ jobs:
       # 24-dic: Saona VIP junto a la clásica en hoteles de $75 y Party Boat/snorkel primero en la página de gracias
       - run: python3 tools/vip_junto_a_clasica_24dic.py --check
       - run: python3 tools/check_indexnow_solo_cambios.py
+      # 24-dic: el repo es público; nada de clientes, proveedores ni claves en el código
+      - run: python3 tools/check_sin_datos_personales_24dic.py
+      - run: python3 tools/saona_vista_cana_24dic.py --check  # 24-dic: Saona desde Vista Cana (hora aproximada, nunca en el título)

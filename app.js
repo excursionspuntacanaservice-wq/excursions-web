@@ -46,7 +46,7 @@
   function isSaona(t) { t = String(t || ''); return /saona/i.test(t) && !/vip|priva/i.test(t); }
   // Proveedor de Saona 12-dic-2026: la Saona no sale el 25 de diciembre ni el 1 de enero.
   function saonaOff(d) { return (d.getMonth() === 11 && d.getDate() === 25) || (d.getMonth() === 0 && d.getDate() === 1); }
-  // Días en que un tour no sale: Saona clásica y caballo 25-dic y 1-ene (Rancho Caribeño, Carlos 23-dic); Party Boat 1-ene (Infinity).
+  // Días en que un tour no sale: Saona clásica y caballo 25-dic y 1-ene (Carlos 23-dic); Party Boat 1-ene.
   // t = data-tour + data-slug o el href de la página. Los demás tours: sin dato, no se bloquean. Prueba: tools/check_festivos_manana_23dic.js
   function noSale(t, d) { t = String(t || ''); return saonaOff(d) && (isSaona(t) || /horse|caballo/i.test(t) || (/party.?boat/i.test(t) && d.getMonth() === 0)); }
   function tourOf(el) { var x = el && el.closest ? el.closest('[data-tour]') : null; if (!x) x = document.querySelector('form.bk[data-tour]'); /* tarjeta rápida .qk del móvil: sin data-tour propio → el tour de la página */ return x ? (x.getAttribute('data-tour') || '') + ' ' + (x.getAttribute('data-slug') || '') : ''; }
@@ -385,7 +385,7 @@
   function farHot(sl, v) { return farSlug(sl) && ZONE85.test(normH(v)); }
   var PK_GROUP = { 'saona-island': 'isl', 'saona-vip': 'isl', 'catalina-island': 'isl', 'santo-domingo': 'isl', 'party-boat': 'pb', 'snorkeling-punta-cana': 'snk', 'horseback-riding': 'hr', 'buggy': 'bg', 'atv': 'bg', 'dolphin-explorer': 'dlf' };
   PK.snk = PK.pb;
-  // Party Boat (Infinity Ocean, 8-dic): boats 11:30 AM (Mon/Wed/Fri only) and 2:30 PM → pickup 30 min earlier than the snorkeling table (12:00 / 3:00).
+  // Party Boat (8-dic): boats 11:30 AM (Mon/Wed/Fri only) and 2:30 PM → pickup 30 min earlier than the snorkeling table (12:00 / 3:00).
   PK.pb = PK.snk.map(function (r) { return [r[0]].concat(r.slice(1).map(function (t) { if (!t) return t; var p = t.split(':'), x = +p[0] * 60 + +p[1] - 30, h = Math.floor(x / 60); return (h <= 0 ? h + 12 : h) + ':' + ('0' + x % 60).slice(-2); })); });
   PK.pb.forEach(function (r) { if (r[0] === 'hard rock') r[2] = '1:00'; }); // confirmed by the provider 8-dic (guitar, 2:30 PM boat)
   // Dolphin Explorer (park table, 1-dec-2026): [hotel, early, mid-morning, midday]. Uvero Alto: mid-morning only.

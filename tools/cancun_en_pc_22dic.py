@@ -20,7 +20,7 @@ EN = 'isla-mujeres-catamaran-from-cancun.html'
 ES = 'es/catamaran-isla-mujeres-desde-cancun.html'
 SHELL = {'en': 'saona-island-for-uk-travelers.html', 'es': 'es/buggy-desde-hoteles-de-macao.html'}
 
-# Datos: llms.txt y títulos de excursionscancun.net al 24-dic-2026 (lista de recogidas de Joel).
+# Datos: llms.txt y títulos de excursionscancun.net al 24-dic-2026 (lista de recogidas de Cancún).
 HOTELS = [('Hard Rock Hotel Cancún', '7:35 AM', 'hard-rock-hotel-cancun'),
           ('Riu Cancún', '7:50 AM', 'riu-cancun'),
           ('Hyatt Ziva Cancún', '7:50 AM', 'hyatt-ziva-cancun'),
