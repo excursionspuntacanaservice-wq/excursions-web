@@ -1130,6 +1130,9 @@ body.rs-on .save{display:none}
 /* 8-dic: título legible sobre fotos con mucho detalle (Party Boat: ChatGPT aterriza y se va en 1ª pantalla) */
 .th-v2 h1,.th-tour.th-v2 h1{text-shadow:0 1px 3px rgba(0,0,0,.6),0 2px 18px rgba(0,0,0,.55)}
 .th-tour.th-v2:not(.th-x):has(img[src*="partyboat"])::after{background:linear-gradient(180deg,rgba(6,20,31,.6),rgba(6,20,31,.6) 30%,rgba(6,20,31,.62) 60%,rgba(6,20,31,.66) 80%,rgba(6,20,31,.82))}
+.tb-tour .tb-main>.trust-row+.intro{margin-top:var(--s6)}
+/* 24-dic: igual en snorkel y ATV (caras y ropa clara detrás del título) */
+.th-tour.th-v2:not(.th-x):has(img[src*="img/snorkel-"])::after,.th-tour.th-v2:not(.th-x):has(img[src*="img/atv-"])::after,.th-tour.th-v2:not(.th-x):has(img[src*="img/dlf_hero"])::after{background:linear-gradient(180deg,rgba(6,20,31,.5),rgba(6,20,31,.42) 30%,rgba(6,20,31,.45) 60%,rgba(6,20,31,.6) 80%,rgba(6,20,31,.78))}
 /* 10-dic: paso 2 con WhatsApp al lado de Pagar (barra fija en móvil). Medir 17-dic: wa_step2b */
 .pay-row{display:flex;gap:8px;align-items:stretch}
 .pay-row>button.pay{flex:1 1 auto;min-width:0;margin:0}
@@ -1143,3 +1146,18 @@ body.rs-on .save{display:none}
 /* 13-dic páginas de hotel: tabla de tours arriba, botón Reservar por fila */
 .art-tbl.hp-top{margin-top:.4rem}.art-tbl.hp-top td{vertical-align:top}.hp-bk{display:inline-block;margin-top:.35rem;padding:.35rem .8rem;border-radius:999px;background:var(--accent);color:#fff!important;font-weight:700;text-decoration:none;font-size:.9rem}
 .th-tour .lede.lede-facts{font-size:.98rem;line-height:1.5;max-width:62ch}
+/* 23-dic: buggy y ATV en móvil: la fecha se montaba sobre el "−" de Personas (320 y 360 px). Cada campo en su fila. Prueba: tools/check_salidas_y_buggy_23dic.js */
+form.bk .row2:has(> .dp){grid-template-columns:1fr}
+.seg input:disabled{cursor:not-allowed}
+.seg input:disabled+span{opacity:.45;text-decoration:line-through}
+.save-r input{min-width:0}
+@media(max-width:360px){.save-r{flex-wrap:wrap}}
+/* 24-dic: en el teléfono el botón del paso 1 quedaba bajo el pliegue de la hoja (Clarity 17–23 dic) */
+@media (max-width:979px){.modal form.bk:not(.st2) .bk-next{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 0 0 6px rgba(255,255,255,.92),0 10px 24px rgba(12,40,54,.28)}}
+.vip-alt{margin-top:16px}
+
+/* 24-dic: "¿Vienen más contigo?" en la página de gracias */
+.share-b{margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper)}
+.share-b h2{margin:0 0 6px;font-size:1.35rem}
+.share-b p{margin:0 0 14px}
+.share-r{display:flex;flex-wrap:wrap;gap:10px}

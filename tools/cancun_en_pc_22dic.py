@@ -20,12 +20,31 @@ EN = 'isla-mujeres-catamaran-from-cancun.html'
 ES = 'es/catamaran-isla-mujeres-desde-cancun.html'
 SHELL = {'en': 'saona-island-for-uk-travelers.html', 'es': 'es/buggy-desde-hoteles-de-macao.html'}
 
-# Datos: llms.txt y títulos de excursionscancun.net al 22-dic-2026 (lista de recogidas de Joel).
+# Datos: llms.txt y títulos de excursionscancun.net al 24-dic-2026 (lista de recogidas de Cancún).
 HOTELS = [('Hard Rock Hotel Cancún', '7:35 AM', 'hard-rock-hotel-cancun'),
           ('Riu Cancún', '7:50 AM', 'riu-cancun'),
           ('Hyatt Ziva Cancún', '7:50 AM', 'hyatt-ziva-cancun'),
           ('Moon Palace Cancún', '7:05 AM', 'moon-palace-cancun'),
-          ('Secrets Playa Mujeres', '7:50 AM', 'secrets-playa-mujeres')]
+          ('Secrets Playa Mujeres', '7:50 AM', 'secrets-playa-mujeres'),
+          # 24-dic: más hoteles enlazados para que Bing descubra sus páginas de Cancún (9 de 1.859 indexadas; medir 2-ene)
+          ('Planet Hollywood Cancún', '7:50 AM', 'planet-hollywood-cancun'),
+          ('Riu Dunamar', '7:40 AM', 'riu-dunamar'),
+          ('Atelier Playa Mujeres', '7:50 AM', 'atelier-playa-mujeres'),
+          ('Moon Palace The Grand Cancún', '7:05 AM', 'moon-palace-the-grand-cancun'),
+          ('Riu Palace Peninsula', '7:55 AM', 'riu-palace-peninsula'),
+          ('Grand Palladium Costa Mujeres', '8:00 AM', 'grand-palladium-costa-mujeres'),
+          ('Excellence Playa Mujeres', '7:45 AM', 'excellence-playa-mujeres'),
+          ('Majestic Elegance Costa Mujeres', '7:50 AM', 'majestic-elegance-costa-mujeres'),
+          ('Riu Palace Costa Mujeres', '7:40 AM', 'riu-palace-costa-mujeres'),
+          ('Iberostar Selection Cancún', '7:30 AM', 'iberostar-selection-cancun'),
+          ('Hyatt Zilara Cancún', '7:40 AM', 'hyatt-zilara-cancun'),
+          ('Dreams Sands Cancún', '7:50 AM', 'dreams-sands-cancun'),
+          ('Riu Palace Kukulcan', '7:40 AM', 'riu-palace-kukulcan'),
+          ('Riu Palace Las Américas', '7:50 AM', 'riu-palace-las-americas'),
+          ('Secrets The Vine Cancún', '7:35 AM', 'secrets-the-vine-cancun'),
+          ('Royalton Suites Cancún', '7:45 AM', 'royalton-suites-cancun'),
+          ('Club Med Cancún', '7:20 AM', 'club-med-cancun'),
+          ('Grand Oasis Cancún', '7:35 AM', 'grand-oasis-cancun')]
 
 T = {
  'en': dict(
@@ -59,7 +78,7 @@ T = {
        ('Can I book for tomorrow?', 'Yes. You can book online tonight for tomorrow on excursionscancun.net; the ticket arrives by email as soon as you pay.'),
        ('Can I cancel?', 'Yes, free cancellation up to 24 hours before, with a full refund.'),
        ('Where do I book and who do I contact?', 'On excursionscancun.net. Questions: WhatsApp +1 307 242 6393 or info@excursionscancun.net.')],
-  upd='Prices, departures and pickup times checked on December 22, 2026 against excursionscancun.net.',
+  upd='Prices, departures and pickup times checked on December 24, 2026 against excursionscancun.net.',
   f_h='Cancún on your list?', f_p='Book the Isla Mujeres catamaran on our Cancún site and cancel free up to 24 hours before.',
   wa='Ask on WhatsApp (Cancún)', wa_txt='Hi! I want to book the Isla Mujeres catamaran from Cancún.',
   llms='Isla Mujeres catamaran from Cancún (sister site excursionscancun.net): $99 with hotel pickup and dock fee'),
@@ -94,7 +113,7 @@ T = {
        ('¿Puedo reservar para mañana?', 'Sí. Puedes reservar en línea esta noche para mañana en excursionscancun.net; el ticket llega por correo en cuanto pagas.'),
        ('¿Puedo cancelar?', 'Sí, cancelación gratis hasta 24 horas antes, con reembolso completo.'),
        ('¿Dónde reservo y a quién escribo?', 'En excursionscancun.net. Dudas: WhatsApp +1 307 242 6393 o info@excursionscancun.net.')],
-  upd='Precios, salidas y horas de recogida revisados el 22 de diciembre de 2026 con excursionscancun.net.',
+  upd='Precios, salidas y horas de recogida revisados el 24 de diciembre de 2026 con excursionscancun.net.',
   f_h='¿Cancún en tu lista?', f_p='Reserva el catamarán a Isla Mujeres en nuestra web de Cancún y cancela gratis hasta 24 horas antes.',
   wa='Preguntar por WhatsApp (Cancún)', wa_txt='¡Hola! Quiero reservar el catamarán a Isla Mujeres desde Cancún.',
   llms='Catamarán a Isla Mujeres desde Cancún (web hermana excursionscancun.net): $99 con recogida en hotel y muelle'),
@@ -171,6 +190,21 @@ def build(lang):
     (R / t['out']).write_text(out, encoding='utf-8')
 
 
+# 24-dic: la página estaba huérfana; estas páginas generales la enlazan desde el pie (junto al enlace a la portada de Cancún)
+LINKS = ['index.html', 'about-us.html', 'how-to-book-and-pay.html', 'saona-island-pickup-by-hotel.html', 'punta-cana-excursion-prices.html',
+         'es/index.html', 'es/quienes-somos.html', 'es/como-reservar-y-pagar.html', 'es/isla-saona-recogida-por-hotel.html']
+def link_tag(f):
+    return (f' · <a data-cunhub="1" href="{ES[3:]}">Cancún: recogida por hotel</a>' if f.startswith('es/')
+            else f' · <a data-cunhub="1" href="{EN}">Cancún: pickup time by hotel</a>')
+
+def links():
+    for f in LINKS:
+        p = R / f; s = p.read_text(encoding='utf-8')
+        if link_tag(f) in s: continue
+        i = s.index('</a></p>', s.index('data-cancun="1"')) + 4
+        p.write_text(s[:i] + link_tag(f) + s[i:], encoding='utf-8')
+
+
 def sitemap():
     p = R / 'sitemap.xml'
     s = p.read_text()
@@ -212,9 +246,12 @@ def check():
         for no in (WA_PC, 'bk-side', 'data-tour', '$75'):
             if no in main: bad.append(f'{t["out"]}: cruce con Punta Cana ({no})')
         if 'sofia.js' in s or 'wa-fab' in s.split('</main>')[1]: bad.append(t['out'] + ': chat o WhatsApp flotante de Punta Cana')
+        if main.count(t['hotel_url'].split('{s}')[0]) < 20: bad.append(t['out'] + ': faltan enlaces a hoteles de Cancún')
         if re.search(r'propina|\btips?\b', main, re.I): bad.append(t['out'] + ': menciona propinas')
         if f'<loc>{D}{t["out"]}</loc>' not in sm: bad.append(t['out'] + ' fuera del sitemap')
         if f'({D}{t["out"]})' not in ll: bad.append(t['out'] + ' fuera de llms.txt')
+    for f in LINKS:
+        if link_tag(f) not in (R / f).read_text(encoding='utf-8'): bad.append(f + ': sin enlace a la página de Cancún')
     if bad:
         print('\n'.join(bad)); sys.exit(1)
     print('OK: página de Cancún (EN+ES) con datos y sin cruces')
@@ -224,4 +261,4 @@ if __name__ == '__main__':
     if '--check' in sys.argv:
         check()
     else:
-        build('en'); build('es'); sitemap(); llms(); check()
+        build('en'); build('es'); sitemap(); llms(); links(); check()

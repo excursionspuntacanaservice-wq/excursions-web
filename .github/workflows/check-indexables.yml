@@ -51,7 +51,30 @@ jobs:
       - run: python3 tools/saona_hotel_exacto_19dic.py --check
       - run: python3 tools/chatgpt_dice_mal_21dic.py --check
       - run: python3 tools/party_boat_grupo_55_21dic.py --check
+      - run: python3 tools/grupos_cada_uno_paga_23dic.py --check
+      - run: python3 tools/grupo_generico_24dic.py --check
       - run: python3 tools/saona_hotel_exacto_idiomas_22dic.py --check
       - run: python3 tools/cancun_en_pc_22dic.py --check
+      # 23-dic: fechas festivas y tour desk vs directo
+      - run: python3 tools/paginas_festivos_tour_desk_23dic.py --check
+      - run: python3 tools/enlaces_hoteles_portada_23dic.py --check
+      # 23-dic: precio por zona (snorkel/party boat $75, Saona Uvero $90) en las páginas de hotel = lo que cobra el checkout
+      - run: python3 tools/precio_hoteles_lejanos_23dic.py --check
+      - run: python3 tools/party_hotel_exacto_24dic.py --check  # 24-dic: Party Boat por hotel exacto
+      - run: python3 tools/uvero_saona_90_tablas_23dic.py --check  # 23-dic: Saona desde Uvero $90 (2–3 pers.) en todas las filas
+      # 24-dic: Saona VIP junto a la clásica en hoteles de $75 y Party Boat/snorkel primero en la página de gracias
+      - run: python3 tools/vip_junto_a_clasica_24dic.py --check
       - run: python3 tools/book_direct_23dic.py --check
       - run: python3 tools/check_indexnow_solo_cambios.py
+      # 24-dic: el repo es público; nada de clientes, proveedores ni claves en el código
+      - run: python3 tools/check_sin_datos_personales_24dic.py
+      - run: python3 tools/saona_vista_cana_24dic.py --check  # 24-dic: Saona desde Vista Cana (hora aproximada, nunca en el título)
+      - run: python3 tools/hotel_fechas_familia_24dic.py --check  # 24-dic: hotel exacto dice que la Saona no sale 25-dic ni 1-ene
+      - run: python3 tools/festivos_catalina_sd_vip_24dic.py --check  # 24-dic: Catalina, Santo Domingo y VIP dicen que no salen 25-dic ni 1-ene
+      - run: python3 tools/tabla_hoteles_24dic.py --check  # 24-dic: hora por hotel en "Saona mañana" y "tour desk o directo"
+      - run: python3 tools/ficha_v2_24dic.py --check  # 24-dic: snorkel, caballo y ATV con precio y fecha arriba; precio de zona de snorkel y Party Boat
+      - run: python3 tools/snorkel_catalina_hotel_24dic.py --check  # 24-dic: snorkel y Catalina por hotel exacto (13 hoteles, EN y ES), hora de las tablas y precio de zona
+      - run: python3 tools/recogidas_buggy_24dic.py --check && node tools/check_recogidas_buggy_24dic.js  # 24-dic: hora de recogida de buggy y ATV por hotel, una sola tabla en toda la web
+      - run: python3 tools/fechas_tours_24dic.py --check && node tools/check_fechas_tours_24dic.js  # 24-dic: fechas de cada tour escritas en HTML, iguales al calendario
+      - run: python3 tools/portada_fechas_24dic.py --check  # 24-dic: la portada enlaza Año Nuevo y las fechas de cada tour
+      - run: python3 tools/buggy_atv_hotel_24dic.py --check  # 24-dic: buggy y ATV por hotel exacto (30 hoteles, EN y ES), hora de la tabla vigente

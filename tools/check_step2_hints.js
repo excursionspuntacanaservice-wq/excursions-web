@@ -39,7 +39,7 @@ const srv = http.createServer((q, r) => {
     // corregir: escribir correo válido y hotel → pistas se ocultan
     const after = await p.evaluate(async (fid) => {
       const f = document.querySelector(fid);
-      const em = f.querySelector('[name=email]'); em.value = 'john@gmail.com'; em.dispatchEvent(new Event('input', { bubbles: true }));
+      const em = f.querySelector('[name=email]'); em.value = 'john@example.com'; em.dispatchEvent(new Event('input', { bubbles: true }));
       const h = f.querySelector('[name=hotel]'); h.value = 'Riu Palace Bavaro'; h.dispatchEvent(new Event('input', { bubbles: true }));
       return { hints: [...f.querySelectorAll('.fld-msg')].filter(x => !x.hidden).length, msgHidden: f.querySelector('.msg:not(.fld-msg)').hidden };
     }, fid);

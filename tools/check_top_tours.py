@@ -18,7 +18,11 @@ for L in ['', 'es/', 'fr/', 'de/', 'it/', 'pt/', 'pl/']:
 # 11-dic (Agente Web): caballo es la página de tour con más entradas desde ChatGPT (6 sesiones en 1 día) y no tenía fechas
 # en la primera pantalla del móvil -> marcador data-dq en el héroe de las 7 versiones; .th .dq-h legible sobre la foto.
 if '.th .dq-h' not in css: bad.append('style.css sin .th .dq-h')
-for f in ['saona-vip.html', 'es/saona-vip.html'] + [L + 'horseback-riding.html' for L in ['', 'es/', 'fr/', 'de/', 'it/', 'pt/', 'pl/']]:
+# 24-dic: caballo pasó a la ficha con precio (tools/ficha_v2_24dic.py); ahí app.js pone las fechas encima del botón .offer .hero-cta.
+for f in [L + 'horseback-riding.html' for L in ['', 'es/', 'fr/', 'de/', 'it/', 'pt/', 'pl/']]:
+    s = open(f, encoding='utf-8').read()
+    if 'class="offer"' not in s or 'hero-cta v2-cta" type="button" data-open="bk-modal"' not in s: bad.append(f + ' sin ficha con fechas')
+for f in ['saona-vip.html', 'es/saona-vip.html']:
     if 'data-dq="top"' not in open(f, encoding='utf-8').read(): bad.append(f + ' sin data-dq')
 if bad: print('\n'.join(bad)); sys.exit(1)
 print('tours top en portadas + fechas en primera pantalla de Saona/VIP OK')
