@@ -42,7 +42,7 @@ def thanks(s, f):
     e = s.index('</ul>', k) + 5
     return s[:e] + f'<p data-2t="1">{FAR[f].strip()}</p>' + s[e:]
 
-files = [(p, 'en') for p in sorted(R.glob('saona-island-from-*.html'))] + [(p, 'es') for p in sorted((R / 'es').glob('isla-saona-desde-*.html'))]
+files = [(p, 'en') for p in sorted(R.glob('saona-island-from-*.html'))] + [(R / 'saona-from-vista-cana.html', 'en')] + [(p, 'es') for p in sorted((R / 'es').glob('isla-saona-desde-*.html'))]
 bad, n, ch = [], 0, 0
 for p, lang in files:
     s = p.read_text(encoding='utf-8'); t, k = page(s, lang); n += k
