@@ -1149,3 +1149,5 @@ form.bk .row2:has(> .dp){grid-template-columns:1fr}
 .seg input:disabled+span{opacity:.45;text-decoration:line-through}
 .save-r input{min-width:0}
 @media(max-width:360px){.save-r{flex-wrap:wrap}}
+/* 24-dic: en el teléfono el botón del paso 1 quedaba bajo el pliegue de la hoja (Clarity 17–23 dic) */
+@media (max-width:979px){.modal form.bk:not(.st2) .bk-next{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 0 0 6px rgba(255,255,255,.92),0 10px 24px rgba(12,40,54,.28)}}

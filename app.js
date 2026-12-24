@@ -204,6 +204,8 @@
     } catch (e) {}
   })();
   function ev(name) { try { if (typeof window.clarity === 'function') window.clarity('event', name); } catch (e) {} }
+  // 24-dic: el onclick en línea de los enlaces a las reseñas de Google lo bloquea la CSP; el evento se manda desde aquí
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[onclick*="rev_google"]'); if (a) ev('rev_google'); }, true);
   // Página de UN hotel (tours-from-X / excursiones-desde-X / saona-island-from-X): el visitante de ChatGPT ya dijo su hotel.
   // Lo guardamos para que el formulario del tour y el WhatsApp lo traigan escrito (29-nov: había que escribirlo otra vez).
   var HOTEL_PG = (function () {
