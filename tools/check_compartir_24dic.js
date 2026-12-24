@@ -6,7 +6,7 @@ const ROOT = path.resolve(__dirname, '..'), CUN = fs.existsSync(path.join(ROOT, 
 const M = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' };
 const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': M[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 const CASOS = CUN ? [['/index.html', '/thanks.html', 'Riu Cancun'], ['/es/index.html', '/es/gracias.html', 'Riu Cancun']]
-  : [['/saona-island.html', '/thanks.html', 'Riu Republica'], ['/es/party-boat.html', '/es/thanks.html', 'Riu Republica'], ['/catalina-island.html', '/thanks.html', 'Riu Republica']];
+  : [['/saona-island.html', '/thanks.html', 'Riu Republica'], ['/es/party-boat.html', '/es/thanks.html', 'Riu Republica'], ['/catalina-island.html', '/thanks.html', 'Riu Republica'], ['/fr/saona-island.html', '/fr/thanks.html', 'Riu Republica']];
 const TEL = CUN ? [['/index.html', 360, 640]] : [['/fr/saona-island.html', 390, 664], ['/saona-island.html', 360, 640], ['/de/saona-island.html', 390, 664], ['/pl/saona-island.html', 390, 664]];
 (async () => {
   await new Promise(k => srv.listen(0, k)); const B = 'http://127.0.0.1:' + srv.address().port, bad = [], b = await chromium.launch();
