@@ -687,7 +687,18 @@
       if (hv) { var ct = curTime(); t += '. Hotel: ' + hv + (ct ? (X(L, ' (recogida ', ' (pickup ')) + ct.split(' · ')[0] + ')' : ''); }
       return t + '.';
     }
+    // 23-dic: las salidas que ese día o ese grupo no puede tomar se apagan solas (antes el aviso salía al tocar pagar y frenaba la compra):
+    // Party Boat 11:30 AM solo lun/mié/vie; snorkel 3:00 PM solo adultos. Prueba: tools/check_salidas_y_buggy_23dic.js
+    function syncShift() {
+      if (grp !== 'pb' && grp !== 'snk') return;
+      var rs = $$('.pk-shift input', form); if (rs.length < 2) return;
+      var dv = date && /^\d{4}-\d{2}-\d{2}$/.test(date.value) ? new Date(date.value + 'T12:00:00').getDay() : -1;
+      var no = grp === 'pb' ? (dv >= 0 && [1, 3, 5].indexOf(dv) < 0 ? 0 : -1) : (c && +c.value > 0 ? 1 : -1);
+      rs.forEach(function (x, i) { x.disabled = i === no; });
+      if (no >= 0 && (shiftIdx | 0) === no) { shiftIdx = 1 - no; rs[shiftIdx].checked = true; if (typeof showTime === 'function') showTime(); }
+    }
     function refresh() {
+      syncShift();
       var zw = zonaWa();
       if (pay) pay.textContent = zw === 'macao' ? X(L, 'Desde Macao: precio por WhatsApp', 'From Macao: price on WhatsApp') : zw ? X(L, 'Confirmar mi hotel por WhatsApp', 'Confirm my hotel on WhatsApp') : vipZone() ? X(L, 'Cap Cana y Macao: VIP por WhatsApp', 'Cap Cana and Macao: VIP on WhatsApp') : zLow() ? (zCap(hv0()) ? X(L, 'Mínimo 4 personas desde tu hotel · Reservar por WhatsApp', 'Min. 4 people from your hotel · Book on WhatsApp') : X(L, 'Mínimo 2 personas desde tu hotel · Reservar por WhatsApp', 'Min. 2 people from your hotel · Book on WhatsApp')) : T.book_total.replace('{t}', money(total()));
       var zn = $('.bk-zone-msg', form), z = zone85() || uvZone();
@@ -737,7 +748,7 @@
           lb.innerHTML = '<input type="radio" name="' + form.id + '-shift" value="' + i + '"' + (i === 0 ? ' checked' : '') + '><span></span>';
           $('span', lb).textContent = t; $('.seg', sh).appendChild(lb);
         });
-        pkSel.parentNode.insertBefore(sh, pkSel);
+        pkSel.parentNode.insertBefore(sh, pkSel); syncShift();
         $$('input', sh).forEach(function (r) { r.addEventListener('change', function () { shiftIdx = +r.value; showTime(); refresh(); }); });
       }
       pkTime = document.createElement('p'); pkTime.className = 'pk-time'; pkTime.setAttribute('aria-live', 'polite'); pkTime.hidden = true;

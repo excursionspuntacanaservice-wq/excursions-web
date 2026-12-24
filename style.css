@@ -1143,3 +1143,9 @@ body.rs-on .save{display:none}
 /* 13-dic páginas de hotel: tabla de tours arriba, botón Reservar por fila */
 .art-tbl.hp-top{margin-top:.4rem}.art-tbl.hp-top td{vertical-align:top}.hp-bk{display:inline-block;margin-top:.35rem;padding:.35rem .8rem;border-radius:999px;background:var(--accent);color:#fff!important;font-weight:700;text-decoration:none;font-size:.9rem}
 .th-tour .lede.lede-facts{font-size:.98rem;line-height:1.5;max-width:62ch}
+/* 23-dic: buggy y ATV en móvil: la fecha se montaba sobre el "−" de Personas (320 y 360 px). Cada campo en su fila. Prueba: tools/check_salidas_y_buggy_23dic.js */
+form.bk .row2:has(> .dp){grid-template-columns:1fr}
+.seg input:disabled{cursor:not-allowed}
+.seg input:disabled+span{opacity:.45;text-decoration:line-through}
+.save-r input{min-width:0}
+@media(max-width:360px){.save-r{flex-wrap:wrap}}
