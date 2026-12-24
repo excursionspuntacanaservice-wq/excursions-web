@@ -1652,3 +1652,4 @@ es/isla-saona-navidad-ano-nuevo.html
 saona-island-hotel-tour-desk-or-direct.html
 es/isla-saona-tour-desk-hotel-o-directo.html
 fr/ile-saona-hotel-ou-reservation-directe.html
+punta-cana-reading-week-party-boat.html

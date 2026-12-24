@@ -51,6 +51,8 @@ jobs:
       - run: python3 tools/saona_hotel_exacto_19dic.py --check
       - run: python3 tools/chatgpt_dice_mal_21dic.py --check
       - run: python3 tools/party_boat_grupo_55_21dic.py --check
+      - run: python3 tools/grupos_cada_uno_paga_23dic.py --check
+      - run: python3 tools/grupo_generico_24dic.py --check
       - run: python3 tools/saona_hotel_exacto_idiomas_22dic.py --check
       - run: python3 tools/cancun_en_pc_22dic.py --check
       # 23-dic: fechas festivas y tour desk vs directo
