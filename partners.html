@@ -213,7 +213,7 @@
 <label><span data-t="Nombre y apellido|First and last name">Nombre y apellido</span><input name="nombre" autocomplete="name" required maxlength="80"></label>
 <label><span data-t="WhatsApp (con código de país)|WhatsApp (with country code)">WhatsApp (con código de país)</span><input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+1 809 000 0000" maxlength="20"></label>
 <label><span data-t="Correo (opcional, te mandamos tu link)|Email (optional, we send you your link)">Correo (opcional, te mandamos tu link)</span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
-<label><span data-t="Hotel o empresa donde trabajas|Hotel or company you work for">Hotel o empresa donde trabajas</span><input name="hotel" required maxlength="120"></label>
+<label><span data-t="Hotel, empresa o parada donde trabajas|Hotel, company or taxi stand">Hotel, empresa o parada donde trabajas</span><input name="hotel" required maxlength="120" aria-describedby="sc-ind"><small id="sc-ind" data-t="Si trabajas por tu cuenta, escribe «independiente».|If you work on your own, write “independent”.">Si trabajas por tu cuenta, escribe «independiente».</small></label>
 <label><span data-t="¿A qué te dedicas?|What do you do?">¿A qué te dedicas?</span><select name="puesto" required>
 <option value="" data-t="Elige uno|Choose one">Elige uno</option>
 <optgroup label="Hotel" data-tl="Hotel|Hotel">
@@ -239,6 +239,8 @@
 <optgroup label="Transporte" data-tl="Transporte|Transport">
 <option value="Taxista" data-t="Taxista|Taxi driver">Taxista</option>
 <option value="Chofer de transfer" data-t="Chofer de transfer|Transfer driver">Chofer de transfer</option>
+<option value="Dueño de empresa de traslados" data-t="Dueño de empresa de traslados|Transfer company owner">Dueño de empresa de traslados</option>
+<option value="Rent a car" data-t="Rent a car|Car rental">Rent a car</option>
 <option value="Guía turístico" data-t="Guía turístico|Tour guide">Guía turístico</option>
 </optgroup>
 <optgroup label="Otro" data-tl="Otro|Other">
@@ -249,6 +251,7 @@
 <option value="" data-t="Elige uno|Choose one">Elige uno</option>
 <option value="wa" data-t="Me escribió Sofía por WhatsApp|Sofía on WhatsApp">Me escribió Sofía por WhatsApp</option>
 <option value="Instagram" data-t="Instagram|Instagram">Instagram</option>
+<option value="correo" data-t="Me escribieron por correo|By email">Me escribieron por correo</option>
 <option value="Video" data-t="Un video|A video">Un video</option>
 <option value="Carlos en persona" data-t="Carlos en persona|Carlos in person">Carlos en persona</option>
 <option value="Un compañero" data-t="Un compañero de trabajo|A coworker">Un compañero de trabajo</option>
