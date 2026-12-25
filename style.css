@@ -1161,3 +1161,9 @@ form.bk .row2:has(> .dp){grid-template-columns:1fr}
 .share-b h2{margin:0 0 6px;font-size:1.35rem}
 .share-b p{margin:0 0 14px}
 .share-r{display:flex;flex-wrap:wrap;gap:10px}
+
+/* 25-dic: en computadora el paso 2 mide ~1.600 px dentro de la columna (alto máximo = pantalla) y el botón de pagar quedaba fuera de la vista
+   en todas las pantallas comunes (1366×650, 1440×780, 1920×950). Se queda pegado abajo de la columna. Prueba: tools/check_pagar_visible_pc_25dic.js */
+@media (min-width:980px){.tb-side form.bk.st2 .pay-row{position:sticky;bottom:10px;z-index:6;background:#fff;border-radius:16px;box-shadow:0 0 0 6px rgba(255,255,255,.92),0 10px 24px rgba(12,40,54,.28)}
+.tb-side form.bk.st2 .pay-row>button.pay{position:static;box-shadow:none}}
+.bk-hh{cursor:pointer;text-decoration:underline;text-underline-offset:2px}

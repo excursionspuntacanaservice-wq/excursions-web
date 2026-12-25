@@ -1176,12 +1176,15 @@
       sumT.textContent = T.avail_ok.replace('{d}', dv ? dv.textContent : dIn.value);
       sumS.textContent = ppl + ' · ' + amount();
       var hh = $('[name=hotel]', fm); // la hora sale sola al elegir hotel: se dice aquí, donde miran al llegar
-      if (hh && !hh.value.trim() && PK_GROUP[fm.dataset.slug] && !(fm._sunset && fm._sunset())) { var sh = document.createElement('small'); sh.className = 'bk-hh'; sh.style.cssText = 'display:block;margin-top:4px;font-weight:600'; sh.textContent = X(L, 'Escribe tu hotel y ves tu hora de recogida.', 'Type your hotel to see your pickup time.'); sumS.appendChild(sh); }
+      if (hh && !hh.value.trim() && PK_GROUP[fm.dataset.slug] && !(fm._sunset && fm._sunset())) { var sh = document.createElement('small'); sh.className = 'bk-hh'; sh.style.cssText = 'display:block;margin-top:4px;font-weight:600'; sh.textContent = X(L, 'Escribe tu hotel y ves tu hora de recogida.', 'Type your hotel to see your pickup time.'); sh.addEventListener('click', function () { ev('hh_tap'); try { hh.focus(); } catch (e) {} }); /* 25-dic: Clarity ing8q9 tocó este aviso y no pasaba nada */ sumS.appendChild(sh); }
       showStep(2); ev('book_step2');
       saveRs(fm, { d: dIn.value, a: a ? a.value : '2', c: c ? c.value : '0', i: $('[name=infants]', fm) ? $('[name=infants]', fm).value : '0', amt: amount(), ppl: ppl });
       // en el celular no abrimos el teclado solo: tapaba "Aún no sé mi hotel", el correo y el botón de pago (Clarity 16-nov, kvryb7)
       var h = $('[name=hotel]', fm), touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
       if (h && !h.closest('[hidden]')) { if (touch) { try { sum.scrollIntoView({ block: 'start' }); } catch (e) {} } else { var em2 = $('[name=email]', fm); ((em2 && h.value.trim() && !em2.value.trim() && !em2.closest('[hidden]')) ? em2 : h).focus({ preventScroll: true }); } }
+      // 25-dic: en computadora la columna de reserva mide la pantalla y el paso 2 ~1.600 px: subimos la página hasta que la columna quede entera a la
+      // vista y la dejamos en "Paso 2", para que hotel, correo y el botón de pagar (pegado abajo) se vean sin bajar. Prueba: tools/check_pagar_visible_pc_25dic.js
+      try { var asd = fm.closest ? fm.closest('.tb-side') : null; if (asd && !touch) { var dy = asd.getBoundingClientRect().top - 16; if (dy > 0) window.scrollBy(0, dy); asd.scrollTop += note.getBoundingClientRect().top - asd.getBoundingClientRect().top - 14; } } catch (e) {}
     });
     sumE.addEventListener('click', function () { showStep(1); });
     // 8-dic: retomar la reserva guardada (fecha + personas) y dejarla en el paso 2

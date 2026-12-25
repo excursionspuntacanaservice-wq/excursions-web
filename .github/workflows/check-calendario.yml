@@ -29,6 +29,8 @@ jobs:
       - run: node tools/check_fechas_primera_pantalla_23dic.js
       # 23-dic: paso 2 con el hotel antes que el correo y la hora de recogida al escribirlo
       - run: (python3 -m http.server 8765 >/dev/null 2>&1 &) ; sleep 2; node tools/check_paso2_hotel_23dic.js
+      # 25-dic: en computadora el botón de pagar se ve al llegar al paso 2 (antes quedaba fuera de la pantalla)
+      - run: (python3 -m http.server 8766 >/dev/null 2>&1 &) ; sleep 2; node tools/check_pagar_visible_pc_25dic.js
       # 23-dic: buggy/ATV a 320-390 px, salidas imposibles apagadas (Party Boat 11:30, snorkel 3 PM con niños), hoja a 320 px
       - run: (python3 -m http.server 8765 >/dev/null 2>&1 &) ; sleep 2; node tools/check_salidas_y_buggy_23dic.js
       # 24-dic: en el teléfono el botón del paso 1 se ve al abrir la hoja, sin bajar
