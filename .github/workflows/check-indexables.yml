@@ -70,6 +70,7 @@ jobs:
       - run: python3 tools/check_sin_datos_personales_24dic.py
       - run: python3 tools/saona_vista_cana_24dic.py --check  # 24-dic: Saona desde Vista Cana (hora aproximada, nunca en el título)
       - run: python3 tools/hotel_fechas_familia_24dic.py --check  # 24-dic: hotel exacto dice que la Saona no sale 25-dic ni 1-ene
+      - run: python3 tools/zona_fechas_25dic.py --check  # 25-dic: zona, cadena y hotel dicen las fechas sin Saona
       - run: python3 tools/festivos_catalina_sd_vip_24dic.py --check  # 24-dic: Catalina, Santo Domingo y VIP dicen que no salen 25-dic ni 1-ene
       - run: python3 tools/tabla_hoteles_24dic.py --check  # 24-dic: hora por hotel en "Saona mañana" y "tour desk o directo"
       - run: python3 tools/ficha_v2_24dic.py --check  # 24-dic: snorkel, caballo y ATV con precio y fecha arriba; precio de zona de snorkel y Party Boat

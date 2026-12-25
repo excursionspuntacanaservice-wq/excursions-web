@@ -69,6 +69,7 @@ HOTELS_21 = [
     ('riu-palace-macao', 'riu-palace-macao', 'riu'),
     ('riu-palace-punta-cana', 'riu-palace-punta-cana', 'riu'),
     ('royalton-punta-cana', 'royalton-punta-cana', 'royalton'),
+    ('royalton-splash-punta-cana', 'royalton-splash-punta-cana', 'royalton'),
     ('serenade-punta-cana', 'serenade-punta-cana', None),
     ('sunscape-coco-punta-cana', 'sunscape-coco-punta-cana', None),
     ('the-westin-puntacana', 'the-westin-puntacana', None),
@@ -79,9 +80,8 @@ HOTELS_21 = [
 ]
 # 21-dic (2.ª tanda): Uvero Alto ($90 / niño $52.50, desde 2 personas; el $85 de 4+ no se escribe: check_uvero_15_17dic.py) y
 # Cap Cana ($85 / $42.50, mínimo 4 personas), con la hora FIJA de la tabla. Regla de PRECIOS-Y-REGLAS.md §1 y app.js
-# (UVERO, CAPC, zMin). Fuera: los de hora "aprox." (Secrets Tides, Wyndham Alltra), los que ya tienen página propia
-# con ese slug (Dreams Onyx, Secrets Cap Cana) y Royalton Splash (su página dice Bávaro $75 y el formulario lo trata
-# como Uvero: lo decide Carlos).
+# (UVERO, CAPC, zMin). Fuera: los de hora "aprox." (Secrets Tides, Wyndham Alltra) y los que ya tienen página propia
+# con ese slug (Dreams Onyx, Secrets Cap Cana). Royalton Splash es Bávaro $75 (Carlos, 25-dic).
 HOTELS_UVCC = [
     ('breathless-punta-cana', 'breathless-punta-cana', None),
     ('dreams-punta-cana', 'dreams-punta-cana', None),

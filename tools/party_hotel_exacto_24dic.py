@@ -4,7 +4,7 @@
 La hora sale de party-boat-from-bavaro-hotels.html (la tabla de Party Boat), nunca de la de Saona; si un hotel no estuviera ahí, falla.
 Precio: $65 por persona, 30 o más desde $55 (PRECIOS-Y-REGLAS.md, público desde el 21-dic). Solo añade.
 Medir 15-feb: leads de 8+ personas que nombren uno de estos hoteles.
-25-dic: MAS = otros 40 hoteles (Royalton Splash espera: su zona de precio está por decidir), página para parejas y amigos (hora y precio en el título, como las de Saona por hotel). Precio $65; $75 desde Uvero Alto,
+25-dic: MAS = otros 41 hoteles, página para parejas y amigos (hora y precio en el título, como las de Saona por hotel). Precio $65; $75 desde Uvero Alto,
 Macao y Cap Cana, igual que el cobro (app.js). La hora sale de la tabla de su zona; sin hora fija, falla. Medir 21-ene: impresiones y clics (base 0).
 Uso: python3 tools/party_hotel_exacto_24dic.py [--check]"""
 import html, json, pathlib, re, sys
@@ -18,7 +18,7 @@ LEJOS = {'cap-cana', 'macao', 'uvero-alto'}
 ZSH = {'en': 'party-boat-from-{}-hotels.html', 'es': 'es/party-boat-desde-hoteles-de-{}.html'}
 MAS = ['bahia-principe', 'barcelo-bavaro-beach', 'bavaro-princess', 'caribe-deluxe-princess', 'dreams-royal-beach', 'grand-palladium', 'iberostar-dominicana', 'iberostar-selection-bavaro', 'impressive-punta-cana',
        'lopesan-caoba-lagoon', 'lopesan-costa-bavaro', 'lopesan-serenity-bay', 'majestic-elegance', 'majestic-mirage', 'melia-caribe-beach', 'ocean-blue-and-sand', 'paradisus-palma-real', 'punta-cana-princess',
-       'riu-bambu', 'riu-naiboa', 'riu-palace-bavaro', 'riu-palace-macao', 'riu-palace-punta-cana', 'royalton-bavaro', 'royalton-punta-cana', 'secrets-royal-beach', 'vista-sol-punta-cana', 'whala-bavaro',
+       'riu-bambu', 'riu-naiboa', 'riu-palace-bavaro', 'riu-palace-macao', 'riu-palace-punta-cana', 'royalton-bavaro', 'royalton-punta-cana', 'royalton-splash-punta-cana', 'secrets-royal-beach', 'vista-sol-punta-cana', 'whala-bavaro',
        'catalonia-bavaro', 'serenade-punta-cana', 'hyatt-zilara-cap-cana', 'secrets-cap-cana', 'hard-rock-punta-cana', 'dreams-macao',
        'breathless-punta-cana', 'excellence-el-carmen', 'excellence-punta-cana', 'live-aqua-punta-cana', 'royalton-chic-punta-cana', 'wyndham-alltra-punta-cana']
 OUT = {'en': 'party-boat-from-{}.html', 'es': 'es/party-boat-desde-{}.html'}

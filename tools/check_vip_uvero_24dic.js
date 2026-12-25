@@ -1,6 +1,6 @@
 // Anti-regreso Carlos 24-dic-2026: Saona VIP desde Uvero Alto = $135 adulto / $75 niño también con 4 o más personas (antes $120 / $60).
 // La Saona clásica no cambia: Uvero 2–3 = $90 / $52.50, 4+ = $85 / $42.50. Bávaro VIP $120 / $60.
-// Mismo cálculo que Make 7586724 (checkout v9). Uso: python3 -m http.server 8765 (en la raíz) y node tools/check_vip_uvero_24dic.js
+// Mismo cálculo que Make 7588539 (checkout v10). Uso: python3 -m http.server 8765 (en la raíz) y node tools/check_vip_uvero_24dic.js
 const { chromium } = require('playwright');
 const assert = require('assert');
 (async () => {

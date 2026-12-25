@@ -1,9 +1,8 @@
 // 25-dic-2026: en las páginas por hotel de Party Boat, snorkel y Catalina, el precio escrito es el que cobra la reserva al abrirla
 // con ese hotel (2 adultos). Uso: python3 -m http.server 8765 (en la raíz) y node tools/check_precio_hotel_25dic.js
 const { chromium } = require('playwright'), fs = require('fs');
-const PEND = /royalton-splash/; // su zona de precio está por decidir (25-dic); al decidirse, quitar esta línea
 (async () => {
-  const pages = fs.readdirSync('.').filter((f) => /^(party-boat|snorkeling|catalina-island)-from-.*\.html$/.test(f) && !/-hotels\.html$/.test(f) && !PEND.test(f)), err = [];
+  const pages = fs.readdirSync('.').filter((f) => /^(party-boat|snorkeling|catalina-island)-from-.*\.html$/.test(f) && !/-hotels\.html$/.test(f)), err = [];
   const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
   await ctx.route(/^https?:\/\/(?!localhost)/, (r) => r.abort());
   const uno = async (p, f) => {
