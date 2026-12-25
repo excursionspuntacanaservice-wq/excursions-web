@@ -18,7 +18,7 @@ T = {'en': '{} <b>does not run on December 25, 2026 or January 1, 2027</b>. The 
      'pl': '{} <b>nie odbywa się 25 grudnia 2026 ani 1 stycznia 2027</b>. Kalendarz pokazuje tylko dni, w które jeździmy.'}
 CAT = re.compile(r'^(catalina-island|isla-catalina)(\.html$|-)'); SD = re.compile(r'^santo-domingo(\.html$|-)'); VIP = re.compile(r'^saona-vip\.html$')
 BUG = re.compile(r'^(dune-)?buggy(\.html$|-(atv-)?(from|desde|punta-cana-pr))'); ATV = re.compile(r'^atv\.html$')  # Carlos 24-dic: buggy y ATV tampoco
-# Snorkel y Samaná: provisional 24-dic
+# Carlos 25-dic: el 1-ene el snorkel SÍ sale (sus páginas ya no llevan aviso; pasado el 25-dic sale todos los días) y Samaná NO
 SNK = re.compile(r'^(snorkeling-punta-cana(-price)?\.html$|snorkel-punta-cana-precio\.html$|snorkel(ing)?-(from|desde)-)'); SAM = re.compile(r'^(samana(-tour-price)?|tour-samana-precio)\.html$')
 
 
@@ -28,6 +28,7 @@ def page(s, txt):
     elif 'class="noask"' in s: k = s.index('</p>', s.index('class="noask"')) + 4
     elif 'data-cancelled hidden></p>' in s: k = s.index('data-cancelled hidden></p>') + len('data-cancelled hidden></p>')  # VIP
     if 'class="tb-main"' in s and 'class="noask"' not in s and 'class="intro big"' in s: k = s.index('</p>', s.index('<p class="intro big">', s.index('class="tb-main"'))) + 4
+    if not txt: return s
     return s[:k] + f'<p class="fest" data-fest="24">{txt}</p>' + s[k:]
 
 
@@ -38,6 +39,7 @@ def files():
             i = 0 if CAT.match(p.name) else 1 if SD.match(p.name) else 2 if VIP.match(p.name) else 3 if BUG.match(p.name) else 4 if ATV.match(p.name) else 5 if SNK.match(p.name) else 6 if SAM.match(p.name) else None
             if i is None: continue
             s = p.read_text(encoding='utf-8')
+            if i == 5: yield p, s, ''; continue
             if 'http-equiv="refresh"' not in s: yield p, s, T[l].format(N[l][i])
 
 
@@ -47,8 +49,8 @@ if __name__ == '__main__':
         n += 1; t = page(s, txt)
         if t != s:
             ch += 1
-            if chk: bad.append(f'{p.relative_to(R)}: no dice que no sale el 25-dic ni el 1-ene')
+            if chk: bad.append(f'{p.relative_to(R)}: el aviso del 25-dic y el 1-ene no es el correcto')
             else: p.write_text(t, encoding='utf-8')
     if n < 70: bad.append(f'solo {n} páginas')
     if bad: sys.exit('\n'.join(bad[:20]) + f'\nFALLA ({len(bad)})')
-    print(f'OK Catalina, Santo Domingo, VIP, buggy, ATV, snorkel y Samaná: {n} páginas dicen los dos días sin salida' + ('' if chk else f', cambiadas {ch}'))
+    print(f'OK Catalina, Santo Domingo, VIP, buggy, ATV, snorkel y Samaná: {n} páginas con el aviso correcto de los dos días' + ('' if chk else f', cambiadas {ch}'))

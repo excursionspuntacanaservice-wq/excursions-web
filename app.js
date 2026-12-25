@@ -49,9 +49,9 @@
   // Días en que un tour no sale: Saona clásica y caballo 25-dic y 1-ene (Carlos 23-dic); Party Boat 1-ene.
   // 24-dic: Catalina, Santo Domingo y Saona VIP, tampoco salen esos dos días (confirmado 24-dic; el texto lo pone tools/festivos_catalina_sd_vip_24dic.py).
   // Buggy y ATV: tampoco esos dos días (Carlos 24-dic, tarjeta).
-  // Snorkel y Samaná: cerrados esos dos días de forma PROVISIONAL (24-dic, nadie ha confirmado que salgan). Para reabrir: revertir el PR de 24-dic.
+  // 25-dic, Carlos: el 1-ene-2027 el snorkel SÍ sale y Samaná NO. (El 25-dic quedaron cerrados los dos.)
   // t = data-tour + data-slug o el href de la página. Los demás tours no se bloquean. Prueba: tools/check_festivos_manana_23dic.js
-  function noSale(t, d) { t = String(t || ''); return saonaOff(d) && (isSaona(t) || /horse|caballo|buggy|\batv\b|quad|snorkel|schnorchel|saman[aá]/i.test(t) || /catalina|santo.?domingo|saona.*vip|vip.*saona/i.test(t) || (/party.?boat/i.test(t) && d.getMonth() === 0)); }
+  function noSale(t, d) { t = String(t || ''); return saonaOff(d) && (isSaona(t) || /horse|caballo|buggy|\batv\b|quad|saman[aá]/i.test(t) || (/snorkel|schnorchel/i.test(t) && d.getMonth() === 11) || /catalina|santo.?domingo|saona.*vip|vip.*saona/i.test(t) || (/party.?boat/i.test(t) && d.getMonth() === 0)); }
   function tourOf(el) { var x = el && el.closest ? el.closest('[data-tour]') : null; if (!x) x = document.querySelector('form.bk[data-tour]'); /* tarjeta rápida .qk del móvil: sin data-tour propio → el tour de la página */ return x ? (x.getAttribute('data-tour') || '') + ' ' + (x.getAttribute('data-slug') || '') : ''; }
   function firstDay(t) { var rd = new Date(Date.now() - 4 * 3600 * 1000), h = rd.getUTCHours();
     return new Date(rd.getUTCFullYear(), rd.getUTCMonth(), rd.getUTCDate() + (isSaona(t) ? (h < SAONA_H ? 0 : 1) : (h >= CUTOFF_H ? 2 : 1))); }
