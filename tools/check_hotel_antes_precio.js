@@ -16,7 +16,8 @@ const assert = require('assert');
   await set(h, 'Hard Rock Hotel'); assert.match(await pay.textContent(), /\$210/);
   // Carlos 16-dic 9:22 PM: Saona desde Uvero Alto +$15/persona: clásica $90 (2 = $180), VIP $135. Macao y Cap Cana siguen $85.
   await set(h, 'Excellence Punta Cana'); assert.match(await pay.textContent(), /\$180/);
-  await set(h, 'Royalton Splash Punta Cana'); assert.match(await pay.textContent(), /\$180/);
+  // Carlos 25-dic: Royalton Splash (Playa Arena Gorda) = precio de Bávaro
+  await set(h, 'Royalton Splash Punta Cana'); assert.match(await pay.textContent(), /\$150/);
   await set(h, 'Hyatt Ziva Cap Cana'); assert.match(await pay.textContent(), /4.*WhatsApp/);
   await f.locator('[name=adults]').evaluate((el) => { el.value = 1; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); });
   await set(h, 'Excellence Punta Cana'); assert.match(await pay.textContent(), /2.*WhatsApp/);

@@ -1957,3 +1957,7 @@ party-boat-from-royalton-chic-punta-cana.html
 es/party-boat-desde-royalton-chic-punta-cana.html
 party-boat-from-wyndham-alltra-punta-cana.html
 es/party-boat-desde-wyndham-alltra-punta-cana.html
+saona-island-from-royalton-splash-punta-cana.html
+es/isla-saona-desde-royalton-splash-punta-cana.html
+party-boat-from-royalton-splash-punta-cana.html
+es/party-boat-desde-royalton-splash-punta-cana.html

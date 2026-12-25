@@ -3,13 +3,13 @@
 Las páginas de Saona de hoteles de Uvero Alto no pueden mostrar $85, y el checkout apunta a Make 7483261 (v4)."""
 import glob, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
-HOT = re.compile(r"zoetry|sivory|excellence|finest|sirenis|breathless|secrets-tides|onyx|live-aqua|alltra|nickelodeon|chic|el-faro|dreams-punta-cana|royalton-splash", re.I)
+HOT = re.compile(r"zoetry|sivory|excellence|finest|sirenis|breathless|secrets-tides|onyx|live-aqua|alltra|nickelodeon|chic|el-faro|dreams-punta-cana", re.I)
 bad = []
 for f in glob.glob('**/*.html', recursive=True):
     b = os.path.basename(f)
     if 'saona' in b and HOT.search(b) and 'vip' not in b and re.search(r'\$85(?![\d.,])', open(f, encoding='utf-8').read()): bad.append(f + ': Saona desde Uvero con $85')
 a = open('app.js', encoding='utf-8').read()
-if 'cioa7xnectrh97vv7st76lsujgdks511' not in a: bad.append('app.js no apunta al checkout v9 (Make 7586724 = v8 7576430 = v7 7556085 = v6 7514136 + Party Boat/Snorkel $75 en zona lejana, incluye todo v4-v6)')
+if 'qlorcag9i7z5c9rr2fcmw6uwuj56v5ve' not in a: bad.append('app.js no apunta al checkout v10 (Make 7588539 = v9 7586724 + Royalton Splash Bávaro = v8 7576430 = v7 7556085 = v6 7514136 + Party Boat/Snorkel $75 en zona lejana, incluye todo v4-v6)')
 if '* (vip ? 135 : 90)' not in a: bad.append('app.js sin precio Uvero 90/135')
 if bad: print('\n'.join(bad)); sys.exit(1)
 print('OK Uvero Alto Saona $90 / VIP $135')
