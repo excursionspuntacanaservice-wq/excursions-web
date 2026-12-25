@@ -22,7 +22,8 @@ for (const [slug, files] of Object.entries(F)) for (const f of files) {
     const w = dt.toLocaleDateString(f.startsWith('es/') ? 'es-ES' : 'en-US', { weekday: 'long' });
     if (!x.includes(w)) err.push(`${f} ${iso}: día de la semana mal (${w})`);
     if (s === '1' && slug !== 'samana' && !x.includes(`${slug}.html?date=${iso}#bk-side`)) err.push(`${f} ${iso}: sin enlace a reservar`);
-    if (slug === 'party-boat' && s === '1' && x.includes('11:30') !== [1, 3, 5].includes(dt.getDay())) err.push(`${f} ${iso}: barco de las 11:30 mal`);
+    if (slug === 'party-boat' && iso === '2027-01-01') { if (/\d:\d\d/.test(x.replace(/<[^>]+>/g, ''))) err.push(`${f}: el 1-ene no puede llevar hora`); }
+    else if (slug === 'party-boat' && s === '1' && x.includes('11:30') !== [1, 3, 5].includes(dt.getDay())) err.push(`${f} ${iso}: barco de las 11:30 mal`);
   }
 }
 console.log(err.length ? err.slice(0, 20).join('\n') : `OK: ${n} fechas iguales al calendario`);

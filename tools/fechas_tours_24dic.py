@@ -27,7 +27,7 @@ T = {
     s=ISLA, c={'en': 'until 4:00 AM on the day of the tour', 'es': 'hasta las 4:00 AM del mismo día del tour'}, no='25,1'),
  'catalina-island': dict(f=('catalina-island-dates.html', 'es/isla-catalina-fechas.html'), n=('Catalina Island', 'Isla Catalina'), p=('$75 per adult', '$75 por adulto'), k=('$37.50 for kids 5–8, free for ages 0–4', '$37.50 niños de 5 a 8 años, gratis de 0 a 4'), s=ISLA, no='25,1'),
  'santo-domingo': dict(f=('santo-domingo-tour-dates.html', 'es/tour-santo-domingo-fechas.html'), n=('Santo Domingo city tour', 'Tour de Santo Domingo'), p=('$75 per adult', '$75 por adulto'), k=('$37.50 for kids 5–8, free for ages 0–4', '$37.50 niños de 5 a 8 años, gratis de 0 a 4'), s=ISLA, no='25,1', lunes=(' · panoramic version', ' · versión panorámica')),
- 'party-boat': dict(f=('party-boat-dates.html', 'es/party-boat-fechas.html'), n=('Party Boat', 'Party Boat'), p=('$65 per person', '$65 por persona'), k=('adults 18+ only', 'solo mayores de 18'), s={'en': '2:30 PM boat', 'es': 'Barco de las 2:30 PM'}, lmv=('11:30 AM and 2:30 PM boats', 'Barcos de 11:30 AM y 2:30 PM'), no='1'),
+ 'party-boat': dict(f=('party-boat-dates.html', 'es/party-boat-fechas.html'), n=('Party Boat', 'Party Boat'), p=('$65 per person', '$65 por persona'), k=('adults 18+ only', 'solo mayores de 18'), s={'en': '2:30 PM boat', 'es': 'Barco de las 2:30 PM'}, lmv=('11:30 AM and 2:30 PM boats', 'Barcos de 11:30 AM y 2:30 PM'), no='', ene=('time confirmed on WhatsApp', 'hora confirmada por WhatsApp')),
  'snorkeling-punta-cana': dict(f=('snorkeling-punta-cana-dates.html', 'es/snorkel-punta-cana-fechas.html'), n=('Catamaran snorkeling', 'Snorkel en catamarán'), p=('$65 per adult', '$65 por adulto'), k=('$32.50 for kids 2–12', '$32.50 niños de 2 a 12 años'),
     s={'en': '12:00 PM family boat · 3:00 PM adults-only boat', 'es': 'Barco familiar 12:00 PM · solo adultos 3:00 PM'}, no='25'),
  'horseback-riding': dict(f=('horseback-riding-punta-cana-dates.html', 'es/paseo-a-caballo-punta-cana-fechas.html'), n=('Horseback riding', 'Paseo a caballo'), p=('$75 per adult', '$75 por adulto'), k=('$37.50 for kids 2–12', '$37.50 niños de 2 a 12 años'),
@@ -75,6 +75,7 @@ def texto(slug, l):
     if t.get('duda'): d1 = 'We have not confirmed January 1, 2027 yet. Message us on WhatsApp before booking that day.' if en else 'El 1 de enero de 2027 todavía no está confirmado. Escríbenos por WhatsApp antes de reservar ese día.'
     elif '1' not in t['no'].split(','): d1 = f'Yes. {n} runs on Friday, January 1, 2027. You can book and pay online {c}.' if en else f'Sí. {n} sale el viernes 1 de enero de 2027. Reservas y pagas en línea {c}.'
     else: d1 = (f'No. {n} does not run on January 1, 2027. It runs on December 31, 2026 and again from January 2, 2027.' if en else f'No. {n} no sale el 1 de enero de 2027. Sale el 31 de diciembre de 2026 y otra vez desde el 2 de enero de 2027.')
+    if t.get('ene'): d1 += ' We confirm the boat time and your pickup on WhatsApp.' if en else ' Te confirmamos por WhatsApp la hora del barco y la recogida.'
     if pl: d1 = d1.replace('does not run', 'do not run').replace('It runs on', 'They run on').replace('no sale el', 'no salen el').replace('Sale el', 'Salen el')
     if slug == 'santo-domingo': faq.append(('What does the tour visit?', 'Los Tres Ojos is the first stop (you see it, no swimming), then the Colonial Zone. On Mondays it is the panoramic version.') if en else ('¿Qué se visita?', 'Los Tres Ojos es la primera parada (se ve, sin baño) y después la Zona Colonial. Los lunes es la versión panorámica.'))
     faq.append((f'{"Do" if pl else "Does"} {n} run on January 1?' if en else f'¿{n} {"salen" if pl else "sale"} el 1 de enero?', d1))
@@ -97,6 +98,7 @@ def tablas(slug, l):
         s, f = estado(t, d), fecha(d, l)
         if s:
             q = t['lmv'][i] if t.get('lmv') and d.weekday() in (0, 2, 4) else t['s'][l]
+            if t.get('ene') and (d.month, d.day) == (1, 1): q = t['ene'][i]
             if t.get('lunes') and d.weekday() == 0: q += t['lunes'][i]
             c = f if t.get('wa') else f'<a href="{slug}.html?date={d.isoformat()}#bk-side">{f}</a>'
             out += f'<tr data-d="{d.isoformat()}" data-s="1"><th scope="row">{c}</th><td>{"Runs" if en else "Sale"} · {e(q)}</td><td>{e(t["p"][i])}</td></tr>'
