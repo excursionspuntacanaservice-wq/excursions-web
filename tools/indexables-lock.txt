@@ -1970,3 +1970,5 @@ saona-island-from-royalton-splash-punta-cana.html
 es/isla-saona-desde-royalton-splash-punta-cana.html
 party-boat-from-royalton-splash-punta-cana.html
 es/party-boat-desde-royalton-splash-punta-cana.html
+saona-island-tours-compared.html
+es/isla-saona-comparar-excursiones.html

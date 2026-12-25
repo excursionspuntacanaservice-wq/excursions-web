@@ -198,14 +198,14 @@ def conf(zslug, pslug, chain):
               ('Back at the hotel', 'around 6:00 PM'), ('Price per adult', f'${p}'), ('Kids', f'Ages 5 to 8: ${k} · 0 to 4: free · 9 and up: adult price'),
               ('Payment', 'Card, in US dollars, on Stripe. No cash.'), ('Cancellation', 'Free up to 24 hours before')],
         how='<h2>How pickup works</h2><p>The bus waits 10 minutes at the pickup spot. We confirm your exact time on WhatsApp the day before the tour; the time on this page is the approximate one from our pickup table for this hotel.</p>'
-            '<h2>What is included</h2><p>Hotel pickup and drop-off, catamaran out with music and open bar (Dominican rum, soft drinks and water), speedboat back, natural pool stop, Dominican buffet lunch and guide. Not included: tips, beer, piña colada or premium drinks.</p>',
+            '<h2>What is included</h2><p>Hotel pickup and drop-off, catamaran out with music and open bar (Dominican rum, soft drinks and water), motor catamaran back, natural pool stop, national park entrance, Dominican buffet lunch and guide. Not included: tips, beer, piña colada or premium drinks.</p>',
         more=lambda chainf, zone: (f'<p>All tours with pickup at {html.escape(name)} (snorkeling, party boat, horseback, buggy): <a href="{zone}">tours from {html.escape(name)}</a>.'
               + (f' Other hotels of the same chain: <a href="{chainf}">Saona Island from your hotel</a>.' if chainf else '') +
               f' Another hotel? See the <a href="saona-island-pickup-by-hotel.html">pickup time for every hotel</a>. We are not affiliated with {html.escape(name)}; we are an independent agency that picks up at the hotel. <a href="about-us.html">About us</a>.</p>'),
         faq=[(f'Can I book Saona Island for tomorrow from {name}?', f'Yes. You can book and pay online until 4:00 AM Punta Cana time on the day of the tour. Pickup at {name} is around {t} at {sf_en}, ${p} per adult, free cancellation up to 24 hours before.'),
              (f'What time is Saona Island pickup at {name}?', f'Around {t}. The exact time is confirmed on WhatsApp the day before, and the bus waits 10 minutes.'),
              (f'Where is the pickup point at {name}?', f'At {sf_en}.' + conf_spot_en),
-             (f'How much is Saona Island from {name}?', f'${p} per adult and ${k} per child aged 5 to 8; children 0 to 4 are free. It includes pickup, catamaran, speedboat, lunch and an open bar of rum, soft drinks and water.'),
+             (f'How much is Saona Island from {name}?', f'${p} per adult and ${k} per child aged 5 to 8; children 0 to 4 are free. It includes pickup, catamaran out, motor catamaran back, lunch and an open bar of rum, soft drinks and water.'),
              ('How do I pay and can I cancel?', 'You pay by card on a Stripe page, in US dollars. Cancellation is free up to 24 hours before, with a full refund.')],
         upd='Price and pickup time checked against our pickup table on December %s, 2026.' % dia,
         home='Home', saona='Saona Island', wa=f'Hi! I want to do Saona Island. My hotel is {name}')
@@ -223,14 +223,14 @@ def conf(zslug, pslug, chain):
               ('Regreso al hotel', 'hacia las 6:00 PM'), ('Precio por adulto', f'${p}'), ('Niños', f'5 a 8 años: ${k} · 0 a 4: gratis · 9 o más: precio de adulto'),
               ('Pago', 'Tarjeta, en dólares, por Stripe. Sin efectivo.'), ('Cancelación', 'Gratis hasta 24 horas antes')],
         how='<h2>Cómo es la recogida</h2><p>El bus espera 10 minutos en el punto de recogida. La hora exacta te la confirmamos por WhatsApp el día antes del tour; la de esta página es la aproximada de nuestra tabla de recogidas para este hotel.</p>'
-            '<h2>Qué incluye</h2><p>Recogida y regreso a tu hotel, catamarán de ida con música y open bar (ron dominicano, refrescos y agua), regreso en lancha rápida, parada en la piscina natural, almuerzo buffet dominicano y guía. No incluye propinas, cerveza, piña colada ni bebidas premium.</p>',
+            '<h2>Qué incluye</h2><p>Recogida y regreso a tu hotel, catamarán de ida con música y open bar (ron dominicano, refrescos y agua), regreso en motomarán (catamarán con motor), parada en la piscina natural, entrada al parque nacional, almuerzo buffet dominicano y guía. No incluye propinas, cerveza, piña colada ni bebidas premium.</p>',
         more=lambda chainf, zone: (f'<p>Todas las excursiones con recogida en {html.escape(name)} (snorkel, party boat, caballos, buggy): <a href="{zone}">excursiones desde {html.escape(name)}</a>.'
               + (f' Otros hoteles de la misma cadena: <a href="{chainf}">Isla Saona desde tu hotel</a>.' if chainf else '') +
               f' ¿Otro hotel? Mira la <a href="isla-saona-recogida-por-hotel.html">hora de recogida de todos los hoteles</a>. No estamos afiliados a {html.escape(name)}; somos una agencia independiente que recoge en el hotel. <a href="quienes-somos.html">Quiénes somos</a>.</p>'),
         faq=[(f'¿Puedo reservar Isla Saona para mañana desde {name}?', f'Sí. Puedes reservar y pagar en línea hasta las 4:00 AM (hora de Punta Cana) del mismo día del tour. La recogida en {name} es hacia las {t} en {sf_es}, ${p} por adulto, cancelación gratis hasta 24 horas antes.'),
              (f'¿A qué hora me recogen en {name} para Isla Saona?', f'Hacia las {t}. La hora exacta se confirma por WhatsApp el día antes y el bus espera 10 minutos.'),
              (f'¿Dónde es el punto de recogida en {name}?', f'En {sf_es}.' + conf_spot_es),
-             (f'¿Cuánto cuesta Isla Saona desde {name}?', f'${p} por adulto y ${k} por niño de 5 a 8 años; los niños de 0 a 4 no pagan. Incluye recogida, catamarán, lancha, almuerzo y open bar de ron, refrescos y agua.'),
+             (f'¿Cuánto cuesta Isla Saona desde {name}?', f'${p} por adulto y ${k} por niño de 5 a 8 años; los niños de 0 a 4 no pagan. Incluye recogida, catamarán de ida, motomarán de vuelta, almuerzo y open bar de ron, refrescos y agua.'),
              ('¿Cómo se paga y se puede cancelar?', 'Se paga con tarjeta en una página de Stripe, en dólares. La cancelación es gratis hasta 24 horas antes, con reembolso completo.')],
         upd='Precio y hora de recogida revisados con nuestra tabla de recogidas el %s de diciembre de 2026.' % dia,
         home='Inicio', saona='Isla Saona', wa=f'¡Hola! Quiero ir a Isla Saona. Mi hotel es {name}')
@@ -242,19 +242,19 @@ VAR = {
  ('uv', 'en'): dict(adult=('$90 per adult', '$90 per adult, from 2 people'), kid=[],
     title=', from 2 people', h1=', from 2 people', prow='$90', krow=None, mrow=('Minimum', '2 people'),
     why=' Uvero Alto is outside the regular bus route for Saona Island, so pickup is direct at your hotel and the tour runs from 2 people.',
-    faq='$90 per adult and $52.50 per child aged 5 to 8, from 2 people; children 0 to 4 are free. It includes pickup, catamaran, speedboat, lunch and an open bar of rum, soft drinks and water.'),
+    faq='$90 per adult and $52.50 per child aged 5 to 8, from 2 people; children 0 to 4 are free. It includes pickup, catamaran out, motor catamaran back, lunch and an open bar of rum, soft drinks and water.'),
  ('uv', 'es'): dict(adult=('$90 por adulto', '$90 por adulto, desde 2 personas'), kid=[],
     title=', desde 2 personas', h1=', desde 2 personas', prow='$90', krow=None, mrow=('Mínimo', '2 personas'),
     why=' Uvero Alto queda fuera de la ruta normal del bus de Isla Saona, por eso la recogida es directa en tu hotel y la excursión sale desde 2 personas.',
-    faq='$90 por adulto y $52.50 por niño de 5 a 8 años, desde 2 personas; los niños de 0 a 4 no pagan. Incluye recogida, catamarán, lancha, almuerzo y open bar de ron, refrescos y agua.'),
+    faq='$90 por adulto y $52.50 por niño de 5 a 8 años, desde 2 personas; los niños de 0 a 4 no pagan. Incluye recogida, catamarán de ida, motomarán de vuelta, almuerzo y open bar de ron, refrescos y agua.'),
  ('cc', 'en'): dict(adult=('$85 per adult', '$85 per adult with a minimum of 4 people'), kid=[],
     title=', min. 4 people', h1=', minimum 4 people', prow='$85', krow=None, mrow=('Minimum', '4 people'),
     why=' Cap Cana is outside the regular bus route for Saona Island, so pickup is direct at your hotel and the tour runs from 4 people.',
-    faq='$85 per adult and $42.50 per child aged 5 to 8, with a minimum of 4 people; children 0 to 4 are free. It includes pickup, catamaran, speedboat, lunch and an open bar of rum, soft drinks and water.'),
+    faq='$85 per adult and $42.50 per child aged 5 to 8, with a minimum of 4 people; children 0 to 4 are free. It includes pickup, catamaran out, motor catamaran back, lunch and an open bar of rum, soft drinks and water.'),
  ('cc', 'es'): dict(adult=('$85 por adulto', '$85 por adulto con un mínimo de 4 personas'), kid=[],
     title=', mín. 4 personas', h1=', mínimo 4 personas', prow='$85', krow=None, mrow=('Mínimo', '4 personas'),
     why=' Cap Cana queda fuera de la ruta normal del bus de Isla Saona, por eso la recogida es directa en tu hotel y la excursión sale desde 4 personas.',
-    faq='$85 por adulto y $42.50 por niño de 5 a 8 años, con un mínimo de 4 personas; los niños de 0 a 4 no pagan. Incluye recogida, catamarán, lancha, almuerzo y open bar de ron, refrescos y agua.'),
+    faq='$85 por adulto y $42.50 por niño de 5 a 8 años, con un mínimo de 4 personas; los niños de 0 a 4 no pagan. Incluye recogida, catamarán de ida, motomarán de vuelta, almuerzo y open bar de ron, refrescos y agua.'),
 }
 def variante(c, lang, var):
     """Uvero Alto / Cap Cana: mismo molde, con la regla de personas de PRECIOS-Y-REGLAS.md dicha en cada sitio donde sale el precio."""

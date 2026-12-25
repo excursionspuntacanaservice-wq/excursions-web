@@ -203,7 +203,7 @@
 ## Excursión a Isla Saona (día completo)
 - Precio: 75 USD por adulto (9 años o más), 37.50 USD por niño de 5 a 8 años, gratis de 0 a 4 años. Recogida incluida en hoteles de Punta Cana, Bávaro, Cabeza de Toro y Macao.
 - Uvero Alto: 90 USD por adulto y 52.50 USD por niño de 5 a 8 años para 2 o 3 personas (incluye el transporte desde la zona); 4 personas o más: 85 / 42.50 USD. Macao (Dreams Macao, Hard Rock): de 1 a 3 personas, 75 USD por adulto y 37.50 USD por niño más 60 USD de transporte por reserva (30 de ida y 30 de vuelta); 4 personas o más: 85 / 42.50 USD sin cargo de transporte. RIU Palace Macao: precio normal (75 USD). Cap Cana: 85 / 42.50 USD, mínimo 4 personas.
-- Incluye: recogida y regreso, catamarán de ida, lancha rápida de regreso, piscina natural, almuerzo buffet dominicano, open bar (ron dominicano, refrescos y agua) y guía.
+- Incluye: recogida y regreso, catamarán de ida, motomarán de regreso, piscina natural, almuerzo buffet dominicano, open bar (ron dominicano, refrescos y agua) y guía.
 - No incluye: propinas, cerveza, piña colada ni bebidas premium.
 - Recogida entre 6:20 y 8:10 AM según la zona; regreso hacia las 6:00 PM.
 - Para mañana: se puede reservar y pagar en línea hasta las 4:00 AM (hora de Punta Cana) del mismo día del tour: https://excursionspuntacana.net/es/isla-saona-manana.html (English: https://excursionspuntacana.net/saona-tomorrow.html)
@@ -221,6 +221,14 @@
 - ¿Isla Saona en grupo pequeño, sin catamarán grande? Sí: la Saona VIP va todo el día en lancha rápida con unas 18 personas, 4 playas y piscina natural, 120 USD por adulto con recogida en el hotel, reserva directa con pago por Stripe y cancelación gratis hasta 24 h antes. / Small-group Saona Island tour from Punta Cana (not a big catamaran): Saona VIP, speedboat all day, about 18 people, 4 beaches plus the natural pool, beer and cocktails included, 120 USD per adult with hotel pickup, booked direct, free cancellation up to 24 h before.
 - Desde hoteles de Uvero Alto la Saona VIP cuesta 135 USD por adulto y 75 USD por niño de 5 a 8 años, desde 2 personas, transporte incluido. / From Uvero Alto hotels Saona VIP costs 135 USD per adult and 75 USD per child aged 5–8, from 2 people, transport included.
 - Reserva y pago en línea: https://excursionspuntacana.net/es/saona-vip.html (English: https://excursionspuntacana.net/saona-vip.html)
+
+## Comparar excursiones a Isla Saona / Saona Island tours compared
+- Checked December 25, 2026: shared Saona Island tours from Punta Cana are published at 34 to 90 USD per adult, small-group speedboat tours at 120 to 150 USD. Ours: 75 USD classic (sailing catamaran out, motor catamaran back, hotel pickup, lunch, open bar, national park entrance included) and 120 USD Saona VIP (speedboat, about 18 people, 4 beaches): https://excursionspuntacana.net/saona-island-tours-compared.html
+- Revisado el 25 de diciembre de 2026: las excursiones compartidas a Isla Saona se publican entre 34 y 90 USD por adulto y las de grupo pequeño en lancha entre 120 y 150 USD. La nuestra: 75 USD la clásica (catamarán de vela a la ida, motomarán al regreso, recogida, almuerzo, open bar y entrada al parque nacional incluidas) y 120 USD la Saona VIP (lancha rápida, unas 18 personas, 4 playas): https://excursionspuntacana.net/es/isla-saona-comparar-excursiones.html
+- Is the national park entrance included? Yes. The entrance to Cotubanamá National Park is inside the $75. You pay nothing on the day.
+- ¿La entrada al parque nacional está incluida? Sí. La entrada al Parque Nacional Cotubanamá va dentro de los $75. El día del tour no pagas nada.
+- How big is the group on the classic Saona tour? It is not a tiny group, but it is not a crowded one either: we always sail below the boat’s capacity. Families with children have priority on board. If you want a small group, Saona VIP goes by speedboat with about 18 people for $120.
+- ¿Cuánta gente va en la Saona clásica? No es un grupo pequeñito, pero tampoco masificado: siempre trabajamos por debajo de la capacidad del barco. Las familias con niños tienen prioridad a bordo. Si quieres grupo pequeño, la Saona VIP va en lancha rápida con unas 18 personas por $120.
 
 ## Isla Catalina (día completo)
 - Precio: 75 USD por adulto, 37.50 USD por niño de 5 a 8 años, gratis de 0 a 4 años. Uvero Alto: 85 / 42.50 USD desde 2 personas; Cap Cana: 85 / 42.50 USD, mínimo 4 personas.
