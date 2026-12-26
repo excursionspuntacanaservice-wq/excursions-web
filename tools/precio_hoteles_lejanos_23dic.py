@@ -29,7 +29,7 @@ def zone(s):
 
 def fix(s, z):
     if z in ('uvero', 'lejos'):
-        s = ROW.sub(lambda m: m.group(0).replace('$65', '$75') if SEA.search(m.group(0)) else m.group(0), s)
+        s = ROW.sub(lambda m: re.sub(r'(?<!Hard Rock: )\$65', '$75', m.group(0)) if SEA.search(m.group(0)) else m.group(0), s)
     if z == 'uvero':
         s = re.sub(r'((?:Saona Island|Isla Saona) )\$85(?=, snork)', r'\1$90', s)  # descripción, og y schema
         s = re.sub(r'(<h2>[^<]*)\$85(?![–\d])', r'\1$85–$90', s)  # "Por qué $85 en las islas": Saona $90, Catalina y Santo Domingo $85

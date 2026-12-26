@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """19-dic (Carlos 3:29 AM RD "Ponlo 85"): Saona, Catalina y Santo Domingo desde Macao
-(Hard Rock, Dreams Macao, Riu Palace Macao) = $85 por adulto / $42.50 niño 5-8, como cobra
+(Dreams Macao; Hard Rock ya no desde el 26-dic) = $85 por adulto / $42.50 niño 5-8, como cobra
 el checkout (ZONE85 en app.js) y PRECIOS-Y-REGLAS.md. El caballo de Macao NO cambia ($75).
 Uso: python3 tools/macao_85_19dic.py [--check]"""
 import re, glob, os, sys
@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HORSE = r'horse|caballo|cheval|pferd|reit|cavall|cavalo|konn|konie|jazd'
 ISL = r'saona|catalina|santo.?domingo|domingo'
 # Riu Palace Macao NO: está en el complejo Riu (Arena Gorda), recogida 7:25 con Bávaro, $75.
-MAC_PAGE = re.compile(r'(hard-rock|dreams-macao|macao-hotels|hoteles-de-macao)')
+MAC_PAGE = re.compile(r'(dreams-macao|macao-hotels|hoteles-de-macao)')
 
 def macao_page(n):
     # 22-dic: Party Boat y Snorkel desde Macao = $75 / niño $37.50 (Carlos 22-dic, +$10 zona lejana); no son Saona $85.
@@ -26,9 +26,12 @@ def fix_page(s):
         tr = s.rfind('<tr>', 0, m.start())
         if tr > s.rfind('</tr>', 0, m.start()) and re.search(r'href="[^"]*(snorkel|party-boat)', s[tr:m.start()]):
             continue
+        if tr > s.rfind('</tr>', 0, m.start()) and 'Hard Rock' in s[tr:m.start()] and 'Dreams Macao' not in s[tr:m.start()]:
+            continue  # 26-dic: fila del Hard Rock = precio normal
         # 22-dic: Saona desde Macao con 1–3 pers. = $75 + $60 de transporte (tools/saona_macao_22dic.py); no es Macao a $75.
         if '$60' in s[m.end():m.end() + 90] or s[m.end():m.end() + 3] == ' (4' or s[m.end():m.end() + 3] == ' (a':
             continue
+        if s[:m.start()].endswith('(Hard Rock: '): continue  # 26-dic: Hard Rock = precio normal
         rep = {'$75': '$85', '$37.50': '$42.50', '"price": "75"': '"price": "85"', '"price": "37.5"': '"price": "42.5"'}[m.group(0)]
         out.append(s[last:m.start()]); out.append(rep); last = m.end()
     out.append(s[last:]); return ''.join(out)
@@ -81,10 +84,10 @@ def run(check):
     bad = []
     for f in sorted(glob.glob(os.path.join(ROOT, '**/*.html'), recursive=True)):
         n = os.path.relpath(f, ROOT)
-        if re.search(HORSE, n) or n.startswith('flight'): continue
+        if re.search(HORSE, n) or n.startswith('flight') or 'hard-rock' in n: continue  # 26-dic: Hard Rock = precio normal
         s = open(f, encoding='utf-8').read(); t = s
         if macao_page(n): t = fix_page(t)
-        for rx, rp in ROWS: t = rx.sub(rp, t)
+        for rx, rp in ROWS: t = rx.sub(lambda m: m.group(0) if 'Hard Rock' in t[t.rfind('<tr', 0, m.start()):m.start()] else m.expand(rp), t)
         for a, b in TXT: t = t.replace(a, b)
         if t != s:
             if check: bad.append(n)

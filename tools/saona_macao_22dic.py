@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""22-dic-2026 (Carlos por voz, confirmado): Saona clásica desde Macao (Dreams Macao, Hard Rock; RIU Palace Macao NO)
+"""22-dic-2026 (Carlos por voz, confirmado): Saona clásica desde Macao (Dreams Macao; RIU Palace Macao y, desde el 26-dic, Hard Rock NO)
 con 1 a 3 personas = $75 por adulto / $37.50 niño 5-8 (niño = SUPUESTO nuestro) + $60 de transporte por reserva
 ($30 ida + $30 vuelta). 4 o más = $85 / $42.50 sin transporte. Catalina, Santo Domingo y Saona VIP desde Macao sin cambio.
 Mismo cálculo que el checkout (app.js mcTotal, Make 7556085 v7) y Sofía (pricing.js esMacao).
@@ -23,8 +23,8 @@ L = {
             N=' Saona z Macao dla 1–3 osób: $75 za osobę dorosłą + $60 za transport na rezerwację.'),
 }
 ISL = re.compile(r'saona|catalina|santo.?domingo|domingo|buggy|snorkel|party|caballo|horse|cheval|pferd|cavall|cavalo|koń|konn', re.I)
-DEDIC = re.compile(r'(saona|isla-saona).*(hard-rock|dreams-macao)')
-HUB = re.compile(r'(tours-from|excursiones-desde)-(dreams-macao|hard-rock-punta-cana|macao-hotels|hoteles-de-macao)')
+DEDIC = re.compile(r'(saona|isla-saona).*dreams-macao')
+HUB = re.compile(r'(tours-from|excursiones-desde)-(dreams-macao|macao-hotels|hoteles-de-macao)')
 SENT = [  # frases generales (tools/macao_85_19dic.py TXT) que dicen "Macao $85 desde 2" para Saona y Catalina
  ('en', 'from Macao, Cap Cana and Uvero Alto, <b>$85 (Uvero Alto: $90; Cap Cana minimum 4 people)</b>.'),
  ('es', 'desde Macao, Cap Cana y Uvero Alto, <b>$85 (Uvero Alto: $90) (mínimo 4 en Cap Cana, desde 2 en Macao y Uvero Alto)</b>.'),
@@ -65,7 +65,7 @@ def fix_rows(s, d):
     one = d['R']
     s = re.sub(r'(<th scope="row">Macao</th><td>)\$85(</td><td>)\$42\.50(</td>)', lambda m: f"{m.group(1)}$85 ({one}: {d['S']})" + f"{m.group(2)}$42.50 ({one}: $37.50){m.group(3)}", s)
     s = re.sub(r'(<th scope="row">Macao</th><td>[^<]*AM</td><td>)\$85(</td>)', lambda m: f"{m.group(1)}$85 ({one}: {d['S']}){m.group(2)}", s)
-    s = re.sub(r'(<th scope="row">Macao</th><td>Hard Rock, Dreams Macao · )\$85(</td>)', lambda m: f"{m.group(1)}$85 ({one}: {d['S']}){m.group(2)}", s)
+    s = re.sub(r'(<th scope="row">Macao</th><td>Hard Rock · \$75; Dreams Macao · )\$85(</td>)', lambda m: f"{m.group(1)}$85 ({one}: {d['S']}){m.group(2)}", s)
     return s
 
 def apply(n, s):
@@ -89,7 +89,7 @@ def run(check):
     bad = []
     for f in sorted(glob.glob(os.path.join(ROOT, '**/*.html'), recursive=True)):
         n = os.path.relpath(f, ROOT)
-        if n.startswith('flight'): continue
+        if n.startswith('flight') or 'hard-rock' in n: continue  # 26-dic: Hard Rock = precio normal
         s = open(f, encoding='utf-8').read(); t = apply(n, s)
         if t != s:
             if check: bad.append(n)

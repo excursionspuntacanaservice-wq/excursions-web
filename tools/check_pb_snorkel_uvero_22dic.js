@@ -9,7 +9,7 @@ const assert = require('assert');
   const set = (h, v) => h.evaluate((el, v) => { el.value = v; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); }, v);
   const num = (f, n, v) => f.locator(`[name=${n}]`).evaluate((el, v) => { el.value = v; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); }, v);
   for (const [page, cases] of [
-    ['party-boat.html', [['Excellence Punta Cana', 2, 0, '$150'], ['Hard Rock Hotel', 2, 0, '$150'], ['Sanctuary Cap Cana', 2, 0, '$150'], ['Riu Republica', 2, 0, '$130'], ['Riu Palace Macao', 2, 0, '$130']]],
+    ['party-boat.html', [['Excellence Punta Cana', 2, 0, '$150'], ['Hard Rock Hotel', 2, 0, '$130'], ['Sanctuary Cap Cana', 2, 0, '$150'], ['Riu Republica', 2, 0, '$130'], ['Riu Palace Macao', 2, 0, '$130']]],
     ['es/party-boat.html', [['Royalton CHIC Punta Cana', 2, 0, '$150'], ['Barcelo Bavaro Palace', 2, 0, '$130']]],
     ['snorkeling-punta-cana.html', [['Dreams Macao Beach', 2, 1, '$187.50'], ['Barcelo Bavaro Palace', 2, 1, '$162.50'], ['Riu Palace Macao', 2, 0, '$130'], ['Zoetry Agua', 2, 0, '$150']]],
   ]) {

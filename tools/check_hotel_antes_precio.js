@@ -13,7 +13,7 @@ const assert = require('assert');
   // Carlos 14-dic: Uvero Alto (y Macao) $85 desde 2 personas; Cap Cana $85 minimo 4
   // Carlos 22-dic: Saona desde Macao con 1–3 personas = $75 + $60 de transporte por reserva (2 = $210); 4+ $85
   await set(h, 'Dreams Macao'); assert.match(await pay.textContent(), /\$210/);
-  await set(h, 'Hard Rock Hotel'); assert.match(await pay.textContent(), /\$210/);
+  await set(h, 'Hard Rock Hotel'); assert.match(await pay.textContent(), /\$150/);  // Carlos 26-dic: Hard Rock dentro de la zona
   // Carlos 16-dic 9:22 PM: Saona desde Uvero Alto +$15/persona: clásica $90 (2 = $180), VIP $135. Macao y Cap Cana siguen $85.
   await set(h, 'Excellence Punta Cana'); assert.match(await pay.textContent(), /\$180/);
   // Carlos 25-dic: Royalton Splash (Playa Arena Gorda) = precio de Bávaro
