@@ -13,7 +13,7 @@ L = {'en': dict(g='tours-from-*.html', h1=r'(?:Tours|Excursions) from (.+?)(?::|
                 mal='From this area the minimum is 4 people.', bien='From this area it runs from 2 people.'),
      'es': dict(g='es/excursiones-desde-*.html', h1=r'Excursiones desde (.+?)(?::|$)', pre='Excursiones desde {}: ', hora=(', recogida {}', ' a las {}'), tr='transporte', rec=', recogida en hotel', min4=' (mín. 4)', saona='Isla Saona',
                 mal='Desde esta zona el mínimo es 4 personas.', bien='Desde esta zona sale desde 2 personas.')}
-LANGS = ['en']
+LANGS = ['en', 'es']
 txt = lambda x: re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', x))).strip()
 
 def titulo(s, l):
