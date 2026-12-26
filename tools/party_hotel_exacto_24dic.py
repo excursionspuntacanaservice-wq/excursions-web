@@ -68,7 +68,7 @@ def texts(l, h, a, b, slug):
         upd='Precios y horas revisados el 24 de diciembre de 2026.', home='Inicio', fh='¿Listo para el party boat?', fp='Elige tu fecha y paga con tarjeta. Si son 30 o más, pide el precio de tu grupo.')
 
 def texts2(l, h, a, b, slug, z):
-    p = 75 if z in LEJOS else 65; en = l == 'en'; usd = lambda n: f'${n:,}'; P = usd(p); zp = ZSH[l].format(z).split('/')[-1]
+    p = 75 if z in LEJOS and slug != 'hard-rock-punta-cana' else 65; en = l == 'en'; usd = lambda n: f'${n:,}'; P = usd(p); zp = ZSH[l].format(z).split('/')[-1]
     la = lambda x: 'la' if x.startswith('1:') else 'las'
     hay = lambda f: (R / ('' if en else 'es') / f).exists()
     otros = [(f'snorkeling-from-{slug}.html', f'Snorkeling from {h}'), (f'saona-island-from-{slug}.html', f'Saona Island from {h}')] if en else [(f'snorkel-desde-{slug}.html', f'Snorkel desde {h}'), (f'isla-saona-desde-{slug}.html', f'Isla Saona desde {h}')]

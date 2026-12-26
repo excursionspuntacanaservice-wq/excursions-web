@@ -10,7 +10,7 @@ Datos (nada inventado):
   que pickupTime(): la clave más larga contenida en el nombre del hotel. Punto: L = lobby, B = barrera (entrada),
   M = meeting point de excursiones; sin letra = "entrada o lobby, se confirma por WhatsApp" (texto de las páginas
   de cadena).
-- Precio: ZONE85 de app.js (Macao = Hard Rock y Dreams Macao, $85 / niño $42.50; resto $75 / $37.50).
+- Precio: ZONE85 de app.js (Macao = Dreams Macao, $85; Hard Rock normal desde el 26-dic / niño $42.50; resto $75 / $37.50).
   Un hotel de Uvero Alto (regla +$15 con 2–3 personas) NO se crea aquí.
 - Nombre y zona: los de la página de zona tours-from-<slug> / excursiones-desde-<slug> del mismo hotel; la
   fila de Isla Saona de esa página debe tener la MISMA hora y precio (si no, --check falla).
@@ -143,6 +143,7 @@ def pickup(hotel):
 
 def price(hotel):
     h = norm(hotel)
+    if re.search(r' hard ?rock ', h): return ('75', '37.50', None)  # Carlos 26-dic: Hard Rock dentro de la zona, precio normal
     if CAPC.search(h): return ('85', '42.50', 'cc')  # Cap Cana: mínimo 4 personas
     if UVERO.search(h) and not re.search(r' (macao|hard rock) ', h): return ('90', '52.50', 'uv')  # Uvero: 2–3 pers. $90; 4+ $85
     if ZONE85.search(h) and not re.search(r' riu (palace )?macao ', h): return ('85', '42.50', None)

@@ -36,7 +36,7 @@ def rows(t, l):
     return d
 
 def texts(t, l, h, z, hs, pt, slug):
-    far, en = z in LEJOS, l == 'en'
+    far, en = z in LEJOS and slug != 'hard-rock-punta-cana', l == 'en'  # Hard Rock: precio normal (Carlos 26-dic)
     p = (75 if far else 65) if t == 'snk' else (85 if far else 75); k = p / 2 if t == 'cat' or far else 32.5
     P, K, dos, fam = usd(p), usd(k), usd(2 * p), usd(2 * p + 2 * k)
     zl = TOUR[t]['zona'][l].format(z).split('/')[-1]; otro = 'cat' if t == 'snk' else 'snk'

@@ -29,13 +29,13 @@ TM = {
 }
 LANGS = ['', 'es/', 'fr/', 'de/', 'pt/', 'it/', 'pl/']
 ROW_OLD = '<td>Hard Rock, Dreams Macao</td>'
-ROW_NEW = '<td>Hard Rock, Dreams Macao · $85</td>'
+ROW_NEW = '<td>Hard Rock · $75; Dreams Macao · $85</td>'  # Hard Rock: precio normal (Carlos 26-dic)
 SA = {
- '': [('Cap Cana and Uvero Alto: $85 (Uvero Alto: $90) adult', 'Cap Cana, Macao (Hard Rock, Dreams Macao) and Uvero Alto: $85 (Uvero Alto: $90) adult'),
-      ('pickup in Cap Cana or Uvero Alto (', 'pickup in Cap Cana, Macao (Hard Rock, Dreams Macao) or Uvero Alto ('),
+ '': [('Cap Cana and Uvero Alto: $85 (Uvero Alto: $90) adult', 'Cap Cana, Macao (Dreams Macao) and Uvero Alto: $85 (Uvero Alto: $90) adult'),
+      ('pickup in Cap Cana or Uvero Alto (', 'pickup in Cap Cana, Macao (Dreams Macao) or Uvero Alto ('),
       ('with the name of the complex or the address and we confirm the exact spot and time before you pay.',
        'with the name of the complex or a map pin and we tell you your pickup point and time within minutes.')],
- 'es/': [('Cap Cana y Uvero Alto: $85 (Uvero Alto: $90) por adulto', 'Cap Cana, Macao (Hard Rock, Dreams Macao) y Uvero Alto: $85 (Uvero Alto: $90) por adulto')],
+ 'es/': [('Cap Cana y Uvero Alto: $85 (Uvero Alto: $90) por adulto', 'Cap Cana, Macao (Dreams Macao) y Uvero Alto: $85 (Uvero Alto: $90) por adulto')],
 }
 DF = {
  'dolphin-explorer.html': ('Dolphin Explorer Punta Cana: Funtastic $120 now includes the Explorer program',
@@ -89,7 +89,7 @@ def check(solo=None):
         if ROW_OLD in t or t.count(ROW_NEW[:-5]) < 1: bad.append(d + 'saona-island.html: fila Macao de la tabla sin $85')
     t = rd(R('saona-island.html'))
     if 'before you pay.</p></details><details><summary>What should I bring' in t: bad.append('saona-island.html: FAQ Airbnb vuelve a decir "before you pay"')
-    if 'Macao (Hard Rock, Dreams Macao) or Uvero Alto' not in t: bad.append('saona-island.html: Offer $85 sin Macao')
+    if 'Macao (Dreams Macao) or Uvero Alto' not in t: bad.append('saona-island.html: Offer $85 sin Macao')
     for p, (a, b) in DF.items():
         m = re.search(r'<title>(.*?)</title>', rd(R(p))).group(1)
         if '$120' not in m or not re.search(r'[Dd]olphins|delfines', m) or not re.search(r'[Pp]ickup|recogida', m):
