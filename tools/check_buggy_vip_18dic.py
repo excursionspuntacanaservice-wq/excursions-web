@@ -16,6 +16,6 @@ for f in glob.glob('*.html') + glob.glob('*/*.html') + ['llms.txt']:
     s = open(f, encoding='utf-8').read()
     for m in re.finditer(r'(?i)(?:famil\w*|rodzinn\w*)[ -](?:buggy )?VIP\b|\bVIP[ -](?:buggy )?(?:famil|rodzin)', s):
         bad.append(f'{f}: el familiar ($135/$180) vuelve a llamarse VIP: {s[max(0, m.start() - 40):m.end() + 40]}')
-if 'u9qw4wm8wxfz3ekwdor9j8jsl3b71tlg' not in open('app.js', encoding='utf-8').read(): bad.append('app.js no apunta al checkout v11 (Make 7603112 = v10 7588539 + Hard Rock Bávaro = v9 7586724 + Royalton Splash Bávaro = v8 7576430 = v7 7556085, incluye v5/v6)')
+if 'mhh0nd1zydpztoy6sqihbr769qg8dgpb' not in open('app.js', encoding='utf-8').read(): bad.append('app.js no apunta al checkout v12 (Make 7608600 = v11 7603112 + delfines desde mañana = v10 7588539 + Hard Rock Bávaro = v9 7586724 + Royalton Splash Bávaro = v8 7576430 = v7 7556085, incluye v5/v6)')
 print('\n'.join(bad[:30]) or 'OK buggy VIP 18-dic')
 sys.exit(1 if bad else 0)
