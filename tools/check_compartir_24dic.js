@@ -9,7 +9,7 @@ const CASOS = CUN ? [['/index.html', '/thanks.html', 'Riu Cancun'], ['/es/index.
   : [['/saona-island.html', '/thanks.html', 'Riu Republica'], ['/es/party-boat.html', '/es/thanks.html', 'Riu Republica'], ['/catalina-island.html', '/thanks.html', 'Riu Republica'], ['/fr/saona-island.html', '/fr/thanks.html', 'Riu Republica']];
 const TEL = CUN ? [['/index.html', 360, 640]] : [['/fr/saona-island.html', 390, 664], ['/saona-island.html', 360, 640], ['/de/saona-island.html', 390, 664], ['/pl/saona-island.html', 390, 664]];
 (async () => {
-  await new Promise(k => srv.listen(0, k)); const B = 'http://127.0.0.1:' + srv.address().port, bad = [], b = await chromium.launch();
+  await new Promise(k => srv.listen(+process.env.PORT || 0, k)); const B = 'http://127.0.0.1:' + srv.address().port, bad = [], b = await chromium.launch();
   const nueva = async (w, h) => { const c = await b.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true }); await c.route(u => !u.href.startsWith(B), r => r.abort()); return c; };
   // un día de la semana que sale todo: miércoles, a más de 10 días y lejos de festivos
   const d = new Date(Date.now() + 14 * 864e5); while (d.getUTCDay() !== 3 || (d.getUTCMonth() === 0 && d.getUTCDate() < 3) || (d.getUTCMonth() === 11 && d.getUTCDate() > 23)) d.setUTCDate(d.getUTCDate() + 1);
@@ -20,7 +20,7 @@ const TEL = CUN ? [['/index.html', 360, 640]] : [['/fr/saona-island.html', 390, 
     const pon = h => p.evaluate(o => localStorage.setItem('epc_resume', JSON.stringify(o)), { p: tour, slug: 'x', tour: 'Tour', d: F, t: Date.now(), hotel: h, email: 'jordy@example.com' });
     await pon('Calle Aruba 145'); await p.reload();
     const copia = async () => { await p.evaluate(() => { window.__c = ''; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: t => { window.__c = t; return Promise.resolve(); } } }); }); await p.locator('.share-b button').nth(1).click(); return p.evaluate(() => window.__c); };
-    let u = await copia(); if (/Aruba|145/.test(u)) bad.push(gracias + ': la dirección va en el link');
+    let u = await copia(); if (/Aruba|145/.test(u.replace(B, ''))) bad.push(gracias + ': la dirección va en el link');
     await pon(hotel); await p.reload(); u = await copia();
     if (!u.includes(tour + '?date=' + F) || !u.includes('utm_source=share') || /example|@/.test(u)) bad.push(gracias + ': link mal formado');
     await p.reload(); if (!await p.locator('.share-b').count()) bad.push(gracias + ': se pierde al recargar');
