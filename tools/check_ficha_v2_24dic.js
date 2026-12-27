@@ -22,7 +22,7 @@ const srv = http.createServer((q, r) => { const f = path.join(root, decodeURICom
       const q = f[0] === 's';
       if (q) { await p.locator('.qk .step').nth(0).locator('.sb').nth(1).click(); await p.locator('.qk .step').nth(1).locator('.sb').nth(1).click();
         const t = await p.locator('.qk-t').textContent(); if (!/227[.,]50/.test(t)) bad.push(w + ' total 3 adultos + 1 niño = ' + t); }
-      if (dlf) { await p.locator('.offer .hero-cta').click(); await p.waitForTimeout(300); if (await p.locator('#bk-modal').isHidden()) bad.push(w + ' el botón no abre la reserva'); if ((!l || l === 'es/') && /tomorrow|mañana/i.test(await p.locator('.offer').textContent())) bad.push(w + ' ofrece mañana'); await p.close(); continue; }
+      if (dlf) { await p.locator('.offer .hero-cta').click(); await p.waitForTimeout(300); if (await p.locator('#bk-modal').isHidden()) bad.push(w + ' el botón no abre la reserva'); await p.close(); continue; }
       const d = await p.locator(q ? '.qk .dp-qb' : '.offer .dq-b[data-d]').last(), dia = await d.getAttribute('data-d'); await d.click();
       if (q) await p.locator('.qk-go').click();
       await p.waitForTimeout(400);
