@@ -45,7 +45,10 @@ function serve() {
             const pop = [...document.querySelectorAll('.dp-pop')].some(x => !x.hidden && x.offsetParent !== null);
             const m = document.getElementById('bk-modal'); return { pop, sheet: !!(m && !m.hidden), y: scrollY, path: location.pathname };
           });
-          if (!st.pop && !st.sheet && Math.abs(st.y - y0) < 40 && st.path === '/' + u) errs.push(name + ' ' + u + ' ' + sel + ': tocar no hace nada');
+          const pkRow = await el.evaluate(e => /pickup|pick-up|recogida|ramassage|prise en charge|recolha|busca no hotel|abholung|prelievo|odbi/i.test(e.textContent || ''));
+          if (pkRow) { if (Math.abs(st.y - y0) < 40) errs.push(name + ' ' + u + ' ' + sel + ': fila de recogida no baja a la tabla'); }
+          // 28-dic: en vivo el calendario se abría y se cerraba en el mismo toque; ahora se exige calendario abierto u hoja
+          else if (!st.pop && !st.sheet) errs.push(name + ' ' + u + ' ' + sel + ': tocar no abre el calendario ni la reserva');
         } catch (e) { errs.push(name + ' ' + u + ' ' + sel + ': ' + e.message.split('\n')[0]); }
       }
     };
