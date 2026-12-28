@@ -1522,7 +1522,7 @@
   $$('.offer .offer-p, .offer .offer-kids, .offer .offer-key span, .offer ul.offer-inc li').forEach(function (el) {
     if (el.hasAttribute('role') || el.closest('a,button') || el.querySelector('a,button,input,select') || !bkT) return;
     var go = function () { var off = el.closest('.offer'), db = off ? $('.qk .dp-btn', off) : null;
-      if (db && db.offsetParent !== null) { db.click(); ev('deadtap_offer_date'); return; }
+      if (db && db.offsetParent !== null) { setTimeout(function () { db.click(); }, 0); ev('deadtap_offer_date'); return; } // 28-dic: en el mismo toque el cierre por clic fuera del calendario lo cerraba al instante
       if (mob()) openM(); else { try { bkT.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { bkT.scrollIntoView(); } }
       ev('deadtap_offer'); };
     el.style.cursor = 'pointer'; el.setAttribute('role', 'link'); el.setAttribute('tabindex', '0');
