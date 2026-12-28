@@ -1803,7 +1803,7 @@
       var L = PL, f = new Intl.DateTimeFormat({ es: 'es-DO', fr: 'fr-FR', pt: 'pt-BR', de: 'de-DE', it: 'it-IT', pl: 'pl-PL' }[lg(L)] || 'en-US', { day: 'numeric', month: 'long' });
       var msg = X(L, 'Isla Saona no sale el {a}. Próxima salida: {b}. Resérvala aquí en línea.', 'Saona Island does not run on {a}. Next departure: {b}. Book it here online.')
         .replace('{a}', f.format(tm)).replace('{b}', f.format(new Date(tm.getFullYear(), tm.getMonth(), tm.getDate() + 1)));
-      var ps = $$('p.tmrw'); ps.forEach(function (p) { p.textContent = msg; p.style.fontWeight = '700'; });
+      var ps = $$(/\/saona-island(\.html)?$/.test(location.pathname) ? 'p.tmrw,p.v2-tom' : 'p.tmrw'); /* 28-dic: también la página de Saona */ ps.forEach(function (p) { p.textContent = msg; p.style.fontWeight = '700'; });
       var h = $('main h1'); if (!ps.length && h && /(saona-tomorrow|isla-saona-manana|excursions-tomorrow|excursiones-punta-cana-manana)/.test(location.pathname)) { var p = document.createElement('p'); p.className = 'tmrw'; p.textContent = msg; p.style.fontWeight = '700'; h.parentNode.insertBefore(p, h.nextSibling); }
     })();
     // 24-dic: páginas de fechas (tools/fechas_tours_24dic.py): se esconden los días que ya no se pueden reservar

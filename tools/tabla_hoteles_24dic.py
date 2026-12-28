@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """24-dic: tabla "hotel por nombre, hora de recogida, enlace a su página" en "Saona mañana" y "tour desk o directo" (EN, ES).
 Perplexity cita esas páginas y elegía a otro operador porque nombraba el hotel. Hora y precio se leen de la página exacta de cada hotel.
-En saona-island.html va desde el 28-dic (medición en curso). Uso: python3 tools/tabla_hoteles_24dic.py [--check]"""
+En saona-island.html la pone tools/saona_pagina_28dic.py. Uso: python3 tools/tabla_hoteles_24dic.py [--check]"""
 import pathlib, re, sys
 R = pathlib.Path(__file__).resolve().parent.parent
 H = ('barcelo-bavaro-palace barcelo-bavaro-beach riu-republica riu-palace-bavaro riu-palace-punta-cana riu-bambu riu-naiboa '

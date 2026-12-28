@@ -2,10 +2,9 @@
 """26-dic: desde Uvero Alto las islas y Santo Domingo salen desde 2 personas; el mínimo de 4 es solo de Cap Cana (PRECIOS-Y-REGLAS.md; el cobro ya es así).
 
 La tabla de cada página decía "desde 2", pero otras frases de la misma página pedían 4 (7 idiomas) y podían frenar a parejas.
-saona-island-price queda fuera hasta el 28-dic (medición en curso). Uso: python3 tools/uvero_desde2_26dic.py [--check]"""
+saona-island-price: su respuesta visible la corrige tools/saona_pagina_28dic.py. Uso: python3 tools/uvero_desde2_26dic.py [--check]"""
 import pathlib, re, sys
 R = pathlib.Path(__file__).resolve().parent.parent
-FUERA = {'saona-island-price.html', 'isla-saona-precio.html'}
 UVERO = re.compile(r'uvero-alto|excellence|dreams-onyx|dreams-punta-cana|nickelodeon|breathless|finest|live-aqua|ocean-el-faro|royalton-chic|secrets-tides|sirenis|sivory|zoetry|alltra')
 # páginas de Catalina y Santo Domingo: la respuesta habla de Cap Cana Y Uvero Alto
 MIXTA = re.compile(r'^(catalina-island|santo-domingo)(-price|-tour-price)?\.html$')
@@ -22,7 +21,6 @@ CAP = '$85 (Uvero Alto: $90) · mínimo 4 personas'  # fila de Cap Cana de las p
 def main(check):
     bad, n = [], 0
     for p in sorted(R.glob('*.html')) + sorted(R.glob('??/*.html')):
-        if p.name in FUERA: continue
         u, m = bool(UVERO.search(p.name)), bool(MIXTA.match(p.name)); s = w = p.read_text(encoding='utf-8')
         for a, b in (CAMBIO_UVERO if u else []) + (CAMBIO_MIXTA if m else []): w = w.replace(a, b)
         w = w.replace(CAP, '$85 · mínimo 4 personas')

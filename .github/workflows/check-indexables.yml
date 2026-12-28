@@ -50,6 +50,7 @@ jobs:
       - run: python3 tools/saona_macao_22dic.py --check
       - run: python3 tools/delfines_directo_27dic.py --check  # 27-dic: delfines se pagan desde mañana en 7 idiomas
       - run: python3 tools/caballo_atardecer_27dic.py --check  # 27-dic: nuestro WhatsApp en la respuesta del caballo al atardecer
+      - run: python3 tools/saona_pagina_28dic.py --check  # 28-dic: Saona con hora por hotel, días y clásica/VIP; precio con mínimo correcto
       - run: python3 tools/barco_capcana_27dic.py --check  # 27-dic: barco privado desde Cap Cana $850 con recogida
       - run: python3 tools/hard_rock_normal_26dic.py --check  # 26-dic: Hard Rock a precio normal en todas las excursiones
       - run: python3 tools/ftr_cancun_19dic.py --check
