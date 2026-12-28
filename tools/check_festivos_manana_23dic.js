@@ -2,7 +2,7 @@
 // "Saona desde tu hotel" y "mañana" no pueden ofrecer ese día ni decir "¿Vas mañana? Sí". Un día normal no cambia nada.
 // Uso: python3 -m http.server 8765 (en la raíz) y node tools/check_festivos_manana_23dic.js
 const { chromium, devices } = require('playwright');
-const PAGES = ['saona-island-from-riu-republica.html', 'es/isla-saona-desde-riu-republica.html', 'fr/saona-island-from-riu-republica.html', 'pl/saona-island-from-riu-republica.html', 'saona-tomorrow.html', 'es/isla-saona-manana.html', 'punta-cana-excursions-tomorrow.html', 'saona-vip.html'];
+const PAGES = ['saona-island-from-riu-republica.html', 'es/isla-saona-desde-riu-republica.html', 'fr/saona-island-from-riu-republica.html', 'pl/saona-island-from-riu-republica.html', 'saona-island.html', 'es/saona-island.html', 'fr/saona-island.html', 'saona-tomorrow.html', 'es/isla-saona-manana.html', 'punta-cana-excursions-tomorrow.html', 'saona-vip.html'];
 (async () => {
   const b = await chromium.launch(), errs = [];
   await Promise.all([['2026-12-24T14:00:00Z', '2026-12-25', true], ['2026-12-31T14:00:00Z', '2027-01-01', true], ['2026-12-28T14:00:00Z', '', false]].map(async ([now, off, hol]) => {
@@ -13,7 +13,7 @@ const PAGES = ['saona-island-from-riu-republica.html', 'es/isla-saona-desde-riu-
     for (const u of PAGES) {
       const r = await p.goto('http://localhost:8765/' + u); if (r.status() !== 200) { if (u.includes('vip')) continue; errs.push(u + ' ' + r.status()); continue; }
       await p.waitForTimeout(250);
-      const s = await p.evaluate(() => ({ dq: [...document.querySelectorAll('.dq-hotel a.dq-b:not(.dq-o)')].map(a => a.getAttribute('href')), t: [...document.querySelectorAll('p.tmrw')].map(x => x.textContent).join(' ') }));
+      const s = await p.evaluate(() => ({ dq: [...document.querySelectorAll('.dq-hotel a.dq-b:not(.dq-o)')].map(a => a.getAttribute('href')), t: [...document.querySelectorAll('p.tmrw,p.v2-tom')].map(x => x.textContent).join(' ') }));
       const said = /25|1 (de enero|janvier|stycznia)|January 1/.test(s.t) && /26|2 (de enero|janvier|stycznia)|January 2/.test(s.t);
       if (off && s.dq.some(h => h.includes(off))) errs.push(`${now} ${u}: ofrece ${off}`);
       if (/-from-riu|-desde-riu/.test(u) && s.dq.length !== 2) errs.push(`${now} ${u}: ${s.dq.length} fechas (esperado 2)`);
