@@ -1514,6 +1514,19 @@
     var go = function () { if (mob()) openM(); else { try { bkT.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { bkT.scrollIntoView(); } } ev('deadtap_chip'); };
     el.style.cursor = 'pointer'; el.setAttribute('role', 'link'); el.setAttribute('tabindex', '0');
     el.addEventListener('click', go); el.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); }); });
+  // Clarity 26-dic (snorkeling-punta-cana EN desde ChatGPT, 3 d: 16 clics muertos en 2 de 7 sesiones; es la página de
+  // ChatGPT con más llegadas): en la tarjeta de oferta de arriba (.offer) el precio "$65 per adult", "Kids 2–12…" y las 3
+  // filas con icono ("Snorkeling on the reef", "Open bar on board", "Natural pool") parecen tocables y no hacían nada.
+  // Ahora abren el calendario de la misma tarjeta (elegir fecha = siguiente paso); si no se ve, la reserva (hoja o formulario).
+  // Las de recogida ya van a #pickup (tienen role). Prueba: tools/check_oferta_tap_26dic.js. Medir 2-ene: deadtap_offer*.
+  $$('.offer .offer-p, .offer .offer-kids, .offer .offer-key span, .offer ul.offer-inc li').forEach(function (el) {
+    if (el.hasAttribute('role') || el.closest('a,button') || el.querySelector('a,button,input,select') || !bkT) return;
+    var go = function () { var off = el.closest('.offer'), db = off ? $('.qk .dp-btn', off) : null;
+      if (db && db.offsetParent !== null) { db.click(); ev('deadtap_offer_date'); return; }
+      if (mob()) openM(); else { try { bkT.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { bkT.scrollIntoView(); } }
+      ev('deadtap_offer'); };
+    el.style.cursor = 'pointer'; el.setAttribute('role', 'link'); el.setAttribute('tabindex', '0');
+    el.addEventListener('click', go); el.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); }); });
   // Clarity 4-dic y 7-dic (paginas de hotel desde ChatGPT: excellence-el-carmen 2 clics muertos; es/excursiones-desde-sunscape-coco
   // 13 clics muertos en 6 sesiones): en la tabla "Tour · Recogida · Precio" solo el nombre del tour era enlace.
   // Ahora toda la fila es tocable: si el enlace es un tour con formulario, va directo a la reserva (#bk-side); si no, al mismo enlace.
