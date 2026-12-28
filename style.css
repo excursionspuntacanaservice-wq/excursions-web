@@ -1167,3 +1167,9 @@ form.bk .row2:has(> .dp){grid-template-columns:1fr}
 @media (min-width:980px){.tb-side form.bk.st2 .pay-row{position:sticky;bottom:10px;z-index:6;background:#fff;border-radius:16px;box-shadow:0 0 0 6px rgba(255,255,255,.92),0 10px 24px rgba(12,40,54,.28)}
 .tb-side form.bk.st2 .pay-row>button.pay{position:static;box-shadow:none}}
 .bk-hh{cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+
+/* 28-dic filas tocables de la tabla de cruceros (app.js) */
+.cr-hint{font-weight:600;margin:.4rem 0 .5rem}
+.cr-tbl tr.cr-go{cursor:pointer}
+.cr-tbl tr.cr-go td:nth-child(2){color:#0a7d3b;text-decoration:underline;text-underline-offset:2px}
+.cr-tbl tr.cr-go:active,.cr-tbl tr.cr-go:hover{background:#e9f7ef}

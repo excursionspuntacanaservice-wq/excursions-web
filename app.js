@@ -1555,6 +1555,28 @@
         tr.style.cursor = 'pointer';
         tr.addEventListener('click', function () { ev('deadtap_hoteltbl'); window.location.href = dest; }); }); }); })();
 
+  // 28-dic (Clarity: clics muertos en la tabla de escalas de La Romana): tocar la fila de tu barco abre WhatsApp
+  // con barco y fecha ya escritos; las escalas que ya pasaron (hora RD) se ocultan. Filas con data-cd (tools/crucero_filas_28dic.py).
+  (function () {
+    var tb = $('.cr-tbl'), go = $('.lp-go[href^="https://wa.me/"]');
+    if (!tb || !go) return;
+    var base = go.getAttribute('href'), q = base.indexOf('?text=');
+    if (q < 0) return;
+    var msg = decodeURIComponent(base.slice(q + 6));
+    var rd = new Date(Date.now() - 4 * 3600 * 1000), hoy = rd.toISOString().slice(0, 10), ocultas = 0;
+    $$('tr[data-cd]', tb).forEach(function (tr) {
+      if (tr.getAttribute('data-cd') < hoy) { tr.hidden = true; ocultas++; return; }
+      var c = tr.cells; if (!c || c.length < 2) return;
+      var barco = c[1].textContent.trim(), dia = c[0].textContent.trim();
+      var n = 0, txt = msg.replace(/___/g, function (m) { n++; return n === 1 ? barco : n === 2 ? dia : m; });
+      tr.classList.add('cr-go'); tr.setAttribute('role', 'link'); tr.tabIndex = 0;
+      var abrir = function () { ev('deadtap_cruise_row'); window.open(base.slice(0, q) + '?text=' + encodeURIComponent(txt), '_blank', 'noopener'); };
+      tr.addEventListener('click', abrir);
+      tr.addEventListener('keydown', function (e) { if (e.key === 'Enter') abrir(); });
+    });
+    if (ocultas) tb.classList.add('cr-past-hidden');
+  })();
+
   // pagó: Sofia deja de recordarle la reserva a medias
   if (/thanks\.html$/.test(location.pathname)) { try { localStorage.setItem('sf_paid', String(Date.now())); } catch (err) {} }
   // página de gracias: "¿Cómo nos encontraste?" (un toque, una vez). Va a Clarity y a la pestaña "Clics WhatsApp" del Sheet (boton = "encuesta: ...").
