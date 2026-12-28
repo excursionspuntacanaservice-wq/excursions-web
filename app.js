@@ -876,7 +876,7 @@
 
   // mobile modal
   var modal = $('#bk-modal'), lastFocus = null;
-  function openM() { if (!modal) return; ev('book_open'); lastFocus = document.activeElement; modal.hidden = false; document.body.classList.add('lock'); var f = $('input,button.pay,a.chat', modal); if (f) f.focus(); }
+  function openM() { if (!modal) return; ev('book_open'); lastFocus = document.activeElement; modal.hidden = false; document.body.classList.add('lock'); var f = $('input,button.pay,a.chat', modal); if (f) f.focus(); $$('.qk').forEach(function (q) { if (q.sheetPass) q.sheetPass(); }); }
   function closeM() { if (!modal) return; modal.hidden = true; document.body.classList.remove('lock'); if (lastFocus) lastFocus.focus(); }
   $$('[data-open]').forEach(function (b) { b.addEventListener('click', openM); });
   // Solo abre la hoja si el enlace es de esta misma página y la hoja existe. Antes el "Reservar" del bloque final de las
@@ -936,16 +936,19 @@
         var hv = qh ? qh.value.trim() : ''; if (hv) { var pt = pickupTime(qsl, hv, 0); t += '. Hotel: ' + hv + (pt ? X(L, ' (recogida ', ' (pickup ') + pt.split(' · ')[0] + ')' : ''); }
         qwa.href = waLink(t + '.'); }
     }
-    var qdp = picker($('.dp', q), L, function () { upd(); ev('date_selected'); });
+    var fresh = false, nxT; /* 28-dic: fecha o personas tocadas en la tarjeta y aún no pasadas al formulario */
+    var qdp = picker($('.dp', q), L, function () { fresh = true; upd(); ev('date_selected'); });
     if (qh) hotelFinder(qh, $('.hf-r', q), L, qsl, upd);
-    $$('.sb', q).forEach(function (b) { b.addEventListener('click', function () { var inp = $('input', b.parentNode); inp.value = (+inp.value || 0) + (+b.dataset.step); clampQ(inp); upd(); ev('passengers_changed'); }); });
-    [qa, qc].forEach(function (inp) { inp.addEventListener('change', function () { clampQ(inp); upd(); }); });
+    $$('.sb', q).forEach(function (b) { b.addEventListener('click', function () { var inp = $('input', b.parentNode); inp.value = (+inp.value || 0) + (+b.dataset.step); clampQ(inp); fresh = true; upd(); ev('passengers_changed'); }); });
+    [qa, qc].forEach(function (inp) { inp.addEventListener('change', function () { clampQ(inp); fresh = true; upd(); }); });
     upd();
     // hide the fixed bottom bar only while the card's own book button is on screen; on the first screen that button
     // sits just below the fold, so the bar stays up and a book button is always visible
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { document.body.classList.toggle('qk-on', en[0].isIntersecting); }, { threshold: 0.15 }).observe(qwa || go || q);
-    go.addEventListener('click', function () {
-      var f = document.getElementById(q.dataset.target); if (!f) return;
+    // pasa fecha, personas y hotel de la tarjeta al formulario; con fecha, sigue directo al paso 2
+    function pass() {
+      var f = document.getElementById(q.dataset.target); if (!f) return false;
+      fresh = false;
       var fa = $('[name=adults]', f), fc = $('[name=children]', f);
       if (fa) fa.value = qa.value; if (fc) fc.value = qc.value;
       if (qdp.input.value) { var fdp = $('.dp', f), fin = $('input[name=date]', f);
@@ -954,9 +957,13 @@
       var fh = $('[name=hotel]', f); if (qh && fh && qh.value.trim()) { fh.value = qh.value.trim(); fh.dispatchEvent(new Event('input', { bubbles: true })); }
       if (fa) fa.dispatchEvent(new Event('change'));
       // date already chosen: skip straight to pickup + contact
-      var nx = $('.bk-next', f); if (qdp.input.value && nx) setTimeout(function () { nx.click(); }, 0);
-      ev('continue_clicked');
-    });
+      var nx = $('.bk-next', f); clearTimeout(nxT); if (qdp.input.value && nx) nxT = setTimeout(function () { nx.click(); }, 0);
+      return true;
+    }
+    go.addEventListener('click', function () { if (pass()) ev('continue_clicked'); });
+    // 28-dic: la hoja también se abre desde la barra de abajo y otros enlaces; antes salía sin la fecha ya elegida en la tarjeta y había
+    // que elegirla dos veces. Prueba: tools/check_fecha_hoja_28dic.js. Medir 4-ene: evento sheet_kept.
+    q.sheetPass = function () { var f = document.getElementById(q.dataset.target); if (fresh && f && modal && modal.contains(f) && pass()) ev('sheet_kept'); };
   });
 
   // hotel autocomplete: suggestions appear under the field while the customer types (same on iPhone and Android)
