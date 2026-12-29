@@ -13,6 +13,6 @@ for f in glob.glob('*.html') + glob.glob('*/*.html'):
         if d and not zona and re.search(r'\$\s?75\b|\b75\s?(\$|USD)', d.group(1)): bad.append(f + ' meta')
 l = open('llms.txt', encoding='utf-8').read()
 if 'Precio: 65 USD por adulto (13 años o más), 32.50 USD' not in l: bad.append('llms.txt')
-if 'mhh0nd1zydpztoy6sqihbr769qg8dgpb' not in open('app.js', encoding='utf-8').read(): bad.append('app.js HOOK (checkout v11 Make 7603112)')
+if 'nnhc0o61bh6ti52n2dj34kcprwb995ft' not in open('app.js', encoding='utf-8').read(): bad.append('app.js HOOK (checkout v11 Make 7603112)')
 if bad: print('FALLA', bad[:20]); sys.exit(1)
 print('OK snorkel $65')

@@ -26,6 +26,8 @@ jobs:
       - run: node tools/check_oferta_tap_26dic.js
       # 29-dic: buggy/ATV, tocar un precio por vehículo o una foto de la tarjeta abre la reserva (antes 24 clics muertos en buggy.html)
       - run: node tools/check_buggy_precio_29dic.js
+      # 29-dic: los caballos no salen el 31-dic ni el 1-ene: calendario, atajos, enlaces y avisos en 7 idiomas
+      - run: node tools/check_caballo_31dic.js
       # 20-dic: tocar las estrellas "5.0 en Google" dentro de la hoja Reservar (celular) cierra la hoja y muestra las reseñas (antes clic muerto)
       - run: node tools/check_estrellas_hoja_20dic.js
       # 23-dic: páginas de hotel en el móvil: "Mañana / Pasado mañana / Otra fecha" dentro de la primera pantalla (antes a 820–1.030 px)
