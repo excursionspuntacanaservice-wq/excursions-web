@@ -1913,12 +1913,21 @@
       ev('hp_top_shown');
     } catch (e) {}
   })();
+  // 29-dic: la miga de las páginas de cadena dice "Ab Hard Rock", "Depuis Dreams Onyx", "Z Barceló", "Saindo de Riu", "Da Riu", y así llegaba al ticket.
+  // Secrets Cap Cana decía solo "Secrets" (sin zona, precio de Bávaro) y las páginas por país escribían "Argentina" como hotel.
+  // Prueba: tools/check_hotel_miga_29dic.js.
+  function hotelMiga(p, t) {
+    if (/desde-(argentina|chile|colombia|ecuador|espana|mexico|paraguay|peru|uruguay|cancun|punta-cana)\.|from-(cancun|punta-cana)\./.test(p)) return '';
+    if (/from-secrets-cap-cana|desde-secrets-cap-cana/.test(p)) return 'Secrets Cap Cana';
+    if (/from-hyatt-cap-cana|desde-hyatt-cap-cana/.test(p)) return 'Hyatt Ziva Cap Cana';
+    return t.replace(/^(From|Desde|Depuis|Ab|Da|Z|Saindo d[eo])\s+/i, '');
+  }
   (function () {
     var KEY = 'epc_hotel', p = location.pathname, h = '';
     try {
       if (/(tours-from-|excursiones-desde-|-from-|-desde-)/.test(p) && !/(hotel|airbnb|cruise|crucero)/i.test(p)) {
         var cr = document.querySelectorAll('.art-crumb span:not([aria-hidden])');
-        h = cr.length ? cr[cr.length - 1].textContent.trim().replace(/^(From|Desde)\s+/i, '') : '';
+        h = cr.length ? hotelMiga(p, cr[cr.length - 1].textContent.trim()) : '';
         if (h) sessionStorage.setItem(KEY, h);
       }
       var q = new URLSearchParams(location.search).get('hotel');
