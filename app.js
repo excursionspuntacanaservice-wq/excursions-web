@@ -1534,6 +1534,18 @@
       ev('deadtap_offer'); };
     el.style.cursor = 'pointer'; el.setAttribute('role', 'link'); el.setAttribute('tabindex', '0');
     el.addEventListener('click', go); el.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); }); });
+  // Clarity 29-dic (3 d): buggy.html 24 clics muertos en 2 de 2 sesiones. En la tarjeta de oferta de buggy/ATV la lista de precios
+  // por vehículo ("Single buggy · $80", "Double buggy · $90"…) y las 3 fotos de arriba parecían tocables y no hacían nada.
+  // Ahora abren la reserva (hoja en el móvil, formulario en escritorio), donde se elige el vehículo. Prueba: tools/check_buggy_precio_29dic.js.
+  // Medir 5-ene: eventos deadtap_vehrow / deadtap_strip y clics muertos de buggy.html -> 0.
+  $$('.offer ul.v2-safe li, .offer .v2-strip img').forEach(function (el) {
+    var row = el.tagName === 'LI';
+    if (row && !/\$\s?\d/.test(el.textContent)) return; // solo filas con precio
+    if (el.hasAttribute('role') || el.closest('a,button') || (row && el.querySelector('a,button,input,select')) || !bkT) return;
+    var go = function () { if (mob()) openM(); else { try { bkT.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { bkT.scrollIntoView(); } }
+      ev(row ? 'deadtap_vehrow' : 'deadtap_strip'); };
+    el.style.cursor = 'pointer'; el.setAttribute('role', 'link'); el.setAttribute('tabindex', '0');
+    el.addEventListener('click', go); el.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); }); });
   // Clarity 4-dic y 7-dic (paginas de hotel desde ChatGPT: excellence-el-carmen 2 clics muertos; es/excursiones-desde-sunscape-coco
   // 13 clics muertos en 6 sesiones): en la tabla "Tour · Recogida · Precio" solo el nombre del tour era enlace.
   // Ahora toda la fila es tocable: si el enlace es un tour con formulario, va directo a la reserva (#bk-side); si no, al mismo enlace.
