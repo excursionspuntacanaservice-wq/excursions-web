@@ -5,7 +5,8 @@
 const API = 'https://us2.make.com/api/v2';
 const WATCH = [
   // 22-dic: los que cobran HOY (app.js HOOK y sofia-bot config.js); los viejos siguen activos para volver atrás.
-  [7608600, 'PC · web → pago Stripe v12 (en vivo)'],
+  [7637758, 'PC · web → pago Stripe v13 (en vivo)'],
+  [7608600, 'PC · web → pago Stripe v12 (respaldo)'],
   [7603112, 'PC · web → pago Stripe v11 (respaldo)'],
   [7576430, 'PC · web → pago Stripe v8 (cachés y vuelta atrás)'],
   [7556085, 'PC · web → pago Stripe v7 (cachés y vuelta atrás)'],
@@ -14,7 +15,8 @@ const WATCH = [
   [6697046, 'PC · web → pago Stripe'],
   [5147014, 'PC · Sofía guarda reserva'],
   [6564286, 'PC · pago confirmado → ticket'],
-  [7220314, 'Cancún · web → pago Stripe'],
+  [7630343, 'Cancún · web → pago Stripe v2 (en vivo)'],
+  [7220314, 'Cancún · web → pago Stripe (respaldo)'],
   [7220470, 'Cancún · pago confirmado → ticket'],
 ];
 const T = process.env.MAKE_TOKEN || '';

@@ -46,7 +46,7 @@ def datos(l, slug, h, t, z):
                  ('Can I book for tomorrow?', 'Yes. Book online until 10:00 PM Punta Cana time the day before. Your ticket arrives by email right after paying.'),
                  ('Can I cancel?', 'Yes, free cancellation up to 24 hours before, with a full refund.')],
             links=[('horseback-riding-punta-cana-dates.html', 'Every date horseback riding runs'), ('horseback-riding-punta-cana-price.html', 'Sunset or Macao: price and which ride to choose'), (zl, 'Horseback pickup time at nearby hotels'), (f'dune-buggy-atv-from-{slug}.html', f'Buggy and ATV from {h}'), (f'saona-island-from-{slug}.html', f'Saona Island from {h}'), (f'tours-from-{slug}.html', f'All tours from {h}')],
-            fest='Horseback riding <b>does not run on December 25, 2026 or January 1, 2027</b>. The calendar only shows the dates we run.',
+            fest='Horseback riding <b>does not run on December 25 and 31, 2026 or January 1, 2027</b>. The calendar only shows the dates we run.',
             cta='Book horseback riding · $75', msg=f'Hi! I want to go horseback riding from {h}. Date and people: ', home='Home', crumb='Horseback riding', fq='Frequently asked questions', more='More information', upd='Times and prices checked on December 25, 2026.',
             fh='Ready to ride?', fp='Pick your date and pay by card. Free cancellation up to 24 hours before.', wa='Ask on WhatsApp')
         if len(x['title']) > 70: x['title'] = x['title'].replace('Horseback riding', 'Horse riding')
@@ -65,7 +65,7 @@ def datos(l, slug, h, t, z):
                  ('¿Puedo reservar para mañana?', 'Sí. Reservas en línea hasta las 10:00 PM, hora de Punta Cana, del día antes. El ticket llega por correo apenas pagas.'),
                  ('¿Puedo cancelar?', 'Sí, cancelación gratis hasta 24 horas antes, con reembolso completo.')],
             links=[('paseo-a-caballo-punta-cana-fechas.html', 'Todas las fechas en que sale el paseo a caballo'), ('paseo-a-caballo-punta-cana-precio.html', 'Atardecer o Macao: precio y cuál elegir'), (zl, 'Hora de recogida en hoteles cercanos'), (f'buggy-atv-desde-{slug}.html', f'Buggy y ATV desde {h}'), (f'isla-saona-desde-{slug}.html', f'Isla Saona desde {h}'), (f'excursiones-desde-{slug}.html', f'Todas las excursiones desde {h}')],
-            fest='El paseo a caballo <b>no sale el 25 de diciembre de 2026 ni el 1 de enero de 2027</b>. El calendario solo muestra los días que salimos.',
+            fest='El paseo a caballo <b>no sale el 25 ni el 31 de diciembre de 2026 ni el 1 de enero de 2027</b>. El calendario solo muestra los días que salimos.',
             cta='Reservar paseo a caballo · $75', msg=f'¡Hola! Quiero el paseo a caballo desde {h}. Fecha y personas: ', home='Inicio', crumb='Paseo a caballo', fq='Preguntas frecuentes', more='Más información', upd='Horas y precios revisados el 25 de diciembre de 2026.',
             fh='¿Listo para montar?', fp='Elige tu fecha y paga con tarjeta. Cancelas gratis hasta 24 horas antes.', wa='Preguntar por WhatsApp')
         if len(x['title']) > 70: x['title'] = x['title'].replace('Paseo a caballo', 'A caballo')
