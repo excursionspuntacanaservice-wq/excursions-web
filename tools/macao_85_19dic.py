@@ -31,6 +31,7 @@ def fix_page(s):
         # 22-dic: Saona desde Macao con 1–3 pers. = $75 + $60 de transporte (tools/saona_macao_22dic.py); no es Macao a $75.
         if '$60' in s[m.end():m.end() + 90] or s[m.end():m.end() + 3] == ' (4' or s[m.end():m.end() + 3] == ' (a':
             continue
+        if s.rfind('<!--pb29-->', 0, m.start()) > s.rfind('<!--/pb29-->', 0, m.start()): continue  # 29-dic: línea del Party Boat del hotel ($75)
         if s[:m.start()].endswith('(Hard Rock: '): continue  # 26-dic: Hard Rock = precio normal
         rep = {'$75': '$85', '$37.50': '$42.50', '"price": "75"': '"price": "85"', '"price": "37.5"': '"price": "42.5"'}[m.group(0)]
         out.append(s[last:m.start()]); out.append(rep); last = m.end()

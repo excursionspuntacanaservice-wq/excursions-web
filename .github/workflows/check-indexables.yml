@@ -91,3 +91,4 @@ jobs:
       - run: python3 tools/caballo_hotel_25dic.py --check  # 25-dic: paseo a caballo por hotel exacto (EN y ES), hora de las tablas y $75
       - run: python3 tools/uvero_desde2_26dic.py --check  # 26-dic: desde Uvero Alto, islas y Santo Domingo desde 2 personas (el mínimo de 4 es de Cap Cana)
       - run: python3 tools/zona_titulo_26dic.py --check  # 26-dic: título de "todas las excursiones" por hotel = precio y hora de su tabla
+      - run: python3 tools/todos_los_tours_29dic.py --check  # 29-dic: cada página de hotel con delfines y su Party Boat
