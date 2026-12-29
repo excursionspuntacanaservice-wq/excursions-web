@@ -11,6 +11,9 @@ cfg = open('cfg.js', encoding='utf-8').read()
 for need in ("SS('epc_src')", "SS('epc_ref')", "clarity('set','fuente',s)"):
     if need not in cfg:
         bad.append('cfg.js sin ' + need)
+# 29-dic: los enlaces de ChatGPT con &amp;utm_source (sin decodificar) cuentan como ChatGPT, en el contador y en el origen de la reserva
+if "location.search.replace(/&amp;/g,'&')" not in cfg or "search.replace(/&amp;/g, '&')" not in open('app.js', encoding='utf-8').read():
+    bad.append('cfg.js o app.js no leen &amp;utm_source')
 if bad:
     print('FALLA check_fuente:', *bad[:20], sep='\n  ')
     sys.exit(1)
