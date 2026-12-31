@@ -4,7 +4,7 @@
 Dato: el calendario lo pinta app.js y un robot no ve ninguna fecha; ChatGPT recomendó rivales más caros solo porque su fecha estaba escrita (23-dic).
 Los días salen de la misma regla que el calendario (noSale de app.js, Samaná sin domingos, barco de 11:30 lun/mié/vie); lo compara tools/check_fechas_tours_24dic.js.
 Lista larga (hasta HASTA) en vez de cambio diario: no gasta avisos a Bing y sigue siendo cierta; app.js esconde los días que ya pasaron.
-Buggy/ATV: ni 25-dic ni 1-ene (Carlos 24-dic). Snorkel: sale el 1-ene; Samaná no (Carlos 25-dic).
+Buggy/ATV: ni 25-dic ni 1-ene (Carlos 24-dic). Snorkel y Party Boat: cerrados el 1-ene (Carlos 31-dic); Samaná tampoco.
 Medir 7-ene: citas de ChatGPT en preguntas con fecha (base 0).
 Renovar: subir HASTA y correr sin argumentos. Uso: python3 tools/fechas_tours_24dic.py [--check]"""
 import datetime as dt, html, json, pathlib, re, sys
@@ -27,9 +27,9 @@ T = {
     s=ISLA, c={'en': 'until 4:00 AM on the day of the tour', 'es': 'hasta las 4:00 AM del mismo día del tour'}, no='25,1'),
  'catalina-island': dict(f=('catalina-island-dates.html', 'es/isla-catalina-fechas.html'), n=('Catalina Island', 'Isla Catalina'), p=('$75 per adult', '$75 por adulto'), k=('$37.50 for kids 5–8, free for ages 0–4', '$37.50 niños de 5 a 8 años, gratis de 0 a 4'), s=ISLA, no='25,1'),
  'santo-domingo': dict(f=('santo-domingo-tour-dates.html', 'es/tour-santo-domingo-fechas.html'), n=('Santo Domingo city tour', 'Tour de Santo Domingo'), p=('$75 per adult', '$75 por adulto'), k=('$37.50 for kids 5–8, free for ages 0–4', '$37.50 niños de 5 a 8 años, gratis de 0 a 4'), s=ISLA, no='25,1', lunes=(' · panoramic version', ' · versión panorámica')),
- 'party-boat': dict(f=('party-boat-dates.html', 'es/party-boat-fechas.html'), n=('Party Boat', 'Party Boat'), p=('$65 per person', '$65 por persona'), k=('adults 18+ only', 'solo mayores de 18'), s={'en': '2:30 PM boat', 'es': 'Barco de las 2:30 PM'}, lmv=('11:30 AM and 2:30 PM boats', 'Barcos de 11:30 AM y 2:30 PM'), no='', ene=('time confirmed on WhatsApp', 'hora confirmada por WhatsApp')),
+ 'party-boat': dict(f=('party-boat-dates.html', 'es/party-boat-fechas.html'), n=('Party Boat', 'Party Boat'), p=('$65 per person', '$65 por persona'), k=('adults 18+ only', 'solo mayores de 18'), s={'en': '2:30 PM boat', 'es': 'Barco de las 2:30 PM'}, lmv=('11:30 AM and 2:30 PM boats', 'Barcos de 11:30 AM y 2:30 PM'), no='1'),
  'snorkeling-punta-cana': dict(f=('snorkeling-punta-cana-dates.html', 'es/snorkel-punta-cana-fechas.html'), n=('Catamaran snorkeling', 'Snorkel en catamarán'), p=('$65 per adult', '$65 por adulto'), k=('$32.50 for kids 2–12', '$32.50 niños de 2 a 12 años'),
-    s={'en': '12:00 PM family boat · 3:00 PM adults-only boat', 'es': 'Barco familiar 12:00 PM · solo adultos 3:00 PM'}, no='25'),
+    s={'en': '12:00 PM family boat · 3:00 PM adults-only boat', 'es': 'Barco familiar 12:00 PM · solo adultos 3:00 PM'}, no='25,1'),
  'horseback-riding': dict(f=('horseback-riding-punta-cana-dates.html', 'es/paseo-a-caballo-punta-cana-fechas.html'), n=('Horseback riding', 'Paseo a caballo'), p=('$75 per adult', '$75 por adulto'), k=('$37.50 for kids 2–12', '$37.50 niños de 2 a 12 años'),
     s={'en': 'Morning, afternoon and sunset (4:00–6:00 PM) rides', 'es': 'Mañana, tarde y atardecer (4:00–6:00 PM)'}, no='25,31,1'),
  'buggy': dict(f=('buggy-atv-punta-cana-dates.html', 'es/buggy-atv-punta-cana-fechas.html'), n=('Dune buggy and ATV', 'Buggy y ATV'), p=('$80 single · $90 double, per vehicle', '$80 individual · $90 doble, por vehículo'), k=('family buggy $135 for 3 or $180 for 4', 'buggy familiar $135 para 3 o $180 para 4'),
