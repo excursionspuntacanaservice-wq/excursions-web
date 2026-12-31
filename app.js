@@ -1826,7 +1826,7 @@
     });
     // 3) páginas de hotel: el botón principal lleva la fecha a la página del tour (?date=) con un toque
     $$('.top-cta a.btn-sea[href*="#bk-side"]').forEach(function (a) {
-      var href = a.getAttribute('href') || '', tk = href.charAt(0) === '#' ? location.pathname : href; /* 24-dic: en la página del propio tour el enlace es solo "#bk-side" y no se sabía qué tour era: ofrecía el 25-dic */ if (/samana|dolphin|delfin|private-boat|barco-privado/.test(tk)) return;
+      var href = a.getAttribute('href') || '', tk = href.charAt(0) === '#' ? location.pathname : href; /* 24-dic: en la página del propio tour el enlace es solo "#bk-side" y no se sabía qué tour era: ofrecía el 25-dic */ if (/samana|private-boat|barco-privado/.test(tk)) return; /* 31-dic: los delfines se pagan desde mañana (27-dic), así que también llevan fechas */
       var L = PL, d0 = firstDay(tk), loc = { es: 'es-DO', fr: 'fr-FR', pt: 'pt-BR', de: 'de-DE', it: 'it-IT', pl: 'pl-PL' }[L] || 'en-US';
       var fQ = new Intl.DateTimeFormat(loc, { weekday: 'short', day: 'numeric', month: 'short' });
       var lab = function (d) { var o = {}; fQ.formatToParts(d).forEach(function (x) { o[x.type] = String(x.value).replace(/\.$/, ''); }); return L === 'en' ? o.weekday + ', ' + o.month + ' ' + o.day : o.weekday + ' ' + o.day + ' ' + o.month; };
@@ -1873,7 +1873,7 @@
     })();
     // 3c) 31-dic: el tour de esta página no sale mañana → debajo de "¿Cuándo vas?" se dice y se enlazan los que sí salen, con la fecha puesta.
     // Dato: /es/horseback-riding.html es la página que más recibe de ChatGPT (5 de 35 en 2 días) y con los caballos cerrados el 31-dic y el 1-ene se iba en 0 s.
-    // La lista sale de noSale() + firstDay() (corte de las 10 PM). En festivo solo Party Boat y snorkel, que son los confirmados. Samaná no sale los domingos.
+    // La lista sale de noSale() + firstDay() (corte de las 10 PM). El 1-ene solo Party Boat y snorkel (confirmados); el 25-dic ninguno. Samaná no sale los domingos.
     // Prueba: tools/check_manana_si_salen_31dic.js. Medir 4-ene: alt_tour_show, alt_tour_click.
     (function () {
       var f0 = $('form.bk[data-tour]'), hb = f0 ? null : $('.top-cta a.btn-sea[href*="#bk-side"]'), tk = f0 ? tourOf(f0) : hb ? hb.getAttribute('href') : ''; if (!tk) return;
@@ -1885,7 +1885,7 @@
         'dolphin-explorer': ['Swim with dolphins', 'Nado con delfines', 'Nager avec les dauphins', 'Nado com golfinhos', 'Schwimmen mit Delfinen', 'Nuoto con i delfini', 'Pływanie z delfinami'], 'buggy': ['Dune buggy', 'Buggy', 'Buggy', 'Buggy', 'Buggy', 'Buggy', 'Buggy'],
         'horseback-riding': ['Horseback riding', 'Paseo a caballo', 'Balade à cheval', 'Passeio a cavalo', 'Reiten', 'Passeggiata a cavallo', 'Jazda konna'], 'santo-domingo': ['Santo Domingo', 'Santo Domingo', 'Saint-Domingue', 'Santo Domingo', 'Santo Domingo', 'Santo Domingo', 'Santo Domingo'] };
       var ix = ['en', 'es', 'fr', 'pt', 'de', 'it', 'pl'].indexOf(PL), fest = saonaOff(tm);
-      var ok = Object.keys(N).filter(function (k) { return !cerr(k) && firstDay(k) <= tm && (!fest || /party|snorkel/.test(k)); }).slice(0, 4);
+      var ok = Object.keys(N).filter(function (k) { return !cerr(k) && firstDay(k) <= tm && (!fest || (tm.getMonth() === 0 && /party|snorkel/.test(k))); }).slice(0, 4);
       var at = f0 ? [$('.offer .dq'), $('.qk .dp-q'), $('.offer .hero-cta')].concat($$('form.bk .fld.dp')).filter(vis)[0] : $('.dq-hotel'); if (!ok.length || !at) return;
       var p = document.createElement('p'); p.className = 'alt-tm'; p.textContent = X(PL, 'Mañana, {a}, este tour no sale. Sí salen: ', 'Tomorrow, {a}, this tour does not run. These do: ')
         .replace('{a}', new Intl.DateTimeFormat({ es: 'es-DO', fr: 'fr-FR', pt: 'pt-BR', de: 'de-DE', it: 'it-IT', pl: 'pl-PL' }[PL] || 'en-US', { day: 'numeric', month: 'long' }).format(tm));

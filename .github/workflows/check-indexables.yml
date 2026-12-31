@@ -92,4 +92,5 @@ jobs:
       - run: python3 tools/uvero_desde2_26dic.py --check  # 26-dic: desde Uvero Alto, islas y Santo Domingo desde 2 personas (el mínimo de 4 es de Cap Cana)
       - run: python3 tools/zona_titulo_26dic.py --check  # 26-dic: título de "todas las excursiones" por hotel = precio y hora de su tabla
       - run: python3 tools/todos_los_tours_29dic.py --check  # 29-dic: cada página de hotel con delfines y su Party Boat
+      - run: python3 tools/delfines_hotel_31dic.py --check  # 31-dic: nado con delfines por hotel exacto (EN y ES), hora de la tabla del formulario
       - run: node tools/check_hotel_miga_29dic.js  # 29-dic: hotel limpio en la reserva (sin 'Ab', 'Depuis', 'Z' ni países)

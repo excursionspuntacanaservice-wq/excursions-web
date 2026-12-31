@@ -5,7 +5,7 @@
 const { chromium, devices } = require('playwright');
 const fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.resolve(__dirname, '..');
-const RX = /class="top-cta"><a class="btn btn-sea[^>]*href="[^"]*#bk-side"/, SKIP = /class="top-cta"><a[^>]*href="[^"]*(samana|dolphin|delfin|private-boat|barco-privado)/;
+const RX = /class="top-cta"><a class="btn btn-sea[^>]*href="[^"]*#bk-side"/, SKIP = /class="top-cta"><a[^>]*href="[^"]*(samana|private-boat|barco-privado)/;
 function sample() {
   const fam = {};
   for (const d of ['', 'es', 'fr', 'de', 'pt', 'it', 'pl'].filter(x => fs.existsSync(path.join(ROOT, x))))

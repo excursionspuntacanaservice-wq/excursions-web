@@ -6,6 +6,7 @@ const F = ['party-boat', 'snorkeling-punta-cana'], S = ['saona-island', 'party-b
 // [ahora UTC, día siguiente, [página, enlaces esperados]]
 const C = [
   ['2026-12-31T16:00:00Z', '2027-01-01', [...L.map(l => [l + 'horseback-riding.html', F]), ['es/saona-island.html', F], ['buggy.html', F], ['es/samana.html', F], ['party-boat.html', []], ['es/snorkeling-punta-cana.html', []], ['dolphin-explorer.html', []], ['saona-island-from-riu-republica.html', F], ['es/buggy-atv-desde-riu-republica.html', F]]],
+  ['2026-12-24T16:00:00Z', '2026-12-25', [['horseback-riding.html', []], ['es/saona-island.html', []]]],
   ['2027-01-01T03:00:00Z', '2027-01-01', [['es/horseback-riding.html', []]]], // después de las 10 PM ya no se reserva para mañana
   ['2027-01-09T16:00:00Z', '2027-01-10', [['es/samana.html', S], ['horseback-riding.html', []]]], // mañana domingo: Samaná no sale
   ['2027-01-12T16:00:00Z', '2027-01-13', [['es/samana.html', []], ['es/horseback-riding.html', []], ['saona-island.html', []]]]];
