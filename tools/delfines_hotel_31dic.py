@@ -132,7 +132,7 @@ def want():
     return w, P
 
 def main(check):
-    bad = []; w, P = want(); body = lambda q: q.split('<main', 1)[-1].split('</main>')[0]
+    bad = []; w, P = want(); body = lambda q: ''.join(re.findall('<title>.*?</title>', q)[:1]) + q.split('<main', 1)[-1].split('</main>')[0]
     for f, s in w.items():
         p = R / f; cur = p.read_text(encoding='utf-8') if p.exists() else ''
         if check and f not in P and f.endswith('.html'): ok = A in cur
