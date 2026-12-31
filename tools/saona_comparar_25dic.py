@@ -141,5 +141,7 @@ if __name__ == '__main__':
         for x in re.findall(r'href="([^"]+\.html)"', json.dumps(t, ensure_ascii=False).replace('\\"', '"')):
             if not (R / f).parent.joinpath(x).exists(): bad.append(f'{f}: enlace roto {x}')
         if len(t['title']) > 70 or len(t['desc']) > 165: bad.append(f'{f}: título {len(t["title"])} o descripción {len(t["desc"])} larga')
+    for f, l in {'index.html': 'en', 'saona-island.html': 'en', 'es/index.html': 'es', 'es/saona-island.html': 'es'}.items():  # 31-dic: enlace desde portada y Saona
+        if f'href="{FAM[l].split("/")[-1]}"' not in (R / f).read_text(encoding='utf-8'): bad.append(f'{f}: sin enlace a la comparación')
     if bad: print('\n'.join(bad)); sys.exit(1)
     print('OK comparación de excursiones a Saona y preguntas de parque y grupo')
