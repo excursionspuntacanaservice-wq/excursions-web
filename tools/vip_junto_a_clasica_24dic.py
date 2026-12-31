@@ -16,9 +16,9 @@ T = {
 }
 SECOND = {
     'thanks.html': '<li data-2t="1"><a href="party-boat.html">Hip hop party boat</a> (adults 18+): catamaran, open bar and a swim, $65 per adult.</li>'
-                   '<li data-2t="1"><a href="snorkeling-punta-cana.html">Snorkeling</a>: reef and natural pool in 3 hours, $65 per adult, $32.50 kids 2–12 (family boat at 12 PM).</li>',
+                   '<li data-2t="1"><a href="snorkeling-punta-cana.html">Snorkeling</a>: reef and natural pool in 3 hours, $65 per adult, $32.50 kids 2–11 (family boat at 12 PM).</li>',
     'es/thanks.html': '<li data-2t="1"><a href="party-boat.html">Party boat hip hop</a> (solo adultos 18+): catamarán, open bar y baño en el mar, $65 por adulto.</li>'
-                      '<li data-2t="1"><a href="snorkeling-punta-cana.html">Snorkel</a>: arrecife y piscina natural en 3 horas, $65 por adulto, $32.50 niños de 2 a 12 (barco familiar a las 12 PM).</li>',
+                      '<li data-2t="1"><a href="snorkeling-punta-cana.html">Snorkel</a>: arrecife y piscina natural en 3 horas, $65 por adulto, $32.50 niños de 2 a 11 (barco familiar a las 12 PM).</li>',
 }
 FAR = {'thanks.html': ' From Uvero Alto, Cap Cana and Macao the party boat and snorkeling are $75 per adult; snorkeling, $37.50 kids.',
        'es/thanks.html': ' Desde Uvero Alto, Cap Cana y Macao el party boat y el snorkel cuestan $75 por adulto; snorkel niños, $37.50.'}
