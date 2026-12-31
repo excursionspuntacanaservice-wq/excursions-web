@@ -2,7 +2,8 @@
 // Uso: python3 -m http.server 8765 (en la raíz) y node tools/check_manana_si_salen_31dic.js
 const { chromium, devices } = require('playwright');
 const L = ['', 'es/', 'fr/', 'pt/', 'de/', 'it/', 'pl/'];
-const F = ['party-boat', 'snorkeling-punta-cana'], S = ['saona-island', 'party-boat', 'snorkeling-punta-cana', 'catalina-island'];
+const F = [], S = ['saona-island', 'party-boat', 'snorkeling-punta-cana', 'catalina-island'];
+// 31-dic, Carlos: el 1-ene no se vende ninguno de los que se enlazaban (F vacío)
 // [ahora UTC, día siguiente, [página, enlaces esperados]]
 const C = [
   ['2026-12-31T16:00:00Z', '2027-01-01', [...L.map(l => [l + 'horseback-riding.html', F]), ['es/saona-island.html', F], ['buggy.html', F], ['es/samana.html', F], ['party-boat.html', []], ['es/snorkeling-punta-cana.html', []], ['dolphin-explorer.html', []], ['saona-island-from-riu-republica.html', F], ['es/buggy-atv-desde-riu-republica.html', F]]],
