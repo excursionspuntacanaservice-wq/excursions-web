@@ -13,7 +13,7 @@ const PAGES = ['', 'es/', 'fr/', 'pt/', 'de/', 'it/', 'pl/'].map(l => l + 'saona
       await p.waitForTimeout(300);
       const s = await p.evaluate(id => {
         const f = document.querySelector(id); if (!f || !f.querySelector('.bk-next')) return null;
-        f.querySelector('.dp-qb').click(); f.querySelector('.bk-next').click();
+        [...f.querySelectorAll('.dp-qb')].find(x => !/-01-01$/.test(x.dataset.d)).click(); /* 31-dic: el Party Boat del 1-ene va sin hora a propósito */ f.querySelector('.bk-next').click();
         const h = f.querySelector('[name=hotel]'), e = f.querySelector('[name=email]'), tip = f.querySelector('.bk-hh');
         const o = { st2: f.classList.contains('st2'), order: !!(h.compareDocumentPosition(e) & 4), tip: tip ? tip.textContent : '' };
         h.value = 'Riu Bambu'; h.dispatchEvent(new Event('input', { bubbles: true })); h.dispatchEvent(new Event('change', { bubbles: true }));

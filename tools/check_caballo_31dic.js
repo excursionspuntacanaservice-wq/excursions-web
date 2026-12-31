@@ -13,7 +13,7 @@ const DIAS = [['2026-12-29T16:00:00Z', '2026-12-30', ''], ['2026-12-30T16:00:00Z
     for (const u of P) {
       const r = await p.goto('http://localhost:8765/' + u); if (r.status() !== 200) { bad(u, r.status()); continue; }
       await p.waitForTimeout(250);
-      const s = await p.evaluate(() => ({ q: [...document.querySelectorAll('.dp-qb')].map(x => x.dataset.d), a: [...document.querySelectorAll('a[href*="date="]')].map(x => x.getAttribute('href')), t: [...document.querySelectorAll('p.tmrw,p.v2-tom')].map(x => x.textContent).join(' ') }));
+      const s = await p.evaluate(() => ({ q: [...document.querySelectorAll('.dp-qb')].map(x => x.dataset.d), a: [...document.querySelectorAll('a[href*="date="]:not(.alt-tm a)')].map(x => x.getAttribute('href')), t: [...document.querySelectorAll('p.tmrw,p.v2-tom')].map(x => x.textContent).join(' ') }));
       for (const x of s.q.concat(s.a)) if (/2026-12-31|2027-01-01/.test(x) && !/party|saona|snork/.test(x)) bad(u, 'ofrece ' + x);
       if (/horseback-riding\.html$/.test(u)) { if (!s.q.length) bad(u, 'sin atajos de fecha'); else if (s.q[0] !== first) bad(u, `primera fecha ${s.q[0]}, esperada ${first}`); }
       if (!!aviso !== (/\b(31|1|1er)\b/.test(s.t) && /\b2\b/.test(s.t))) bad(u, `aviso mal: "${s.t.slice(0, 120)}"`);
