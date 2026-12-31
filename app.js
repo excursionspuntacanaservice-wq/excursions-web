@@ -1540,7 +1540,7 @@
     el.style.cursor = 'pointer'; el.setAttribute('role', 'link'); el.setAttribute('tabindex', '0');
     el.addEventListener('click', go); el.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); }); });
   // Clarity 26-dic (snorkeling-punta-cana EN desde ChatGPT, 3 d: 16 clics muertos en 2 de 7 sesiones; es la página de
-  // ChatGPT con más llegadas): en la tarjeta de oferta de arriba (.offer) el precio "$65 per adult", "Kids 2–12…" y las 3
+  // ChatGPT con más llegadas): en la tarjeta de oferta de arriba (.offer) el precio "$65 per adult", "Kids 2–11…" y las 3
   // filas con icono ("Snorkeling on the reef", "Open bar on board", "Natural pool") parecen tocables y no hacían nada.
   // Ahora abren el calendario de la misma tarjeta (elegir fecha = siguiente paso); si no se ve, la reserva (hoja o formulario).
   // Las de recogida ya van a #pickup (tienen role). Prueba: tools/check_oferta_tap_26dic.js. Medir 2-ene: deadtap_offer*.
