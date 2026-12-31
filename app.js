@@ -774,6 +774,7 @@
     function syncSun() { var s = $('.pk-shift', form), st1 = !!$('.bk-next', form) && !form.classList.contains('st2'); if (s) s.hidden = sunset() || st1 || pbEne(); if (typeof showTime === 'function') showTime(); }
     form._syncSun = syncSun;
     form._sunset = sunset;
+    form._hotelOk = function () { return !!grp && !!hotelIn && !hotelIn.disabled && pkMode() === 'hotel' && [0, 1, 2, 3].some(function (i) { return !!pickupTime(slug, hotelIn.value.trim(), i); }); };
     function showTime() {
       if (!pkTime) return;
       if (pbEne()) { pkTime.textContent = X(L, 'El 1 de enero te confirmamos por WhatsApp la hora del barco y la recogida.', 'On January 1 we confirm the boat time and your pickup on WhatsApp.'); pkTime.hidden = false; return; }
@@ -1133,7 +1134,7 @@
       w2.addEventListener('click', function () { upd(); ev('wa_step2'); });
       sum.appendChild(w2);
       // 10-dic (Clarity 3–9 dic): 19 sesiones en el paso 2 → 3 a Stripe → 1 pago web; el enlace de arriba: 0 toques. Quien toca un
-      // botón de WhatsApp sí compra (7 sesiones → 3 pagos: Alliyah, Randy, Abieser). Botón WhatsApp visible al lado de "Pagar" (barra fija
+      // botón de WhatsApp sí compra (7 sesiones → 3 pagos). Botón WhatsApp visible al lado de "Pagar" (barra fija
       // del móvil), con la reserva ya escrita. El pago web sigue siendo el botón grande. Medir 17-dic: wa_step2b, chats "Quiero reservar…" y pagos.
       var WB = { es: ['WhatsApp', 'Preguntar por WhatsApp con esta reserva ya escrita'], en: ['WhatsApp', 'Ask on WhatsApp with this booking already written'],
         fr: ['WhatsApp', 'Demander sur WhatsApp avec cette réservation déjà écrite'], pt: ['WhatsApp', 'Perguntar no WhatsApp com esta reserva já escrita'],
@@ -1181,6 +1182,19 @@
       if (zl && r2 && tp && fm.closest && fm.closest('.modal')) { if (step === 1) r2.parentNode.insertBefore(zl, r2.nextSibling); else { var pr = $('.bk-price', tp); tp.insertBefore(zl, pr ? pr.nextSibling : tp.firstChild); } }
       if (step === 1) label();
     };
+    // 31-dic (24–31 dic en Punta Cana: 40 de 46 se fueron del paso 2 sin escribir el correo; el botón de pagar ya se ve): si el hotel ya viene puesto y
+    // está en la tabla, se resume en una línea con su hora y "Cambiar", y el correo queda como único dato por llenar. El enlace de WhatsApp de arriba se
+    // esconde solo en ese caso (sigue el botón junto a pagar). Prueba: tools/check_hotel_resumido_31dic.js. Medir 7-ene: book_submit/book_step2 (base 13 %, meta 20 %).
+    var hotelSum = function () {
+      var box = $('.pk-sel', fm), h = $('[name=hotel]', fm); fm.classList.remove('hsum'); if (!box || !h || !fm._hotelOk || !fm._hotelOk()) return;
+      var row = $('.pk-hs', box);
+      if (!row) {
+        row = document.createElement('p'); row.className = 'pk-hs'; var hb = document.createElement('b'), hc = document.createElement('button'); hc.type = 'button'; hc.className = 'bk-edit'; hc.textContent = T.change;
+        hc.addEventListener('click', function () { fm.classList.remove('hsum'); ev('hsum_change'); try { h.focus(); h.select(); } catch (e) {} });
+        row.appendChild(hb); row.appendChild(hc); box.insertBefore(row, box.firstChild);
+      }
+      row.firstChild.textContent = '\ud83c\udfe8 ' + h.value.trim(); fm.classList.add('hsum'); ev('hsum_show');
+    };
     nxt.addEventListener('click', function () {
       var msgE = $('.msg', fm);
       if (!(dIn.value && dIn.value >= tomorrow(tourOf(fm)))) {
@@ -1197,6 +1211,7 @@
       var hh = $('[name=hotel]', fm); // la hora sale sola al elegir hotel: se dice aquí, donde miran al llegar
       if (hh && !hh.value.trim() && PK_GROUP[fm.dataset.slug] && !(fm._sunset && fm._sunset())) { var sh = document.createElement('small'); sh.className = 'bk-hh'; sh.style.cssText = 'display:block;margin-top:4px;font-weight:600'; sh.textContent = X(L, 'Escribe tu hotel y ves tu hora de recogida.', 'Type your hotel to see your pickup time.'); sh.addEventListener('click', function () { ev('hh_tap'); try { hh.focus(); } catch (e) {} }); /* 25-dic: Clarity ing8q9 tocó este aviso y no pasaba nada */ sumS.appendChild(sh); }
       showStep(2); ev('book_step2');
+      hotelSum();
       saveRs(fm, { d: dIn.value, a: a ? a.value : '2', c: c ? c.value : '0', i: $('[name=infants]', fm) ? $('[name=infants]', fm).value : '0', amt: amount(), ppl: ppl });
       // en el celular no abrimos el teclado solo: tapaba "Aún no sé mi hotel", el correo y el botón de pago (Clarity 16-nov, kvryb7)
       var h = $('[name=hotel]', fm), touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
