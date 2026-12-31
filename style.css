@@ -1089,6 +1089,8 @@ body:has(.wa-back) .wa-fab{display:none}
 .th .dq-h{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.75)}
 .lb .dq-b{position:static;width:auto;height:auto;border-radius:12px;font-size:.88rem;line-height:1.2;background:#fff;color:var(--ink)}
 .dq-hotel{margin:12px 0 6px;max-width:520px}
+.alt-tm{margin:0 0 12px;padding:.6rem .75rem;border-radius:var(--r-sm);background:#F2FAFA;color:var(--ink);font-size:.92rem;line-height:1.5}
+.alt-tm a{display:inline-block;padding:.25rem 0;font-weight:700;color:var(--sea);text-decoration:underline}
 
 .bk-sum.ok .bk-wa2{display:block;margin-top:4px;font-size:.88rem;font-weight:600;color:#128C4B;text-decoration:underline;text-underline-offset:2px}
 .bk-sum.ok .bk-wa2::before{content:"💬 "}
