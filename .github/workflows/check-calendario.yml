@@ -44,6 +44,8 @@ jobs:
       - run: node tools/check_hotel_resumido_31dic.js
       # 28-dic: la fecha y las personas de la tarjeta de arriba no se pierden al abrir la hoja desde la barra (antes se elegían dos veces)
       - run: (python3 -m http.server 8790 >/dev/null 2>&1 &) ; sleep 2; BASE=http://localhost:8790/ node tools/check_fecha_hoja_28dic.js
+      - run: node tools/check_barra_fecha_1ene.js  # 1-ene: la barra del móvil dice total y fecha y pasa a Continuar
+      - run: node tools/check_segundo_tour_gracias_1ene.js  # 1-ene: segundo tour con todo puesto en la página de gracias
       - run: node tools/check_compartir_24dic.js  # 24-dic: link para tu gente tras pagar y contadores a la vista
       - run: node tools/check_delfines_directo_27dic.js  # 27-dic: delfines se pagan desde mañana, hora y recogida tras el pago
       - run: node tools/check_crucero_filas_28dic.js  # 28-dic: fila del barco en cruceros La Romana abre WhatsApp con barco y fecha

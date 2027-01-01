@@ -940,8 +940,24 @@
         var hv = qh ? qh.value.trim() : ''; if (hv) { var pt = pickupTime(qsl, hv, 0); t += '. Hotel: ' + hv + (pt ? X(L, ' (recogida ', ' (pickup ') + pt.split(' · ')[0] + ')' : ''); }
         qwa.href = waLink(t + '.'); }
     }
+    // 1-ene: al tocar "Mañana" en el móvil nada cambiaba a la vista (la barra seguía en "$75 por adulto · Ver fechas" y el botón con el total
+    // quedaba tapado debajo). Con fecha puesta, la barra dice el total, el día y cuántos van, y el botón pasa a "Continuar".
+    // Prueba: tools/check_barra_fecha_1ene.js. Medir 8-ene: bar_ready, bar_continue, book_step2 por sesión.
+    var mb = $('.mbar'), mbB = mb && $('[data-open="bk-modal"]', mb), barOn = false;
+    function bar() {
+      var d = $('input[name=date]', q); if (!mbB || !d || !d.value) return;
+      var n = (+qa.value || 0) + (+(qc && qc.value) || 0), x = d.value.split('-'), pw = { en: ['person', 'people'], es: ['persona', 'personas'], fr: ['personne', 'personnes'], pt: ['pessoa', 'pessoas'], de: ['Person', 'Personen'], it: ['persona', 'persone'], pl: ['osoba', n < 5 ? 'osoby' : 'osób'] }[L] || ['person', 'people'];
+      var dt = new Intl.DateTimeFormat({ es: 'es-DO', fr: 'fr-FR', pt: 'pt-BR', de: 'de-DE', it: 'it-IT', pl: 'pl-PL' }[L] || 'en-US', { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(+x[0], +x[1] - 1, +x[2]));
+      var fr = $('.mbar-from', mb), sp = $('.mbar-p span:not(.mbar-from)', mb); if (fr) fr.hidden = true;
+      $('.mbar-p b', mb).textContent = qt.textContent; if (sp) sp.textContent = dt + ' · ' + n + ' ' + pw[n === 1 ? 0 : 1];
+      mbB.textContent = { en: 'Continue', es: 'Continuar', fr: 'Continuer', pt: 'Continuar', de: 'Weiter', it: 'Continua', pl: 'Dalej' }[L] || 'Continue';
+      mb.classList.add('on-date'); if (!barOn) { barOn = true; ev('bar_ready'); mbB.addEventListener('click', function () { ev('bar_continue'); }); }
+    }
     var fresh = false, nxT; /* 28-dic: fecha o personas tocadas en la tarjeta y aún no pasadas al formulario */
-    var qdp = picker($('.dp', q), L, function () { fresh = true; upd(); ev('date_selected'); });
+    var qdp = picker($('.dp', q), L, function () { fresh = true; upd(); bar(); ev('date_selected'); });
+    new MutationObserver(bar).observe(qt, { childList: true, characterData: true, subtree: true });
+    // con 2 personas el total no cambia al elegir fecha y algunos navegadores no avisan si el texto es el mismo: también con cada toque
+    ['click', 'change'].forEach(function (k) { q.addEventListener(k, function () { setTimeout(bar, 0); }); });
     if (qh) hotelFinder(qh, $('.hf-r', q), L, qsl, upd);
     $$('.sb', q).forEach(function (b) { b.addEventListener('click', function () { var inp = $('input', b.parentNode); inp.value = (+inp.value || 0) + (+b.dataset.step); clampQ(inp); fresh = true; upd(); ev('passengers_changed'); }); });
     [qa, qc].forEach(function (inp) { inp.addEventListener('change', function () { clampQ(inp); fresh = true; upd(); }); });
@@ -1271,6 +1287,47 @@
     } catch (e) {}
   }
   $$('form.bk[data-mode="pay"]').forEach(twoStep);
+  // 1-ene: quien paga por la web y compra otro tour lo hace en minutos (delfines 11:02, snorkel 11:06; Saona y Santo Domingo en 3 min), pero los enlaces
+  // de esta página abrían el tour vacío. Ahora UNA propuesta: el día siguiente al tour pagado, con total, hotel, personas y correo ya puestos (abre en
+  // el paso 2). Con niños no se pone total: cada tour tiene sus edades y las eligen ellos. No cambia precios ni el cobro. La venta queda marcada en la
+  // fuente como "2tour-gracias". Prueba: tools/check_segundo_tour_gracias_1ene.js. Medir 8-ene: st_shown, st_click y ventas con "2tour-gracias".
+  (function () {
+    if (window.EIM_CFG || !/thanks\.html$/.test(location.pathname)) return; // Cancún (EIM_CFG) vende un solo tour
+    var main = $('main .wrap'), K = 'epc_2t', o = getRs(), sv = null;
+    try { sv = JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) {}
+    if (sv && !(Date.now() - sv.t < 7 * 864e5)) sv = null;
+    if (o && o.slug && Date.now() - o.t < 864e5) {
+      o = { d: o.d, a: +o.a || 0, k: (+o.c || 0) + (+o.i || 0), hotel: o.hotel || '', email: o.email || '', t: Date.now(), done: (sv ? sv.done : []).concat(o.slug) };
+      if (sv && sv.d > o.d) o.d = sv.d;
+      if (!o.hotel) { try { o.hotel = sessionStorage.getItem('epc_hotel') || ''; } catch (e) {} }
+      try { localStorage.setItem(K, JSON.stringify(o)); } catch (e) {}
+    } else o = sv;
+    if (!main || !o || !/^\d{4}-\d{2}-\d{2}$/.test(o.d) || o.a < 1 || o.a + o.k > 9) return;
+    if (/bayahibe|romana|dominicus|casa de campo|cadaqu|estancia|crucero|cruise/i.test(o.hotel)) return; // otra zona: la recogida no es la misma
+    var L = lg(document.documentElement.lang), sl = ['snorkeling-punta-cana'].concat(o.k ? [] : ['party-boat']).filter(function (x) { return o.done.indexOf(x) < 0; })[0]; if (!sl) return;
+    var pt = o.d.split('-'), d = new Date(+pt[0], +pt[1] - 1, +pt[2] + 1), f0 = firstDay(sl); if (d < f0) d = f0; d = nextSale(sl, d);
+    var iso2 = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2), far = farHot(sl, o.hotel), pa = (far ? 75 : 65) * (typeof OF === 'number' && ofSlug(sl) ? OF : 1), tot = money(pa * o.a);
+    var loc = { es: 'es-DO', fr: 'fr-FR', pt: 'pt-BR', de: 'de-DE', it: 'it-IT', pl: 'pl-PL' }[L] || 'en-US', dt = new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long' }).format(d), ht = o.hotel.slice(0, 60);
+    var T = {
+      en: ['Snorkeling on {d}?', 'Hip hop party boat on {d}?', '3 hours by catamaran: reef with gear included, natural pool and open bar.', 'Catamaran with open bar, music and a swim. Adults 18+.', '{t} in total for {n}', '1 adult|{n} adults', 'pickup at {h}', 'hotel pickup included', 'Free cancellation up to 24 hours before.', 'Book it · {t}', 'Kids aged 2 to 11 pay half.', 'See days and total', 'Another day'],
+      es: ['¿Snorkel el {d}?', '¿Party boat hip hop el {d}?', '3 horas en catamarán: arrecife con equipo incluido, piscina natural y open bar.', 'Catamarán con open bar, música y baño. Mayores de 18.', '{t} en total para {n}', '1 adulto|{n} adultos', 'recogida en {h}', 'recogida en el hotel incluida', 'Cancelación gratis hasta 24 horas antes.', 'Reservarlo · {t}', 'Los niños de 2 a 11 años pagan la mitad.', 'Ver días y total', 'Otro día'],
+      fr: ['Snorkeling le {d} ?', 'Party boat hip hop le {d} ?', '3 heures en catamaran : récif avec équipement inclus, piscine naturelle et open bar.', 'Catamaran avec open bar, musique et baignade. Réservé aux plus de 18 ans.', '{t} au total pour {n}', '1 adulte|{n} adultes', 'prise en charge : {h}', 'prise en charge à l’hôtel incluse', 'Annulation gratuite jusqu’à 24 heures avant.', 'Réserver · {t}', 'Les enfants de 2 à 11 ans paient moitié prix.', 'Voir les dates et le total', 'Un autre jour'],
+      pt: ['Snorkel: {d}?', 'Party boat hip hop: {d}?', '3 horas de catamarã: recife com equipamento incluído, piscina natural e open bar.', 'Catamarã com open bar, música e banho de mar. Maiores de 18 anos.', '{t} no total para {n}', '1 adulto|{n} adultos', 'busca em {h}', 'busca no hotel incluída', 'Cancelamento grátis até 24 horas antes.', 'Reservar · {t}', 'Crianças de 2 a 11 anos pagam metade.', 'Ver dias e total', 'Outro dia'],
+      de: ['Schnorcheln am {d}?', 'Hip-Hop-Partyboot am {d}?', '3 Stunden mit dem Katamaran: Riff mit Ausrüstung inklusive, Naturpool und Open Bar.', 'Katamaran mit Open Bar, Musik und Badestopp. Ab 18 Jahren.', '{t} insgesamt für {n}', '1 Erwachsenen|{n} Erwachsene', 'Abholung: {h}', 'Abholung am Hotel inklusive', 'Kostenlose Stornierung bis 24 Stunden vorher.', 'Buchen · {t}', 'Kinder von 2 bis 11 Jahren zahlen die Hälfte.', 'Tage und Gesamtpreis ansehen', 'Anderer Tag'],
+      it: ['Snorkeling {d}?', 'Party boat hip hop {d}?', '3 ore in catamarano: barriera con attrezzatura inclusa, piscina naturale e open bar.', 'Catamarano con open bar, musica e bagno. Solo maggiorenni.', '{t} in totale per {n}', '1 adulto|{n} adulti', 'partenza da {h}', 'trasporto dall’hotel incluso', 'Cancellazione gratuita fino a 24 ore prima.', 'Prenota · {t}', 'I bambini da 2 a 11 anni pagano la metà.', 'Vedi giorni e totale', 'Un altro giorno'],
+      pl: ['Snorkeling: {d}?', 'Party boat hip hop: {d}?', '3 godziny katamaranem: rafa ze sprzętem w cenie, naturalny basen i open bar.', 'Katamaran z open barem, muzyką i kąpielą. Od 18 lat.', '{t} łącznie za {n}', '1 osobę dorosłą|{n} dorosłych', 'odbiór: {h}', 'odbiór z hotelu w cenie', 'Bezpłatne odwołanie do 24 godzin przed wycieczką.', 'Rezerwuj · {t}', 'Dzieci od 2 do 11 lat płacą połowę.', 'Zobacz dni i cenę', 'Inny dzień']
+    }[L]; if (!T) return;
+    var pb = sl === 'party-boat', dir = location.pathname.replace(/thanks\.html$/, ''), page = dir + sl + '.html', um = 'utm_source=2tour-gracias', hq = ht && !/\d{2,}/.test(ht) ? '&hotel=' + encodeURIComponent(ht) : '';
+    var w = document.createElement('section'), nn = T[5].split('|'), rec = ht ? T[6].replace('{h}', ht) : T[7]; w.className = 'share-b st2-b';
+    w.innerHTML = '<h2></h2><p></p><p><b></b></p><div class="share-r"><a class="btn btn-sea"></a><a class="btn btn-ghost"></a></div>';
+    $('h2', w).textContent = T[pb ? 1 : 0].replace('{d}', dt); var ps = $$('p', w), as = $$('a', w); ps[0].textContent = T[pb ? 3 : 2] + (o.k ? ' ' + T[10] : '');
+    $('b', w).textContent = o.k ? rec.charAt(0).toUpperCase() + rec.slice(1) + '. ' + T[8] : T[4].replace('{t}', tot).replace('{n}', nn[o.a === 1 ? 0 : 1].replace('{n}', o.a)) + ', ' + rec + '. ' + T[8];
+    as[0].textContent = o.k ? T[11] : T[9].replace('{t}', tot); as[0].href = o.k ? page + '?' + um + hq + '#bk-side' : page + '?resume=1&' + um;
+    if (o.k) as[1].parentNode.removeChild(as[1]); else { as[1].textContent = T[12]; as[1].href = page + '?' + um + hq + '#bk-side'; as[1].addEventListener('click', function () { ev('st_other'); }); }
+    as[0].addEventListener('click', function () { ev('st_click');
+      if (!o.k) try { localStorage.setItem(RSK, JSON.stringify({ p: page, slug: sl, tour: pb ? 'Party Boat' : 'Snorkel', d: iso2, a: o.a, c: 0, i: 0, hotel: o.hotel, email: o.email, t: Date.now() })); } catch (e) {} });
+    var rf = $('[data-ref]', main), at = rf || $('.intro', main); if (at) at.parentNode.insertBefore(w, at.nextSibling); else main.appendChild(w); ev('st_shown');
+  })();
   // 24-dic: "suma a tu gente". Tras pagar, un botón manda el link del mismo tour con fecha y hotel ya puestos; cada quien paga lo suyo.
   // El link lleva utm_source=share, así la venta queda marcada en la fuente. Medir 7-ene: share_booking, share_copy, share_arrive y ventas con "share".
   (function () {
@@ -1643,6 +1700,9 @@
     if (q.get('cancelled') === '1') { var n = $('[data-cancelled]'); if (n) { n.textContent = X(PL, 'El pago no se completó, así que el tour todavía no está reservado. Puedes intentarlo de nuevo o escribirnos.', 'Your payment wasn\u2019t completed, so the tour isn\u2019t booked yet. You can try again or message us.'); n.hidden = false; } }
     var ref = q.get('ref'), box = $('[data-ref]');
     if (ref && box && /^EPC-[0-9]{12}-[0-9]{1,3}$/.test(ref)) { $('b', box).textContent = ref; box.hidden = false; }
+    // 1-ene: quien acaba de pagar y toca WhatsApp aquí mandaba un texto de "quiero reservar, ¿me envían el link?". Ahora dice que ya pagó y su referencia.
+    if (/thanks\.html$/.test(location.pathname)) { var okR = ref && /^EPC-[0-9]{12}-[0-9]{1,3}$/.test(ref) ? ' (' + ref + ')' : '', hi = { es: '¡Hola! Acabo de pagar mi reserva en la web', en: 'Hi! I just paid for my booking on the website', fr: 'Bonjour ! Je viens de payer ma réservation sur le site', pt: 'Olá! Acabei de pagar minha reserva no site', de: 'Hallo! Ich habe gerade meine Buchung auf der Website bezahlt', it: 'Ciao! Ho appena pagato la mia prenotazione sul sito', pl: 'Dzień dobry! Właśnie zapłaciłem(-am) za rezerwację na stronie' }[lg(document.documentElement.lang)];
+      $$('a[href*="wa.me/"]').forEach(function (x) { x.setAttribute('data-wa-raw', '1'); x.href = waLink(hi + okR + '.'); }); }
   } catch (err) { /* old browser: notices stay hidden */ }
 
   // hero video: the photo shows first; only the video that fits the screen is downloaded, after the page has loaded,

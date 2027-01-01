@@ -15,6 +15,7 @@ T = {'dolphin-explorer.html': ('swim-with-dolphins-from-', 'nado-con-delfines-de
      'atv.html': ('dune-buggy-atv-from-', 'buggy-atv-desde-'), 'saona-island.html': ('saona-island-from-', 'isla-saona-desde-')}
 TXT = {'en': 'Price and pickup details for your hotel', 'es': 'Precio y recogida en tu hotel', 'fr': 'Prix et prise en charge à votre hôtel', 'de': 'Preis und Abholung an Ihrem Hotel',
        'pt': 'Preço e busca no seu hotel', 'it': 'Prezzo e ritiro nel tuo hotel', 'pl': 'Cena i odbiór z Twojego hotelu'}
+IDI = {'fr': 'Île Saona depuis', 'de': 'Insel Saona ab', 'pt': 'Ilha Saona saindo de', 'it': 'Isola Saona da', 'pl': 'Wyspa Saona z'}  # enlace en la página del hotel
 MIN = {'dolphin-explorer.html': 60, 'party-boat.html': 40, 'horseback-riding.html': 40, 'catalina-island.html': 25, 'snorkeling-punta-cana.html': 25, 'buggy.html': 25, 'atv.html': 25, 'saona-island.html': 45}
 
 def nombre(p):
@@ -48,6 +49,17 @@ def main(check):
             q = q[:i] + b + q[i:]; tot += len(hs)
             if q != s:
                 if check: bad.append(f'{l}/{t}: lista de hoteles vieja o ausente')
+                else: f.write_text(q, encoding='utf-8')
+    for l, tx in IDI.items():  # la página del hotel en FR/DE/PT/IT/PL enlaza su página de Saona (antes no lo hacía)
+        for h, n in hoteles(l, 'saona-island-from-'):
+            f = R / l / h.replace('saona-island-from-', 'tours-from-')
+            if not f.exists(): continue
+            s = f.read_text(encoding='utf-8'); q = re.sub(re.escape(A) + '.*?' + re.escape(Z), '', s, flags=re.S)
+            if f'href="{h}"' in q: continue
+            i = q.index('</article>'); j = q.rindex('</div>', 0, i); tot += 1
+            q = q[:j] + f'{A}<p><a href="{h}">{tx} {html.escape(n)}</a></p>{Z}' + q[j:]
+            if q != s:
+                if check: bad.append(f'{l}/{f.name}: sin enlace a su página de Saona')
                 else: f.write_text(q, encoding='utf-8')
     if bad: print('MAL:', bad); sys.exit(1)
     print('OK', tot, 'enlaces de página de tour a página de hotel')
