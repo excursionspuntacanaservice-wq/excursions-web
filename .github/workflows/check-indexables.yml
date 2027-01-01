@@ -95,3 +95,4 @@ jobs:
       - run: python3 tools/delfines_hotel_31dic.py --check  # 31-dic: nado con delfines por hotel exacto (EN y ES), hora de la tabla del formulario
       - run: node tools/check_hotel_miga_29dic.js  # 29-dic: hotel limpio en la reserva (sin 'Ab', 'Depuis', 'Z' ni países)
       - run: python3 tools/check_edad_12_31dic.py  # 31-dic: desde los 12 años, adulto (snorkel y caballo)
+      - run: python3 tools/enlaces_hotel_tour_1ene.py --check  # 1-ene: cada página de tour enlaza sus páginas por hotel
