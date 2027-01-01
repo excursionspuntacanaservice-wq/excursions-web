@@ -2372,3 +2372,9 @@ saona-vip-from-the-westin-puntacana.html
 es/saona-vip-desde-the-westin-puntacana.html
 saona-vip-from-club-med-punta-cana.html
 es/saona-vip-desde-club-med-punta-cana.html
+saona-from-sol-caribe-suites.html
+es/isla-saona-desde-sol-caribe-suites.html
+saona-from-cortecito-inn.html
+es/isla-saona-desde-cortecito-inn.html
+punta-cana-tours-today.html
+es/excursiones-punta-cana-hoy.html
