@@ -954,8 +954,10 @@
       mb.classList.add('on-date'); if (!barOn) { barOn = true; ev('bar_ready'); mbB.addEventListener('click', function () { ev('bar_continue'); }); }
     }
     var fresh = false, nxT; /* 28-dic: fecha o personas tocadas en la tarjeta y aún no pasadas al formulario */
-    var qdp = picker($('.dp', q), L, function () { fresh = true; upd(); ev('date_selected'); });
+    var qdp = picker($('.dp', q), L, function () { fresh = true; upd(); bar(); ev('date_selected'); });
     new MutationObserver(bar).observe(qt, { childList: true, characterData: true, subtree: true });
+    // con 2 personas el total no cambia al elegir fecha y algunos navegadores no avisan si el texto es el mismo: también con cada toque
+    ['click', 'change'].forEach(function (k) { q.addEventListener(k, function () { setTimeout(bar, 0); }); });
     if (qh) hotelFinder(qh, $('.hf-r', q), L, qsl, upd);
     $$('.sb', q).forEach(function (b) { b.addEventListener('click', function () { var inp = $('input', b.parentNode); inp.value = (+inp.value || 0) + (+b.dataset.step); clampQ(inp); fresh = true; upd(); ev('passengers_changed'); }); });
     [qa, qc].forEach(function (inp) { inp.addEventListener('change', function () { clampQ(inp); fresh = true; upd(); }); });

@@ -11,7 +11,8 @@ const barra = () => { const m = document.querySelector('.mbar'); return { b: m.q
   await new Promise(k => srv.listen(0, k)); const B = 'http://localhost:' + srv.address().port + '/', b = await chromium.launch(), bad = [], cola = P.slice();
   await Promise.all([1, 2, 3, 4].map(async () => { for (let u = cola.shift(); u; u = cola.shift()) {
     const [d, f] = u, n = d + f, c = await b.newContext({ ...devices['iPhone SE'], locale: 'en-US' }); await c.route(x => !x.href.startsWith(B), r => r.abort());
-    const p = await c.newPage(); p.on('pageerror', e => bad.push(n + ' ' + e.message)); await p.goto(B + n, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(250);
+    const p = await c.newPage(); await p.addInitScript(() => { const d = Object.getOwnPropertyDescriptor(Node.prototype, 'textContent'); Object.defineProperty(Node.prototype, 'textContent', { ...d, set(v) { if (d.get.call(this) !== String(v)) d.set.call(this, v); } }); }); // navegadores que no avisan si el texto no cambia
+    p.on('pageerror', e => bad.push(n + ' ' + e.message)); await p.goto(B + n, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(250);
     const a = await p.evaluate(barra); if (a.bt === SIG[d] || /\d \D+$/.test(a.s)) bad.push(n + ': la barra cambia sin fecha ' + JSON.stringify(a));
     await p.evaluate(() => document.querySelector('.qk .dp-qb').click()); await p.waitForTimeout(80); let e = await p.evaluate(barra);
     if (e.b !== e.t || e.bt !== SIG[d] || !/ · 2 \D+$/.test(e.s)) bad.push(n + ': la barra no dice total y fecha ' + JSON.stringify(e));
