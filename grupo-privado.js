@@ -27,7 +27,12 @@
     d.inc.forEach(function (x) { var li = document.createElement('li'); li.textContent = x; $('#gg-incl').appendChild(li); });
     $('#gg-pp').textContent = 'US$' + i.pp;
     $('#gg-q').textContent = 'Quedan ' + i.quedan;
-    var f = $('#gg-f'), a = f.elements.adults;
+    var f = $('#gg-f'), a = f.elements.adults, h = f.elements.hotel, horas = {};
+    h.add(new Option('Elige tu hotel', ''));
+    String(i.hoteles || '').split('|').forEach(function (x) { var p = x.split('='); if (!p[0]) return; horas[p[0]] = p[1] || ''; h.add(new Option(p[0], p[0])); });
+    $('#gg-rec').textContent = Object.keys(horas).map(function (k) { return k + ': ' + horas[k]; }).join(' · ');
+    var hora = function () { var x = horas[h.value]; $('#gg-hora').hidden = !x; $('#gg-hora').textContent = x ? 'Recogida aproximada en ' + h.value + ': ' + x + '. Cualquier cambio te lo avisamos por WhatsApp.' : ''; };
+    h.addEventListener('change', hora);
     for (var n = 1; n <= i.quedan; n++) a.add(new Option(String(n), String(n)));
     var v = function (k) { return String(f.elements[k].value || '').trim(); };
     var tot = function () { $('#gg-tot').textContent = 'Total: US$' + (parseInt(v('adults'), 10) || 0) * i.pp; };
@@ -38,7 +43,7 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault(); if (btn.disabled) return;
       var w = v('whatsapp').replace(/\D/g, '');
-      if (v('name').length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')) || w.length < 10 || v('hotel').length < 2) return say('Completa todos los campos (WhatsApp con código de país).');
+      if (v('name').length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')) || w.length < 10 || !v('hotel')) return say('Completa todos los campos y elige tu hotel (WhatsApp con código de país).');
       msg.hidden = true; btn.disabled = true; btn.textContent = 'Abriendo el pago seguro…';
       post({ g: G, adults: parseInt(v('adults'), 10) || 0, name: v('name'), email: v('email'), whatsapp: w, hotel: v('hotel'), website: v('website') })
         .then(function (r) { return r.json(); }).then(function (j) {

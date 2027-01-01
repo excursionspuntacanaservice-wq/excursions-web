@@ -38,7 +38,7 @@
 <div class="gx-hero"><img id="gg-img" src="img/snk_catamaran_aereo-800.jpg" alt="Catamarán privado" width="800" height="450"><span class="gx-tag" id="gg-date"></span></div>
 <div class="gx-facts"><div><small>Precio</small><b id="gg-pp"></b> por persona</div>
 <div><small>Plazas</small><b id="gg-q"></b></div>
-<div><small>Recogida</small><b>En tu hotel</b>, te mandamos la hora exacta antes del tour</div>
+<div><small>Recogida</small><b>En tu hotel</b> <span id="gg-rec"></span></div>
 <div><small>Cancelación</small><b>Gratis</b> hasta 24 h antes</div></div>
 <div class="gx-card" id="gg-inc"><h2 style="margin-top:0;font-size:1.05rem">Incluye</h2><ul id="gg-incl"></ul></div>
 <h2 id="book">Pagar mi parte</h2>
@@ -46,7 +46,8 @@
 <label><span>Nombre completo</span><input name="name" autocomplete="name" required></label>
 <label><span>Correo (ahí te llega el ticket)</span><input name="email" type="email" autocomplete="email" required></label>
 <label><span>WhatsApp (con código de país)</span><input name="whatsapp" type="tel" autocomplete="tel" placeholder="+34 600 000 000" required></label>
-<label><span>Tu hotel</span><input name="hotel" autocomplete="off" required></label>
+<label><span>Tu hotel</span><select name="hotel" required></select></label>
+<p class="small" id="gg-hora" hidden></p>
 <label><span>Personas que pagas (adultos y niños)</span><select name="adults"></select></label>
 <div class="og-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <p class="gp-tot" id="gg-tot"></p>
@@ -58,4 +59,4 @@
 </div>
 </div></article></main>
 <footer class="ftr"><div class="wrap ftr-in"><div class="ftr-brand"><p class="ftr-legal"><b>CASTILLO GLOBAL LLC</b> dba Excursions Punta Cana<br><a href="mailto:info@excursionspuntacana.net">info@excursionspuntacana.net</a> · WhatsApp +1 (829) 962-1705<br><span data-t="legal">Pagos procesados de forma segura por Stripe. Precios en dólares.</span></p><p class="ftr-legal" data-cancun="1">También en México: <a href="https://excursionscancun.net/" hreflang="en">Isla Mujeres catamaran from Cancún</a></p></div></div></footer>
-<script src="grupo-privado.js?v=gp1" defer></script></body></html>
+<script src="grupo-privado.js?v=gp2" defer></script></body></html>
