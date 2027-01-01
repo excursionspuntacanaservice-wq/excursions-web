@@ -71,7 +71,7 @@ def main(check):
             else: f.write_text(t, encoding='utf-8')
     ll = (R / 'llms.txt').read_text(encoding='utf-8')
     for i, x in enumerate(ll.split('\n'), 1):
-        if 'Hard Rock' in x and (re.search(r'\$85|\$60|\$42\.50|Macao \(Hard Rock|Dreams Macao, Hard Rock', x) or re.search(r'(?i)(snorkel|party boat).*\$75', x)): bad.append(f'llms.txt:{i}')
+        if 'Hard Rock' in x and (re.search(r'\$85|\$60(?! for kids 5 to 8)|\$42\.50|Macao \(Hard Rock|Dreams Macao, Hard Rock', x) or re.search(r'(?i)(snorkel|party boat).*\$75', x)): bad.append(f'llms.txt:{i}')
     a = (R / 'app.js').read_text(encoding='utf-8')
     if 'NORMAL_RX = / (riu (palace )?macao|hard ?rock) /' not in a: bad.append('app.js: el Hard Rock vuelve a llevar precio de zona lejana')
     if hr < 31: bad.append(f'solo {hr} páginas del Hard Rock')

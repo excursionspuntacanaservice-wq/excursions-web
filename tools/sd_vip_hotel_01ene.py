@@ -10,7 +10,7 @@ import html, json, pathlib, re, sys
 from urllib.parse import quote
 R = pathlib.Path(__file__).resolve().parent.parent
 D = 'https://excursionspuntacana.net/'
-TOURS = ('sd',)
+TOURS = ('sd', 'vip')
 HOTELS = ['lopesan-serenity-bay', 'lopesan-costa-bavaro', 'lopesan-caoba-lagoon', 'barcelo-bavaro-palace', 'barcelo-bavaro-beach', 'majestic-colonial', 'majestic-elegance', 'majestic-mirage',
           'riu-republica', 'riu-palace-bavaro', 'riu-palace-punta-cana', 'riu-palace-macao', 'riu-bambu', 'riu-naiboa', 'occidental-caribe', 'occidental-punta-cana', 'royalton-bavaro', 'royalton-punta-cana',
           'royalton-splash-punta-cana', 'royalton-chic-punta-cana', 'catalonia-bavaro', 'serenade-punta-cana', 'sunscape-coco-punta-cana', 'hard-rock-punta-cana', 'dreams-macao', 'dreams-royal-beach',
