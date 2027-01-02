@@ -5,7 +5,8 @@
 const API = 'https://us2.make.com/api/v2';
 const WATCH = [
   // 22-dic: los que cobran HOY (app.js HOOK y sofia-bot config.js); los viejos siguen activos para volver atrás.
-  [7684352, 'PC · web → pago Stripe v14 (en vivo)'],
+  [7686949, 'PC · web → pago Stripe v15 (en vivo)'],
+  [7684352, 'PC · web → pago Stripe v14 (respaldo)'],
   [7637758, 'PC · web → pago Stripe v13 (respaldo)'],
   [7608600, 'PC · web → pago Stripe v12 (respaldo)'],
   [7603112, 'PC · web → pago Stripe v11 (respaldo)'],
